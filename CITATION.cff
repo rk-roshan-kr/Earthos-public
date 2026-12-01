@@ -6,7 +6,7 @@ authors:
     given-names: "Roshan Kumar"
     affiliation: "earthoslab"
     email: "roshan@earthoslab.com"
-date-released: 2026-11-11
+date-released: 2026-12-01
 url: "https://earthoslab.com"
 repository-code: "https://github.com/rk-roshan-kr/Earthos-public"
 keywords:
@@ -17,4 +17,4 @@ keywords:
   - "edge autonomy"
   - "transformer physical limits"
 license: "Restricted Research License"
-version: "4.0.0"
+version: "5.0.0"

@@ -1,0 +1,6 @@
+category,benchmark_item,cpu_latency_ms,gpu_latency_ms,speedup_factor,status
+cladder_counterfactual_simulation,pearl_do_intervention_10k_futures,0.226,64.497,0.04,PASS
+long_horizon_ingestion_scaling,words_1000,35.39,18.35,1.9,PASS
+long_horizon_ingestion_scaling,words_10000,330.42,25.01,13.2,PASS
+long_horizon_ingestion_scaling,words_50000,1668.36,26.12,63.9,PASS
+long_horizon_ingestion_scaling,words_100000,3371.9,28.91,116.6,PASS

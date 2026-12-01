@@ -1,0 +1,11 @@
+battery,domain,metric,score,latency_ms,status
+zero_crutch_static_audit,Codebase Architectural Purity,653 files scanned / 0 violations,653.0,1320.76,PASS
+cpu_gpu_float64_parity,Hardware Acceleration Fidelity,max_abs_delta=4.44e-16,4.440892098500626e-16,0.0,PASS
+gpu_10k_counterfactual_rollout,Parallel Counterfactual Throughput,"3,840,246 futures/s (2.60 ms / 10k)",2.604,2.604,PASS
+polarity_inhibition_falsification,Inhibitory & Contradiction Defense,3/3 (100.0%),100.0,0.3,PASS
+multi_turn_discourse_anaphora,Contextual Pronoun Resolution,2/2 (100.0%),100.0,37.35,PASS
+multi_tenant_api_isolation,Concurrent Service Isolation (10 Tenants),10 tenants / 0 cross-leaks,0.0,13494.44,PASS
+part_c_100k_persistence,"100k-Word Horizon Persistence (100,005 words in 1983.4s)",Cond-A=20/20 (100.0%) | Rev=2/2 | Med=232.30 ms | RSS=1862 MB,100.0,232.3,PASS
+part_d_adversarial_stress_7,7-Condition Adversarial Boundary Suite,7 PASS / 0 PARTIAL / 0 FAIL,100.0,0.0,"7/7 PASS (0 PARTIAL, 0 FAIL)"
+part_a_cladder_50,External Academic: CLADDER-50 (Pearl Causal),33/50 (66.0% vs Rel4 8.0%),66.0,131.34,MEASURED
+part_a_babilong_25,External Academic: BABILong-25 (1k-10k Distractors),25/25 (100.0% vs Rel4 0.0%),100.0,24.42,MEASURED

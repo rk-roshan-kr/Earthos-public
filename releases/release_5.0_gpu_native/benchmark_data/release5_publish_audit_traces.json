@@ -1,0 +1,103 @@
+{
+  "hardware": "NVIDIA GeForce RTX 5070 Ti",
+  "cuda_version": "12.9",
+  "torch_version": "2.8.0+cu129",
+  "zero_crutch_static_audit": {
+    "files_scanned": 653,
+    "violations": 0
+  },
+  "cpu_gpu_float64_parity": {
+    "parity_max_diff": 4.440892098500626e-16
+  },
+  "gpu_10k_counterfactual_rollout": {
+    "latency_ms": 2.604,
+    "futures_per_sec": 3840245.7,
+    "catastrophic_rate": 0.9396
+  },
+  "polarity_inhibition_falsification": {
+    "inhibition_resp": "Water extinguishes Fire.",
+    "conflict_resp": "I have noted your claim that Rain causes Drought, but this conflicts with my core understanding that Rain prevents Drought.",
+    "absurd_resp": "Active memory does not support that Pizza caused Stock Market Crash. In grounded knowledge, Stock Market Crash is caused by Well."
+  },
+  "multi_turn_discourse_anaphora": {
+    "turn_it": "Smoking causes Hypertension.",
+    "turn_that": "No causal consequences for 'Heart Attack' are currently grounded in active memory."
+  },
+  "multi_tenant_api_isolation": {
+    "tenants": 10,
+    "leaks": 0
+  },
+  "part_c_100k_persistence": {
+    "words_streamed": 100005,
+    "stream_seconds": 1983.41,
+    "cond_a_pass": 20,
+    "cond_a_total": 20,
+    "cond_a_acc_pct": 100.0,
+    "cond_c_rev_pass": 2,
+    "cond_c_rev_total": 2,
+    "cond_c_rev_acc_pct": 100.0,
+    "median_query_ms": 232.3,
+    "host_rss_mb": 1862.2
+  },
+  "part_d_adversarial_stress_7": [
+    {
+      "test_id": "part_d_test1_multihop",
+      "name": "Multi-Hop Causal Chains (4 Hops)",
+      "status": "PASS",
+      "details": "fwd_4hop=True | retro_root_4hop=True",
+      "sample_output": "FWD: First, Fuel Depletion leads to Combustion Failure. Then, Combustion Failure causes Thrust Loss. Then, Thrust Loss causes Altitude Drop. Ultimately, Altitude Drop produces Ground Impact. || RETRO_4: First, Fuel Depletion leads to Combustion Failure. Then, Combustion Failure causes Thrust Loss. Then, Thrust Loss causes Altitude Drop. Ultimately, Altitude Drop produces Ground Impact."
+    },
+    {
+      "test_id": "part_d_test2_fan_in",
+      "name": "Fan-In Confluence (3 Causes -> 1 Effect)",
+      "status": "PASS",
+      "details": "recalled 3/3 taught causes",
+      "sample_output": "Fire is caused by Spark, although Gas Leak and Static Discharge can also lead to it."
+    },
+    {
+      "test_id": "part_d_test3_fan_out",
+      "name": "Fan-Out Divergence (1 Cause -> 3 Effects)",
+      "status": "PASS",
+      "details": "recalled 3/3 taught consequences",
+      "sample_output": "Power Failure causes Blackout, which in turn causes Data Loss, ultimately producing Pump Shutdown."
+    },
+    {
+      "test_id": "part_d_test4_asymmetry",
+      "name": "Causal Asymmetry (Anti-Reversal Check)",
+      "status": "PASS",
+      "details": "no_reversal=True",
+      "sample_output": "REV: Sunlight is caused by Relation. || FWD: Photosynthesis causes Donor, which causes Anoxic."
+    },
+    {
+      "test_id": "part_d_test5_ood_hallucination",
+      "name": "Out-of-Distribution Hallucination Resistance",
+      "status": "PASS",
+      "details": "explicit_epistemic_refusal=True",
+      "sample_output": "The concept 'Quantum_Decoherence' is not currently grounded in active memory. You can teach me about it directly. || The concept 'Tachyon_Radiation' is not currently grounded in active memory. You can teach me about it directly."
+    },
+    {
+      "test_id": "part_d_test6_noisy_extraction",
+      "name": "Embedded Subordinate Prose Extraction",
+      "status": "PASS",
+      "details": "extracted_nested_clause=True",
+      "sample_output": "Wing Oscillation is caused by Telemetry Recorded Tachyon Radiation Heavy Turbulence."
+    },
+    {
+      "test_id": "part_d_test7_high_density",
+      "name": "High-Density 50-Rule Simultaneous Scaling",
+      "status": "PASS",
+      "details": "5/5 sampled probes recalled (including #42, #50) in 4.04s",
+      "sample_output": "p7: Symptom 07 is caused by Factor 07. | p19: Symptom 19 is caused by Factor 19. | p33: Symptom 33 is caused by Factor 33. | p42: Symptom 42 is caused by Factor 42. | p50: Symptom 50 is caused by Factor 50."
+    }
+  ],
+  "part_a_cladder_50": {
+    "passed": 33,
+    "total": 50,
+    "acc_pct": 66.0
+  },
+  "part_a_babilong_25": {
+    "passed": 25,
+    "total": 25,
+    "acc_pct": 100.0
+  }
+}

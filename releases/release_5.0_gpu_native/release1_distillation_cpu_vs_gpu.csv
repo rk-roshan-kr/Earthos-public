@@ -1,0 +1,444 @@
+probe_id,domain,probe_type,prompt,expected_symbol,cpu_pre_correct,cpu_post_correct,cpu_latency_ms,cpu_response,gpu_pre_correct,gpu_post_correct,gpu_latency_ms,gpu_response,speedup_factor,exact_agreement
+1,arachnology,forward_prediction,spider causes what?,bite,0,1,0.556,bite,0,1,144.646,bite,0.0,1
+2,arachnology,backward_retrodiction,disease happens due to what?,mosquito,0,1,0.776,mosquito,0,1,8.744,mosquito,0.09,1
+3,arachnology,forward_prediction,human causes what?,disease,0,1,0.877,disease,0,1,8.211,disease,0.11,1
+4,zoology,forward_prediction,animal causes what?,behavior,0,1,1.208,behavior,0,1,9.093,behavior,0.13,1
+5,zoology,backward_retrodiction,climate happens due to what?,habitat,0,1,1.518,habitat,0,1,9.809,habitat,0.15,1
+6,zoology,forward_prediction,predator causes what?,prey,0,1,1.855,prey,0,1,9.682,prey,0.19,1
+7,mycoremediation,forward_prediction,mycoremediation causes what?,pollution,0,1,2.112,pollution,0,1,10.613,pollution,0.2,1
+8,mycoremediation,backward_retrodiction,microorganisms happens due to what?,mycoremediation,0,1,1.96,mycoremediation,0,1,10.089,mycoremediation,0.19,1
+9,mycoremediation,forward_prediction,mycoremediation causes what?,water,0,0,3.047,pollution,0,0,10.162,pollution,0.3,1
+10,mycoecology,forward_prediction,mycoecology causes what?,fungus,0,1,2.901,fungus,0,1,9.507,fungus,0.31,1
+11,mycology,forward_prediction,mushroom causes what?,spore,0,1,3.178,spore,0,1,9.001,spore,0.35,1
+12,mycology,backward_retrodiction,fungus happens due to what?,spore,0,0,3.393,mycoecology,0,0,7.997,mycoecology,0.42,1
+13,mycology,forward_prediction,fungus causes what?,infection,0,1,4.168,infection,0,1,8.707,infection,0.48,1
+14,astrophysics,forward_prediction,black causes what?,light,0,1,3.834,light,0,1,9.184,light,0.42,1
+15,astrophysics,backward_retrodiction,light happens due to what?,star,0,0,4.747,black,0,0,8.625,black,0.55,1
+16,astrophysics,forward_prediction,galaxy causes what?,stars,0,1,4.234,stars,0,1,8.103,stars,0.52,1
+17,biochemistry,forward_prediction,molecule causes what?,reaction,0,1,4.772,reaction,0,1,8.748,reaction,0.55,1
+18,biochemistry,backward_retrodiction,reaction happens due to what?,enzyme,0,0,5.966,molecule,0,0,8.642,molecule,0.69,1
+19,biochemistry,forward_prediction,substrate causes what?,reaction,0,1,4.262,reaction,0,1,9.195,reaction,0.46,1
+20,computing,forward_prediction,code causes what?,error,0,1,5.528,error,0,1,8.698,error,0.64,1
+21,computing,backward_retrodiction,solution happens due to what?,algorithm,0,1,5.914,algorithm,0,1,8.168,algorithm,0.72,1
+22,computing,forward_prediction,compiler causes what?,error,0,1,5.548,error,0,1,9.451,error,0.59,1
+23,neuroscience,forward_prediction,neuroplasticity causes what?,learning,0,1,6.937,learning,0,1,9.215,learning,0.75,1
+24,neuroscience,backward_retrodiction,neurons happens due to what?,synapses,0,1,7.25,synapses,0,1,9.187,synapses,0.79,1
+25,neuroscience,forward_prediction,brain causes what?,hormones,0,1,7.664,hormones,0,1,10.778,hormones,0.71,1
+26,geology,forward_prediction,folding causes what?,mountain,0,1,8.844,mountain,0,1,9.836,mountain,0.9,1
+27,geology,backward_retrodiction,continent happens due to what?,plate,0,1,9.549,plate,0,1,9.746,plate,0.98,1
+28,geology,forward_prediction,volcano causes what?,lava,0,1,10.661,lava,0,1,11.373,lava,0.94,1
+29,thermodynamics,forward_prediction,heat causes what?,temperature,0,1,12.753,temperature,0,1,11.186,temperature,1.14,1
+30,thermodynamics,backward_retrodiction,pressure happens due to what?,temperature,0,1,10.353,temperature,0,1,10.137,temperature,1.02,1
+31,thermodynamics,forward_prediction,pressure causes what?,volume,0,1,14.077,volume,0,1,9.551,volume,1.47,1
+32,ecology,forward_prediction,plants causes what?,soil,0,1,13.373,soil,0,1,12.06,soil,1.11,1
+33,ecology,backward_retrodiction,nutrients happens due to what?,microbes,0,1,13.948,microbes,0,1,10.195,microbes,1.37,1
+34,ecology,forward_prediction,predators causes what?,prey,0,1,10.974,prey,0,1,10.447,prey,1.05,1
+35,optics,forward_prediction,refraction causes what?,light,0,1,12.563,light,0,1,10.776,light,1.17,1
+36,optics,backward_retrodiction,color happens due to what?,dispersion,0,1,15.735,dispersion,0,1,10.946,dispersion,1.44,1
+37,optics,forward_prediction,refractionindex causes what?,angle,0,1,16.251,angle,0,1,10.202,angle,1.59,1
+38,thermodynamicsmodule2,forward_prediction,heat causes what?,temperature,1,1,14.965,temperature,1,1,12.561,temperature,1.19,1
+39,thermodynamicsmodule2,backward_retrodiction,pressure happens due to what?,temperature,1,1,13.343,temperature,1,1,11.397,temperature,1.17,1
+40,thermodynamicsmodule2,forward_prediction,pressure causes what?,volume,1,1,15.21,volume,1,1,11.565,volume,1.32,1
+41,ecologymodule2,forward_prediction,ecology causes what?,environment,0,1,17.666,environment,0,1,10.986,environment,1.61,1
+42,ecologymodule2,backward_retrodiction,plants happens due to what?,ecosystem,0,1,14.504,ecosystem,0,1,10.405,ecosystem,1.39,1
+43,ecologymodule2,forward_prediction,plants causes what?,food,0,0,19.397,soil,0,0,10.95,soil,1.77,1
+44,mycoremediationmodule2,forward_prediction,mycoremediationmodule2 causes what?,pollution,0,1,10.256,pollution,0,1,10.409,pollution,0.99,1
+45,mycoremediationmodule2,backward_retrodiction,microorganism happens due to what?,mycoremediationmodule2,0,1,11.23,mycoremediationmodule2,0,1,10.111,mycoremediationmodule2,1.11,1
+46,mycoremediationmodule2,forward_prediction,mycoremediationmodule2 causes what?,environment,0,1,21.262,environment,0,0,10.541,pollution,2.02,0
+47,astrophysicsmodule2,forward_prediction,blackbody causes what?,temperature,0,1,10.456,temperature,0,1,10.36,temperature,1.01,1
+48,astrophysicsmodule2,backward_retrodiction,mass happens due to what?,star,0,1,10.845,star,0,1,11.437,star,0.95,1
+49,astrophysicsmodule2,forward_prediction,light causes what?,energy,0,1,21.766,energy,0,1,13.87,energy,1.57,1
+50,biochemistrymodule3,forward_prediction,molecule causes what?,reaction,1,1,30.619,reaction,1,1,12.54,reaction,2.44,1
+51,biochemistrymodule3,backward_retrodiction,reaction happens due to what?,enzyme,0,0,32.177,molecule,0,0,12.028,molecule,2.68,1
+52,biochemistrymodule3,forward_prediction,substrate causes what?,reaction,1,1,32.371,reaction,1,1,13.856,reaction,2.34,1
+53,computingmodule3,forward_prediction,computingmodule3 causes what?,code,0,1,16.699,code,0,1,13.279,code,1.26,1
+54,computingmodule3,backward_retrodiction,error happens due to what?,word1,0,0,32.517,code,0,0,13.287,code,2.45,1
+55,computingmodule3,forward_prediction,word2 causes what?,result,0,1,11.941,result,0,1,12.791,result,0.93,1
+56,neurosciencemodule3,forward_prediction,brain causes what?,thought,0,0,32.498,hormones,0,0,14.47,hormones,2.25,1
+57,neurosciencemodule3,backward_retrodiction,information happens due to what?,memory,0,1,17.988,memory,0,1,13.818,memory,1.3,1
+58,neurosciencemodule3,forward_prediction,emotions causes what?,personality,0,1,18.214,personality,0,1,13.285,personality,1.37,1
+59,geologymodule3,forward_prediction,mountains causes what?,climate,0,1,18.418,climate,0,1,12.997,climate,1.42,1
+60,geologymodule3,backward_retrodiction,weather happens due to what?,oceans,0,1,19.779,oceans,0,1,14.251,oceans,1.39,1
+61,geologymodule3,forward_prediction,volcanoes causes what?,earthquakes,0,1,19.769,earthquakes,0,1,13.009,earthquakes,1.52,1
+62,thermodynamicsmodule3,forward_prediction,heat causes what?,temperature,1,1,38.523,temperature,1,1,13.209,temperature,2.92,1
+63,thermodynamicsmodule3,backward_retrodiction,pressure happens due to what?,temperature,1,1,38.406,temperature,1,1,14.742,temperature,2.61,1
+64,thermodynamicsmodule3,forward_prediction,pressure causes what?,volume,1,1,38.481,volume,1,1,13.873,volume,2.77,1
+65,ecologymodule3,forward_prediction,ecologymodule3 causes what?,ecologymodule3,0,0,19.667,spider,0,0,13.379,spider,1.47,1
+66,ecologymodule3,backward_retrodiction,ecologymodule2 happens due to what?,ecologymodule3,0,1,13.618,ecologymodule3,0,1,14.279,ecologymodule3,0.95,1
+67,ecologymodule3,forward_prediction,ecologymodule3 causes what?,ecologymodule1,0,1,35.38,ecologymodule1,0,0,14.715,ecologymodule2,2.4,0
+68,opticsmodule3,forward_prediction,refraction causes what?,light,1,1,40.302,light,1,1,12.481,light,3.23,1
+69,astrophysicsmodule4,forward_prediction,blackbody causes what?,temperature,1,1,37.119,temperature,1,1,12.073,temperature,3.07,1
+70,astrophysicsmodule4,backward_retrodiction,mass happens due to what?,star,1,1,27.631,star,1,1,14.992,star,1.84,1
+71,astrophysicsmodule4,forward_prediction,starlight causes what?,energy,0,1,12.915,energy,0,1,10.452,energy,1.24,1
+72,biochemistrymodule4,forward_prediction,molecule causes what?,reaction,1,1,29.427,reaction,1,1,10.381,reaction,2.83,1
+73,biochemistrymodule4,backward_retrodiction,reaction happens due to what?,enzyme,0,1,26.081,enzyme,0,0,10.215,molecule,2.55,0
+74,biochemistrymodule4,forward_prediction,substrate causes what?,reaction,1,1,26.108,reaction,1,1,11.177,reaction,2.34,1
+75,computingmodule4,forward_prediction,word1 causes what?,word2,0,1,25.76,word2,0,0,11.056,error,2.33,0
+76,computingmodule4,backward_retrodiction,word3 happens due to what?,word2,0,1,13.449,word2,0,1,10.344,word2,1.3,1
+77,computingmodule4,forward_prediction,word3 causes what?,word4,0,1,25.862,word4,0,1,10.52,word4,2.46,1
+78,astrobiologymodule2,forward_prediction,biosphere causes what?,life,0,1,13.678,life,0,1,10.336,life,1.32,1
+79,astrobiologymodule2,backward_retrodiction,organism happens due to what?,life,0,1,14.008,life,0,1,10.114,life,1.39,1
+80,astrobiologymodule2,forward_prediction,organism causes what?,ecosystem,0,1,28.8,ecosystem,0,1,10.856,ecosystem,2.65,1
+81,geologymodule4,forward_prediction,geology causes what?,mountain,0,1,17.71,mountain,0,1,12.908,mountain,1.37,1
+82,geologymodule4,backward_retrodiction,volcano happens due to what?,geology,0,1,31.883,geology,0,1,11.961,geology,2.67,1
+83,geologymodule4,forward_prediction,geology causes what?,earthquake,0,1,31.5,earthquake,0,0,11.648,mountain,2.7,0
+84,thermodynamicsmodule4,forward_prediction,entropy causes what?,temperature,0,1,15.668,temperature,0,1,11.745,temperature,1.33,1
+85,thermodynamicsmodule4,backward_retrodiction,energy happens due to what?,heat,0,0,30.1,starlight,0,0,12.605,light,2.39,0
+86,thermodynamicsmodule4,forward_prediction,work causes what?,force,0,1,17.896,force,0,1,11.038,force,1.62,1
+87,ecologymodule4,forward_prediction,ecology causes what?,population,0,0,36.336,environment,0,0,12.871,environment,2.82,1
+88,ecologymodule4,backward_retrodiction,habitat happens due to what?,ecology,0,1,33.601,ecology,0,1,11.893,ecology,2.83,1
+89,ecologymodule4,forward_prediction,ecology causes what?,climate,0,0,33.066,environment,0,0,11.955,habitat,2.77,0
+90,opticsmodule4,forward_prediction,refraction causes what?,angle,0,0,33.073,light,0,0,10.507,light,3.15,1
+91,opticsmodule4,backward_retrodiction,wavelength happens due to what?,dispersion,0,1,16.019,dispersion,0,1,11.939,dispersion,1.34,1
+92,opticsmodule4,forward_prediction,refractionindex causes what?,medium,0,0,35.3,angle,0,0,10.888,angle,3.24,1
+93,astrobiology,forward_prediction,life causes what?,organism,1,1,39.195,organism,1,1,11.692,organism,3.35,1
+94,astrobiology,backward_retrodiction,water happens due to what?,earth,0,1,46.27,earth,0,1,12.094,earth,3.83,1
+95,astrobiology,forward_prediction,water causes what?,liquid,0,1,45.6,liquid,0,1,11.945,liquid,3.82,1
+96,biochemistrymodule5,forward_prediction,molecular causes what?,reaction,0,1,24.132,reaction,0,1,11.857,reaction,2.04,1
+97,computingmodule5,forward_prediction,computingmodule5 causes what?,code,0,1,23.916,code,0,1,11.8,code,2.03,1
+98,computingmodule5,backward_retrodiction,module happens due to what?,word1,0,1,24.506,word1,0,1,12.402,word1,1.98,1
+99,computingmodule5,forward_prediction,word2 causes what?,output,0,1,47.817,output,0,0,13.464,result,3.55,0
+100,neurosciencemodule5,forward_prediction,brain causes what?,thoughts,0,0,50.336,hormones,0,0,12.326,hormones,4.08,1
+101,neurosciencemodule5,backward_retrodiction,information happens due to what?,memory,1,1,49.465,memory,1,1,11.756,memory,4.21,1
+102,neurosciencemodule5,forward_prediction,neurons causes what?,synapses,0,1,48.169,synapses,0,1,11.819,synapses,4.08,1
+103,geologymodule5,forward_prediction,mountain causes what?,valley,0,1,48.821,valley,0,1,11.833,valley,4.13,1
+104,geologymodule5,backward_retrodiction,lake happens due to what?,river,0,1,25.529,river,0,1,11.786,river,2.17,1
+105,geologymodule5,forward_prediction,volcano causes what?,lava,1,1,46.36,lava,1,1,15.018,lava,3.09,1
+106,thermodynamicsmodule5,forward_prediction,heat causes what?,temperature,1,1,36.602,temperature,1,1,10.486,temperature,3.49,1
+107,thermodynamicsmodule5,backward_retrodiction,thermalenergy happens due to what?,temperature,0,1,19.83,temperature,0,1,9.649,temperature,2.06,1
+108,thermodynamicsmodule5,forward_prediction,thermalenergy causes what?,heattransfer,0,1,32.744,heattransfer,0,1,10.106,heattransfer,3.24,1
+109,ecologymodule5,forward_prediction,ecology causes what?,population,0,1,34.372,population,0,1,10.479,population,3.28,1
+110,ecologymodule5,backward_retrodiction,habitat happens due to what?,ecology,1,1,32.68,ecology,1,1,10.079,ecology,3.24,1
+111,ecologymodule5,forward_prediction,ecology causes what?,climate,0,1,33.519,climate,0,0,10.233,habitat,3.28,0
+112,opticsmodule5,forward_prediction,refraction causes what?,light,1,1,35.232,light,1,1,11.175,light,3.15,1
+113,opticsmodule5,backward_retrodiction,wavelength happens due to what?,dispersion,1,1,33.436,dispersion,1,1,10.702,dispersion,3.12,1
+114,opticsmodule5,forward_prediction,refractionindex causes what?,medium,0,1,37.597,medium,0,1,10.457,medium,3.6,1
+115,astrophysicsmodule6,forward_prediction,blackbody causes what?,temperature,1,1,32.647,temperature,1,1,10.506,temperature,3.11,1
+116,astrophysicsmodule6,backward_retrodiction,mass happens due to what?,star,1,1,32.778,star,1,1,10.119,star,3.24,1
+117,astrophysicsmodule6,forward_prediction,light causes what?,energy,1,1,32.942,energy,1,1,10.353,energy,3.18,1
+118,biochemistrymodule6,forward_prediction,molecules causes what?,reaction,0,1,16.691,reaction,0,1,9.781,reaction,1.71,1
+119,biochemistrymodule6,backward_retrodiction,reaction happens due to what?,enzymes,0,0,34.57,molecule,0,0,10.466,molecule,3.3,1
+120,biochemistrymodule6,forward_prediction,cells causes what?,growth,0,1,17.652,growth,0,1,11.092,growth,1.59,1
+121,computingmodule6,forward_prediction,computingmodule6 causes what?,cognitive,0,1,17.636,cognitive,0,1,11.718,cognitive,1.5,1
+122,computingmodule6,backward_retrodiction,memory happens due to what?,cognitive,0,1,35.141,cognitive,0,1,10.557,cognitive,3.33,1
+123,computingmodule6,forward_prediction,memory causes what?,attention,0,0,34.92,information,0,0,10.249,information,3.41,1
+124,neurosciencemodule6,forward_prediction,brain causes what?,thought,0,1,36.092,thought,0,1,10.266,thought,3.52,1
+125,neurosciencemodule6,backward_retrodiction,memory happens due to what?,thought,0,1,36.893,thought,0,1,9.779,thought,3.77,1
+126,neurosciencemodule6,forward_prediction,memory causes what?,image,0,0,41.868,information,0,0,10.191,information,4.11,1
+127,geologymodule6,forward_prediction,mountains causes what?,valleys,0,1,51.272,valleys,0,0,13.03,climate,3.93,0
+128,geologymodule6,backward_retrodiction,atmosphere happens due to what?,oceans,0,1,26.029,oceans,0,1,12.874,oceans,2.02,1
+129,geologymodule6,forward_prediction,volcanoes causes what?,earthquakes,1,1,55.745,earthquakes,1,1,12.037,earthquakes,4.63,1
+130,thermodynamicsmodule6,forward_prediction,heat causes what?,temperature,1,1,46.769,temperature,1,1,9.299,temperature,5.03,1
+131,thermodynamicsmodule6,backward_retrodiction,work happens due to what?,energy,0,1,51.665,energy,0,1,12.331,energy,4.19,1
+132,thermodynamicsmodule6,forward_prediction,entropy causes what?,disorder,0,1,56.405,disorder,0,0,12.414,temperature,4.54,0
+133,nanotechnology,forward_prediction,nanoparticles causes what?,fabrication,0,1,29.828,fabrication,0,1,11.913,fabrication,2.5,1
+134,nanotechnology,backward_retrodiction,materials happens due to what?,synthesis,0,1,25.763,synthesis,0,1,13.021,synthesis,1.98,1
+135,nanotechnology,forward_prediction,assembly causes what?,structures,0,1,27.072,structures,0,1,11.69,structures,2.32,1
+136,opticsmodule6,forward_prediction,refraction causes what?,angle,0,0,48.502,light,0,0,12.312,light,3.94,1
+137,opticsmodule6,backward_retrodiction,wavelength happens due to what?,dispersion,1,1,53.598,dispersion,1,1,14.738,dispersion,3.64,1
+138,opticsmodule6,forward_prediction,totalinternalrefraction causes what?,angle,0,1,21.005,angle,0,1,10.98,angle,1.91,1
+139,astrophysicsmodule7,forward_prediction,blackbody causes what?,temperature,1,1,39.523,temperature,1,1,10.955,temperature,3.61,1
+140,astrophysicsmodule7,backward_retrodiction,mass happens due to what?,star,1,1,39.665,star,1,1,10.564,star,3.75,1
+141,astrophysicsmodule7,forward_prediction,light causes what?,energy,1,1,38.273,energy,1,1,9.521,energy,4.02,1
+142,biochemistrymodule7,forward_prediction,molecule causes what?,reaction,1,1,39.87,reaction,1,1,9.547,reaction,4.18,1
+143,biochemistrymodule7,backward_retrodiction,reaction happens due to what?,enzyme,0,0,43.21,molecule,0,0,11.467,molecule,3.77,1
+144,biochemistrymodule7,forward_prediction,substrate causes what?,reaction,1,1,44.143,reaction,1,1,10.23,reaction,4.32,1
+145,computingmodule7,forward_prediction,computingmodule7 causes what?,program,0,1,19.621,program,0,1,10.984,program,1.79,1
+146,computingmodule7,backward_retrodiction,word2 happens due to what?,word1,1,1,39.151,word1,1,1,10.131,word1,3.86,1
+147,computingmodule7,forward_prediction,word2 causes what?,word3,0,1,38.07,word3,0,1,9.813,word3,3.88,1
+148,neurosciencemodule7,forward_prediction,brain causes what?,thoughts,0,1,39.928,thoughts,0,0,10.752,thought,3.71,0
+149,neurosciencemodule7,backward_retrodiction,emotions happens due to what?,thoughts,0,1,38.845,thoughts,0,1,10.292,thoughts,3.77,1
+150,neurosciencemodule7,forward_prediction,emotions causes what?,body,0,1,40.179,body,0,0,10.083,personality,3.98,0
+151,geologymodule7,forward_prediction,geologymodule7 causes what?,mountain,0,1,20.869,mountain,0,1,10.844,mountain,1.92,1
+152,geologymodule7,backward_retrodiction,river happens due to what?,geologymodule7,0,1,40.251,geologymodule7,0,1,9.603,geologymodule7,4.19,1
+153,geologymodule7,forward_prediction,geologymodule7 causes what?,volcano,0,1,49.736,volcano,0,0,10.117,mountain,4.92,0
+154,thermodynamicsmodule7,forward_prediction,entropy causes what?,temperature,0,1,60.862,temperature,1,1,12.905,temperature,4.72,1
+155,thermodynamicsmodule7,backward_retrodiction,heat happens due to what?,work,0,1,60.896,work,0,1,11.53,work,5.28,1
+156,thermodynamicsmodule7,forward_prediction,pressure causes what?,temperature,0,0,61.945,volume,0,0,12.627,volume,4.91,1
+157,ecologymodule7,forward_prediction,ecology causes what?,population,0,1,61.404,population,0,1,11.546,population,5.32,1
+158,ecologymodule7,backward_retrodiction,habitat happens due to what?,ecology,1,1,42.713,ecology,1,1,11.526,ecology,3.71,1
+159,ecologymodule7,forward_prediction,ecology causes what?,climate,0,1,56.174,climate,0,0,12.545,habitat,4.48,0
+160,opticsmodule7,forward_prediction,refraction causes what?,light,1,1,62.194,light,1,1,12.322,light,5.05,1
+161,opticsmodule7,backward_retrodiction,color happens due to what?,dispersion,1,1,61.56,dispersion,1,1,11.789,dispersion,5.22,1
+162,opticsmodule7,forward_prediction,refractionindex causes what?,medium,1,1,61.914,medium,1,1,13.872,medium,4.46,1
+163,astrophysicsmodule8,forward_prediction,blackbody causes what?,temperature,1,1,59.1,temperature,1,1,13.709,temperature,4.31,1
+164,astrophysicsmodule8,backward_retrodiction,mass happens due to what?,star,1,1,45.916,star,1,1,12.115,star,3.79,1
+165,astrophysicsmodule8,forward_prediction,light causes what?,energy,1,1,39.261,energy,1,1,9.859,energy,3.98,1
+166,biochemistrymodule8,forward_prediction,molecules causes what?,reaction,1,1,39.499,reaction,1,1,10.528,reaction,3.75,1
+167,biochemistrymodule8,backward_retrodiction,reaction happens due to what?,enzymes,0,0,39.895,molecule,0,0,11.078,molecule,3.6,1
+168,biochemistrymodule8,forward_prediction,substrates causes what?,reaction,0,1,20.32,reaction,0,1,9.447,reaction,2.15,1
+169,computingmodule8,forward_prediction,computingmodule8 causes what?,word1,0,1,20.459,word1,0,1,10.682,word1,1.92,1
+170,computingmodule8,backward_retrodiction,word2 happens due to what?,word1,1,1,41.943,word1,1,1,10.096,word1,4.15,1
+171,computingmodule8,forward_prediction,word2 causes what?,word3,1,1,42.068,word3,1,1,10.392,word3,4.05,1
+172,neurosciencemodule8,forward_prediction,brain causes what?,thoughts,1,1,42.167,thoughts,0,1,12.264,thoughts,3.44,1
+173,neurosciencemodule8,backward_retrodiction,information happens due to what?,memory,1,1,42.789,memory,1,1,10.951,memory,3.91,1
+174,neurosciencemodule8,forward_prediction,neurons causes what?,synapses,1,1,42.608,synapses,1,1,10.905,synapses,3.91,1
+175,geologymodule8,forward_prediction,geologymodule8 causes what?,mountain,0,1,21.095,mountain,0,1,10.303,mountain,2.05,1
+176,geologymodule8,backward_retrodiction,volcano happens due to what?,geologymodule8,0,1,45.146,geologymodule8,0,1,11.953,geologymodule8,3.78,1
+177,geologymodule8,forward_prediction,geologymodule8 causes what?,earthquakes,0,1,41.136,earthquakes,0,0,12.553,mountain,3.28,0
+178,thermodynamicsmodule8,forward_prediction,heat causes what?,temperature,1,1,45.02,temperature,1,1,11.508,temperature,3.91,1
+179,thermodynamicsmodule8,backward_retrodiction,thermalenergy happens due to what?,temperature,1,1,43.493,temperature,1,1,11.403,temperature,3.81,1
+180,thermodynamicsmodule8,forward_prediction,thermalenergy causes what?,heattransfer,1,1,63.309,heattransfer,1,1,14.31,heattransfer,4.42,1
+181,ecologymodule8,forward_prediction,ecology causes what?,environment,0,0,54.404,climate,0,0,14.209,habitat,3.83,0
+182,ecologymodule8,backward_retrodiction,soil happens due to what?,plants,1,1,56.187,plants,1,1,13.093,plants,4.29,1
+183,ecologymodule8,forward_prediction,animals causes what?,predators,0,1,32.505,predators,0,1,12.526,predators,2.59,1
+184,opticsmodule8,forward_prediction,refraction causes what?,light,1,1,64.538,light,1,1,13.211,light,4.89,1
+185,opticsmodule8,backward_retrodiction,angle happens due to what?,refraction,1,1,58.38,refraction,1,1,13.65,refraction,4.28,1
+186,opticsmodule8,forward_prediction,refraction causes what?,medium,0,0,50.679,light,0,0,14.106,light,3.59,1
+187,astrophysicsmodule9,forward_prediction,blackbody causes what?,temperature,1,1,54.177,temperature,1,1,10.014,temperature,5.41,1
+188,astrophysicsmodule9,backward_retrodiction,mass happens due to what?,star,1,1,63.212,star,1,1,12.53,star,5.04,1
+189,astrophysicsmodule9,forward_prediction,light causes what?,energy,1,1,60.577,energy,1,1,12.783,energy,4.74,1
+190,biochemistrymodule9,forward_prediction,molecule causes what?,reaction,1,1,43.078,reaction,1,1,11.163,reaction,3.86,1
+191,biochemistrymodule9,backward_retrodiction,reaction happens due to what?,enzyme,0,1,42.108,enzyme,0,0,14.862,molecule,2.83,0
+192,biochemistrymodule9,forward_prediction,substrate causes what?,reaction,1,1,42.453,reaction,1,1,15.017,reaction,2.83,1
+193,computingmodule9,forward_prediction,computingmodule9 causes what?,code,0,1,22.968,code,0,1,14.697,code,1.56,1
+194,computingmodule9,backward_retrodiction,user happens due to what?,word1,0,1,22.86,word1,0,1,15.373,word1,1.49,1
+195,computingmodule9,forward_prediction,word2 causes what?,error,0,0,41.969,word3,0,0,13.13,word3,3.2,1
+196,neurosciencemodule9,forward_prediction,brain causes what?,thoughts,1,1,42.873,thoughts,1,1,11.806,thoughts,3.63,1
+197,neurosciencemodule9,backward_retrodiction,emotions happens due to what?,thoughts,1,1,42.167,thoughts,1,1,12.455,thoughts,3.39,1
+198,neurosciencemodule9,forward_prediction,emotions causes what?,body,1,1,41.605,body,0,1,12.488,body,3.33,1
+199,geologymodule9,forward_prediction,geology causes what?,mountain,0,1,41.436,mountain,1,1,13.72,mountain,3.02,1
+200,geologymodule9,backward_retrodiction,continent happens due to what?,plate,1,1,43.784,plate,1,1,15.52,plate,2.82,1
+201,geologymodule9,forward_prediction,volcano causes what?,lava,1,1,44.425,lava,1,1,16.103,lava,2.76,1
+202,thermodynamicsmodule9,forward_prediction,entropy causes what?,temperature,1,1,43.925,temperature,1,1,14.491,temperature,3.03,1
+203,thermodynamicsmodule9,backward_retrodiction,energy happens due to what?,heat,0,0,41.433,light,0,0,14.645,light,2.83,1
+204,thermodynamicsmodule9,forward_prediction,work causes what?,force,0,1,41.939,force,0,1,15.497,force,2.71,1
+205,acousticsmodule7,forward_prediction,sound causes what?,wave,0,1,21.789,wave,0,1,17.216,wave,1.27,1
+206,acousticsmodule7,backward_retrodiction,sound happens due to what?,frequency,0,1,46.504,frequency,0,1,16.701,frequency,2.78,1
+207,acousticsmodule7,forward_prediction,vibration causes what?,sound,0,1,27.498,sound,0,1,16.498,sound,1.67,1
+208,acoustics,forward_prediction,sound causes what?,wave,1,1,56.452,wave,1,1,16.03,wave,3.52,1
+209,acoustics,backward_retrodiction,sound happens due to what?,frequency,0,1,66.252,frequency,1,1,15.957,frequency,4.15,1
+210,acoustics,forward_prediction,amplitude causes what?,sound,0,1,33.785,sound,0,1,18.135,sound,1.86,1
+211,astrophysicsmodule10,forward_prediction,blackbody causes what?,temperature,1,1,65.883,temperature,1,1,16.79,temperature,3.92,1
+212,astrophysicsmodule10,backward_retrodiction,light happens due to what?,blackbody,0,0,67.182,refraction,0,0,17.946,refraction,3.74,1
+213,astrophysicsmodule10,forward_prediction,blackbody causes what?,photons,0,0,67.653,temperature,0,0,17.823,temperature,3.8,1
+214,biochemistrymodule10,forward_prediction,molecules causes what?,reaction,1,1,66.923,reaction,1,1,17.591,reaction,3.8,1
+215,biochemistrymodule10,backward_retrodiction,reaction happens due to what?,enzymes,0,0,50.262,enzyme,0,0,15.43,molecule,3.26,0
+216,biochemistrymodule10,forward_prediction,proteins causes what?,reaction,0,1,22.61,reaction,0,1,13.685,reaction,1.65,1
+217,computingmodule10,forward_prediction,computingmodule10 causes what?,program,0,1,23.49,program,0,1,14.057,program,1.67,1
+218,computingmodule10,backward_retrodiction,word2 happens due to what?,word1,1,1,51.594,word1,1,1,19.384,word1,2.66,1
+219,computingmodule10,forward_prediction,word2 causes what?,word3,1,1,49.435,word3,1,1,15.112,word3,3.27,1
+220,neurosciencemodule10,forward_prediction,brain causes what?,thought,0,0,44.975,thoughts,0,0,14.063,thoughts,3.2,1
+221,neurosciencemodule10,backward_retrodiction,memory happens due to what?,thought,1,1,47.69,thought,1,1,24.9,thought,1.92,1
+222,neurosciencemodule10,forward_prediction,memory causes what?,image,0,0,43.63,information,0,0,25.902,information,1.68,1
+223,geologymodule10,forward_prediction,mountain causes what?,valley,1,1,46.05,valley,1,1,26.231,valley,1.76,1
+224,geologymodule10,backward_retrodiction,ocean happens due to what?,river,0,1,23.688,river,0,1,15.909,river,1.49,1
+225,geologymodule10,forward_prediction,volcano causes what?,lava,1,1,52.191,lava,1,1,14.796,lava,3.53,1
+226,thermodynamicsmodule10,forward_prediction,change causes what?,temperature,0,1,23.885,temperature,0,1,15.006,temperature,1.59,1
+227,thermodynamicsmodule10,backward_retrodiction,energy happens due to what?,heat,0,0,46.777,light,0,0,17.334,light,2.7,1
+228,thermodynamicsmodule10,forward_prediction,energy causes what?,work,1,1,45.725,work,1,1,19.196,work,2.38,1
+229,ecologymodule10,forward_prediction,ecologymodule10 causes what?,ecologymodule9,0,1,35.055,ecologymodule9,0,1,20.241,ecologymodule9,1.73,1
+230,ecologymodule10,backward_retrodiction,ecologymodule10 happens due to what?,ecologymodule9,0,1,66.254,ecologymodule9,0,1,18.641,ecologymodule9,3.55,1
+231,ecologymodule10,forward_prediction,ecologymodule10 causes what?,ecologymodule11,0,1,70.949,ecologymodule11,0,0,18.088,ecologymodule9,3.92,0
+232,opticsmodule10,forward_prediction,refraction causes what?,angle,0,0,72.279,light,0,0,18.145,light,3.98,1
+233,opticsmodule10,backward_retrodiction,wavelength happens due to what?,dispersion,1,1,67.078,dispersion,1,1,16.164,dispersion,4.15,1
+234,opticsmodule10,forward_prediction,totalinternalreflection causes what?,angle,0,1,35.305,angle,0,1,27.757,angle,1.27,1
+235,astrophysicsmodule11,forward_prediction,blackbody causes what?,temperature,1,1,70.336,temperature,1,1,18.197,temperature,3.87,1
+236,astrophysicsmodule11,backward_retrodiction,spaceweather happens due to what?,solarflare,0,1,36.279,solarflare,0,1,19.085,solarflare,1.9,1
+237,astrophysicsmodule11,forward_prediction,starformation causes what?,galaxy,0,1,31.596,galaxy,0,1,19.689,galaxy,1.6,1
+238,biochemistrymodule11,forward_prediction,molecular causes what?,reaction,1,1,51.176,reaction,1,1,15.67,reaction,3.27,1
+239,biochemistrymodule11,backward_retrodiction,reaction happens due to what?,enzyme,1,1,52.359,enzyme,0,1,15.899,enzyme,3.29,1
+240,biochemistrymodule11,forward_prediction,substrate causes what?,reaction,1,1,58.106,reaction,1,1,17.104,reaction,3.4,1
+241,computingmodule11,forward_prediction,computingmodule11 causes what?,instruction,0,1,27.031,instruction,0,1,18.058,instruction,1.5,1
+242,neurosciencemodule11,forward_prediction,brain causes what?,thoughts,1,1,51.788,thoughts,1,1,23.889,thoughts,2.17,1
+243,neurosciencemodule11,backward_retrodiction,emotions happens due to what?,thoughts,1,1,49.077,thoughts,1,1,18.157,thoughts,2.7,1
+244,neurosciencemodule11,forward_prediction,emotions causes what?,body,1,1,49.311,body,1,1,17.972,body,2.74,1
+245,geologymodule11,forward_prediction,geologymodule11 causes what?,mountain,0,1,25.56,mountain,0,1,19.83,mountain,1.29,1
+246,geologymodule11,backward_retrodiction,river happens due to what?,geologymodule11,0,1,51.658,geologymodule11,0,1,17.267,geologymodule11,2.99,1
+247,geologymodule11,forward_prediction,geologymodule11 causes what?,volcano,0,1,48.857,volcano,0,0,15.965,mountain,3.06,0
+248,thermodynamicsmodule11,forward_prediction,heat causes what?,temperature,1,1,49.726,temperature,1,1,17.1,temperature,2.91,1
+249,thermodynamicsmodule11,backward_retrodiction,work happens due to what?,energy,1,1,53.335,energy,1,1,19.282,energy,2.77,1
+250,thermodynamicsmodule11,forward_prediction,entropy causes what?,disorder,0,0,74.716,temperature,0,0,20.04,temperature,3.73,1
+251,ecologymodule11,forward_prediction,ecologymodule11 causes what?,ecologymodule10,0,1,73.729,ecologymodule10,0,1,19.948,ecologymodule10,3.7,1
+252,neuroimaging,forward_prediction,mri causes what?,brain,0,1,29.985,brain,0,1,21.376,brain,1.4,1
+253,neuroimaging,backward_retrodiction,water happens due to what?,t1,0,1,73.762,t1,0,0,22.291,earth,3.31,0
+254,neuroimaging,forward_prediction,mri causes what?,stroke,0,1,72.497,stroke,0,0,28.022,brain,2.59,0
+255,astrophysicsmodule12,forward_prediction,blackbody causes what?,temperature,1,1,63.534,temperature,1,1,20.691,temperature,3.07,1
+256,astrophysicsmodule12,backward_retrodiction,spaceweather happens due to what?,solarflare,1,1,64.934,solarflare,1,1,18.19,solarflare,3.57,1
+257,astrophysicsmodule12,forward_prediction,starformation causes what?,galaxyformation,0,1,71.259,galaxyformation,0,0,32.998,galaxy,2.16,0
+258,biochemistrymodule12,forward_prediction,molecular causes what?,reaction,1,1,54.491,reaction,1,1,23.026,reaction,2.37,1
+259,computingmodule12,forward_prediction,computingmodule12 causes what?,cognitive,0,1,26.274,cognitive,0,1,26.537,cognitive,0.99,1
+260,computingmodule12,backward_retrodiction,thought happens due to what?,cognitive,0,0,52.688,brain,0,0,21.184,brain,2.49,1
+261,computingmodule12,forward_prediction,thought causes what?,memory,1,1,54.686,memory,1,1,17.952,memory,3.05,1
+262,neurosciencemodule12,forward_prediction,brain causes what?,thoughts,1,1,57.218,thoughts,1,1,18.145,thoughts,3.15,1
+263,neurosciencemodule12,backward_retrodiction,emotions happens due to what?,thoughts,1,1,50.976,thoughts,1,1,16.929,thoughts,3.01,1
+264,neurosciencemodule12,forward_prediction,emotions causes what?,behavior,0,0,49.911,body,0,0,17.03,body,2.93,1
+265,geologymodule12,forward_prediction,geologymodule12 causes what?,mountain,0,1,25.758,mountain,0,1,20.036,mountain,1.29,1
+266,geologymodule12,backward_retrodiction,volcano happens due to what?,geologymodule12,0,1,50.615,geologymodule12,0,1,16.716,geologymodule12,3.03,1
+267,geologymodule12,forward_prediction,geologymodule12 causes what?,earthquake,0,1,52.464,earthquake,0,0,17.065,mountain,3.07,0
+268,thermodynamicsmodule12,forward_prediction,entropy causes what?,increase,0,0,56.224,temperature,0,0,20.732,temperature,2.71,1
+269,thermodynamicsmodule12,backward_retrodiction,decreases happens due to what?,temperature,0,1,33.054,temperature,0,1,25.969,temperature,1.27,1
+270,thermodynamicsmodule12,forward_prediction,work causes what?,increases,0,0,54.562,force,0,0,26.234,force,2.08,1
+271,acousticsmodule,forward_prediction,soundwave causes what?,frequency,0,1,39.823,frequency,0,1,27.382,frequency,1.45,1
+272,acousticsmodule,backward_retrodiction,amplitude happens due to what?,soundwave,0,1,78.738,soundwave,0,1,22.139,soundwave,3.56,1
+273,acousticsmodule,forward_prediction,soundwave causes what?,duration,0,1,78.017,duration,0,0,29.533,frequency,2.64,0
+274,opticsmodule12,forward_prediction,refraction causes what?,light,1,1,69.244,light,1,1,23.49,light,2.95,1
+275,opticsmodule12,backward_retrodiction,color happens due to what?,dispersion,1,1,78.495,dispersion,1,1,22.078,dispersion,3.56,1
+276,opticsmodule12,forward_prediction,refractionindex causes what?,angle,0,0,79.316,medium,0,0,18.731,medium,4.23,1
+277,astrophysicsmodule13,forward_prediction,blackbody causes what?,temperature,1,1,78.618,temperature,1,1,21.267,temperature,3.7,1
+278,astrophysicsmodule13,backward_retrodiction,mass happens due to what?,star,1,1,58.217,star,1,1,15.389,star,3.78,1
+279,astrophysicsmodule13,forward_prediction,star causes what?,radius,0,0,52.903,mass,0,0,18.599,mass,2.84,1
+280,biochemistrymodule13,forward_prediction,molecular causes what?,reaction,1,1,52.145,reaction,1,1,17.369,reaction,3.0,1
+281,computingmodule13,forward_prediction,computingmodule13 causes what?,learning,0,1,25.964,learning,0,1,18.169,learning,1.43,1
+282,computingmodule13,backward_retrodiction,problemsolving happens due to what?,computingmodule13,0,1,26.706,computingmodule13,0,1,18.707,computingmodule13,1.43,1
+283,computingmodule13,forward_prediction,computingmodule13 causes what?,memory,0,1,51.843,memory,0,0,15.737,learning,3.29,0
+284,neurosciencemodule13,forward_prediction,brain causes what?,thoughts,1,1,52.774,thoughts,1,1,15.267,thoughts,3.46,1
+285,neurosciencemodule13,backward_retrodiction,memory happens due to what?,thoughts,0,0,52.622,thought,0,0,14.729,thought,3.57,1
+286,neurosciencemodule13,forward_prediction,memory causes what?,information,1,1,57.691,information,1,1,18.487,information,3.12,1
+287,geologymodule13,forward_prediction,geologymodule13 causes what?,mountain,0,1,27.687,mountain,0,1,18.548,mountain,1.49,1
+288,geologymodule13,backward_retrodiction,river happens due to what?,geologymodule13,0,1,53.854,geologymodule13,0,1,16.59,geologymodule13,3.25,1
+289,geologymodule13,forward_prediction,geologymodule13 causes what?,climate,0,1,55.333,climate,0,1,18.31,climate,3.02,1
+290,thermodynamicsmodule13,forward_prediction,thermodynamic causes what?,equilibrium,0,1,28.211,equilibrium,0,1,21.479,equilibrium,1.31,1
+291,thermodynamicsmodule13,backward_retrodiction,pressure happens due to what?,temperature,1,1,59.947,temperature,1,1,20.007,temperature,3.0,1
+292,thermodynamicsmodule13,forward_prediction,heat causes what?,work,0,0,56.457,temperature,0,0,19.599,temperature,2.88,1
+293,ecologymodule13,forward_prediction,ecologymodule13 causes what?,environment,0,1,40.747,environment,0,1,19.926,environment,2.04,1
+294,ecologymodule13,backward_retrodiction,species happens due to what?,ecologymodule13,0,1,27.247,ecologymodule13,0,1,21.896,ecologymodule13,1.24,1
+295,ecologymodule13,forward_prediction,ecologymodule13 causes what?,habitat,0,1,56.288,habitat,0,1,16.882,habitat,3.33,1
+296,opticsmodule13,forward_prediction,image causes what?,color,0,1,69.415,color,0,1,17.837,color,3.89,1
+297,opticsmodule13,backward_retrodiction,size happens due to what?,object,0,1,41.678,object,0,1,23.682,object,1.76,1
+298,opticsmodule13,forward_prediction,angle causes what?,light,0,1,81.946,light,0,1,20.646,light,3.97,1
+299,astrophysicsmodule14,forward_prediction,blackbody causes what?,temperature,1,1,70.817,temperature,1,1,18.578,temperature,3.81,1
+300,astrophysicsmodule14,backward_retrodiction,mass happens due to what?,star,1,1,53.799,star,1,1,18.031,star,2.98,1
+301,astrophysicsmodule14,forward_prediction,star causes what?,light,0,0,55.226,mass,0,0,16.893,mass,3.27,1
+302,biochemistrymodule14,forward_prediction,molecules causes what?,reaction,1,1,56.912,reaction,1,1,21.674,reaction,2.63,1
+303,biochemistrymodule14,backward_retrodiction,reaction happens due to what?,enzyme,1,1,55.804,enzyme,1,1,18.652,enzyme,2.99,1
+304,biochemistrymodule14,forward_prediction,substrate causes what?,reaction,1,1,54.797,reaction,1,1,17.765,reaction,3.08,1
+305,computingmodule14,forward_prediction,computingmodule14 causes what?,program,0,1,26.834,program,0,1,21.717,program,1.24,1
+306,computingmodule14,backward_retrodiction,library happens due to what?,computingmodule14,0,1,27.933,computingmodule14,0,1,23.29,computingmodule14,1.2,1
+307,computingmodule14,forward_prediction,computingmodule14 causes what?,process,0,1,55.782,process,0,0,21.266,program,2.62,0
+308,neurosciencemodule14,forward_prediction,brain causes what?,thoughts,1,1,56.66,thoughts,1,1,20.117,thoughts,2.82,1
+309,neurosciencemodule14,backward_retrodiction,synapses happens due to what?,neurons,1,1,54.761,neurons,1,1,16.204,neurons,3.38,1
+310,neurosciencemodule14,forward_prediction,synapses causes what?,neurons,1,1,55.904,neurons,1,1,16.196,neurons,3.45,1
+311,geologymodule14,forward_prediction,geology causes what?,mountain,1,1,71.174,mountain,1,1,19.028,mountain,3.74,1
+312,geologymodule14,backward_retrodiction,volcano happens due to what?,geology,0,1,84.15,geology,0,1,20.074,geology,4.19,1
+313,geologymodule14,forward_prediction,geology causes what?,plate,0,0,70.993,mountain,0,0,16.581,mountain,4.28,1
+314,thermodynamicsmodule14,forward_prediction,entropy causes what?,increase,0,0,83.49,temperature,0,0,21.453,temperature,3.89,1
+315,thermodynamicsmodule14,backward_retrodiction,decrease happens due to what?,temperature,0,1,43.017,temperature,0,1,23.75,temperature,1.81,1
+316,thermodynamicsmodule14,forward_prediction,work causes what?,increase,0,0,80.099,force,0,0,17.704,force,4.52,1
+317,acousticsmodule12,forward_prediction,soundwave causes what?,frequency,0,1,82.678,frequency,1,1,17.832,frequency,4.64,1
+318,acousticsmodule12,backward_retrodiction,amplitude happens due to what?,soundwave,1,1,56.614,soundwave,1,1,17.008,soundwave,3.33,1
+319,acousticsmodule12,forward_prediction,soundwave causes what?,time,0,0,55.617,amplitude,0,0,19.946,frequency,2.79,0
+320,opticsmodule14,forward_prediction,refraction causes what?,light,1,1,55.983,light,1,1,16.161,light,3.46,1
+321,astrophysicsmodule15,forward_prediction,blackbody causes what?,temperature,1,1,55.093,temperature,1,1,21.351,temperature,2.58,1
+322,astrophysicsmodule15,backward_retrodiction,mass happens due to what?,star,1,1,54.341,star,1,1,19.022,star,2.86,1
+323,astrophysicsmodule15,forward_prediction,light causes what?,energy,1,1,53.601,energy,1,1,16.701,energy,3.21,1
+324,biochemistrymodule15,forward_prediction,molecules causes what?,reaction,1,1,56.099,reaction,1,1,16.878,reaction,3.32,1
+325,biochemistrymodule15,backward_retrodiction,reaction happens due to what?,enzymes,0,0,54.173,enzyme,0,0,15.913,enzyme,3.4,1
+326,biochemistrymodule15,forward_prediction,substrates causes what?,reaction,1,1,55.093,reaction,1,1,15.903,reaction,3.46,1
+327,computingmodule15,forward_prediction,computingmodule15 causes what?,program,0,1,28.12,program,0,1,19.557,program,1.44,1
+328,computingmodule15,backward_retrodiction,user happens due to what?,word1,1,1,67.571,word1,1,1,21.08,word1,3.21,1
+329,computingmodule15,forward_prediction,word2 causes what?,input,0,0,83.461,word3,0,0,34.072,word3,2.45,1
+330,neurosciencemodule15,forward_prediction,brain causes what?,thought,0,0,82.045,thoughts,0,0,21.904,thoughts,3.75,1
+331,neurosciencemodule15,backward_retrodiction,memory happens due to what?,thought,1,1,84.141,thought,1,1,22.878,thought,3.68,1
+332,neurosciencemodule15,forward_prediction,memory causes what?,image,0,0,84.387,information,0,0,28.0,information,3.01,1
+333,geologymodule15,forward_prediction,mountain causes what?,valley,1,1,83.555,valley,1,1,22.181,valley,3.77,1
+334,geologymodule15,backward_retrodiction,lake happens due to what?,river,1,1,83.296,river,1,1,18.677,river,4.46,1
+335,geologymodule15,forward_prediction,volcano causes what?,lava,1,1,67.211,lava,1,1,18.24,lava,3.68,1
+336,thermodynamicsmodule15,forward_prediction,thermodynamic causes what?,temperature,0,1,56.723,temperature,0,1,17.045,temperature,3.33,1
+337,thermodynamicsmodule15,backward_retrodiction,expansion happens due to what?,heat,0,1,29.407,heat,0,1,19.646,heat,1.5,1
+338,thermodynamicsmodule15,forward_prediction,heat causes what?,work,0,0,60.04,temperature,0,0,16.725,temperature,3.59,1
+339,ecologymodule15,forward_prediction,ecologymodule15 causes what?,environment,0,1,29.413,environment,0,1,19.584,environment,1.5,1
+340,ecologymodule15,backward_retrodiction,species happens due to what?,ecologymodule15,0,1,57.348,ecologymodule15,0,1,20.608,ecologymodule15,2.78,1
+341,ecologymodule15,forward_prediction,ecologymodule15 causes what?,habitat,0,1,56.8,habitat,0,1,20.427,habitat,2.78,1
+342,opticsmodule15,forward_prediction,refraction causes what?,angle,0,0,57.461,light,0,0,19.533,light,2.94,1
+343,opticsmodule15,backward_retrodiction,wavelength happens due to what?,dispersion,1,1,56.427,dispersion,1,1,24.91,dispersion,2.27,1
+344,opticsmodule15,forward_prediction,totalinternalreflection causes what?,angle,1,1,55.921,angle,1,1,17.21,angle,3.25,1
+345,astrophysicsmodule16,forward_prediction,blackbody causes what?,temperature,1,1,55.901,temperature,1,1,16.638,temperature,3.36,1
+346,astrophysicsmodule16,backward_retrodiction,mass happens due to what?,star,1,1,57.266,star,1,1,17.14,star,3.34,1
+347,astrophysicsmodule16,forward_prediction,star causes what?,radius,0,0,56.568,mass,0,0,17.06,mass,3.32,1
+348,biochemistrymodule16,forward_prediction,molecular causes what?,reaction,1,1,56.156,reaction,1,1,17.183,reaction,3.27,1
+349,biochemistrymodule16,backward_retrodiction,substrate happens due to what?,enzyme,0,1,55.955,enzyme,0,1,19.255,enzyme,2.91,1
+350,biochemistrymodule16,forward_prediction,enzyme causes what?,product,0,0,76.74,reaction,0,0,23.295,reaction,3.29,1
+351,computingmodule16,forward_prediction,word1 causes what?,word2,1,1,71.978,word2,1,1,26.22,word2,2.75,1
+352,computingmodule16,backward_retrodiction,word3 happens due to what?,word2,1,1,77.958,word2,1,1,26.68,word2,2.92,1
+353,computingmodule16,forward_prediction,word3 causes what?,word4,1,1,80.703,word4,1,1,25.727,word4,3.14,1
+354,neurosciencemodule16,forward_prediction,brain causes what?,thoughts,1,1,57.01,thoughts,1,1,21.233,thoughts,2.68,1
+355,neurosciencemodule16,backward_retrodiction,emotions happens due to what?,thoughts,1,1,57.595,thoughts,1,1,16.469,thoughts,3.5,1
+356,neurosciencemodule16,forward_prediction,emotions causes what?,body,1,1,56.954,body,1,1,30.379,body,1.87,1
+357,geologymodule16,forward_prediction,geology causes what?,mountain,1,1,56.924,mountain,1,1,17.296,mountain,3.29,1
+358,geologymodule16,backward_retrodiction,plate happens due to what?,mountain,0,1,56.788,mountain,0,1,18.404,mountain,3.09,1
+359,geologymodule16,forward_prediction,plate causes what?,ocean,0,0,58.588,continent,0,0,16.948,continent,3.46,1
+360,thermodynamicsmodule16,forward_prediction,thermodynamic causes what?,entropy,0,1,56.912,entropy,0,0,17.069,temperature,3.33,0
+361,thermodynamicsmodule16,backward_retrodiction,temperature happens due to what?,heat,0,0,62.232,blackbody,0,0,16.888,blackbody,3.69,1
+362,thermodynamicsmodule16,forward_prediction,temperature causes what?,thermodynamic,0,0,58.144,pressure,0,0,21.946,pressure,2.65,1
+363,ecologymodule16,forward_prediction,ecology causes what?,environment,0,1,73.487,environment,0,0,22.266,habitat,3.3,0
+364,ecologymodule16,backward_retrodiction,plants happens due to what?,ecosystem,1,1,89.118,ecosystem,1,1,24.844,ecosystem,3.59,1
+365,ecologymodule16,forward_prediction,plants causes what?,soil,1,1,70.633,soil,1,1,19.679,soil,3.59,1
+366,opticsmodule16,forward_prediction,refraction causes what?,angle,0,0,75.046,light,0,0,31.44,light,2.39,1
+367,opticsmodule16,backward_retrodiction,wavelength happens due to what?,dispersion,1,1,83.917,dispersion,1,1,20.457,dispersion,4.1,1
+368,opticsmodule16,forward_prediction,totalinternalreflection causes what?,angle,1,1,70.543,angle,1,1,17.951,angle,3.93,1
+369,astrophysicsmodule17,forward_prediction,blackbody causes what?,temperature,1,1,87.154,temperature,1,1,22.58,temperature,3.86,1
+370,astrophysicsmodule17,backward_retrodiction,mass happens due to what?,star,1,1,80.66,star,1,1,20.227,star,3.99,1
+371,astrophysicsmodule17,forward_prediction,light causes what?,energy,1,1,57.428,energy,1,1,16.648,energy,3.45,1
+372,biochemistrymodule17,forward_prediction,molecules causes what?,reaction,1,1,57.782,reaction,1,1,17.785,reaction,3.25,1
+373,biochemistrymodule17,backward_retrodiction,reaction happens due to what?,enzymes,0,0,84.109,substrate,0,0,20.764,substrate,4.05,1
+374,biochemistrymodule17,forward_prediction,substrates causes what?,reaction,1,1,64.951,reaction,1,1,16.723,reaction,3.88,1
+375,computingmodule17,forward_prediction,computingmodule17 causes what?,program,0,1,29.181,program,0,1,18.869,program,1.55,1
+376,computingmodule17,backward_retrodiction,user happens due to what?,word1,1,1,57.525,word1,1,1,18.235,word1,3.15,1
+377,computingmodule17,forward_prediction,word2 causes what?,input,0,0,56.846,word3,0,0,17.108,word3,3.32,1
+378,neurosciencemodule17,forward_prediction,brain causes what?,thought,0,0,57.259,thoughts,0,0,17.179,thoughts,3.33,1
+379,neurosciencemodule17,backward_retrodiction,information happens due to what?,memory,1,1,59.74,memory,1,1,17.112,memory,3.49,1
+380,neurosciencemodule17,forward_prediction,neurons causes what?,synapse,0,0,80.687,synapses,0,0,23.828,synapses,3.39,1
+381,geologymodule17,forward_prediction,geologymodule17 causes what?,earth,0,1,44.935,earth,0,1,24.924,earth,1.8,1
+382,thermodynamicsmodule17,forward_prediction,heat causes what?,temperature,1,1,91.044,temperature,1,1,21.633,temperature,4.21,1
+383,thermodynamicsmodule17,backward_retrodiction,thermalenergy happens due to what?,temperature,1,1,78.437,temperature,1,1,21.347,temperature,3.67,1
+384,thermodynamicsmodule17,forward_prediction,thermalenergy causes what?,heattransfer,1,1,89.901,heattransfer,1,1,20.009,heattransfer,4.49,1
+385,acousticsmodule15,forward_prediction,sound causes what?,wave,1,1,60.251,wave,1,1,17.328,wave,3.48,1
+386,acousticsmodule15,backward_retrodiction,sound happens due to what?,frequency,1,1,88.45,frequency,1,1,20.272,frequency,4.36,1
+387,acousticsmodule15,forward_prediction,vibration causes what?,sound,1,1,71.082,sound,1,1,19.143,sound,3.71,1
+388,opticsmodule17,forward_prediction,refraction causes what?,angle,0,1,57.933,angle,0,0,16.721,light,3.46,0
+389,opticsmodule17,backward_retrodiction,color happens due to what?,dispersion,1,1,58.645,dispersion,1,1,16.651,dispersion,3.52,1
+390,opticsmodule17,forward_prediction,refractionindex causes what?,angle,0,1,59.13,angle,0,1,16.506,angle,3.58,1
+391,astrophysicsmodule18,forward_prediction,black causes what?,light,1,1,56.73,light,1,1,16.984,light,3.34,1
+392,astrophysicsmodule18,backward_retrodiction,space happens due to what?,star,0,1,29.807,star,0,1,19.718,star,1.51,1
+393,astrophysicsmodule18,forward_prediction,planet causes what?,star,0,1,28.476,star,0,1,20.204,star,1.41,1
+394,biochemistrymodule18,forward_prediction,molecules causes what?,reaction,1,1,58.26,reaction,1,1,17.215,reaction,3.38,1
+395,biochemistrymodule18,backward_retrodiction,reaction happens due to what?,enzymes,0,0,57.571,molecules,0,0,17.702,substrate,3.25,0
+396,biochemistrymodule18,forward_prediction,substrate causes what?,reaction,1,1,58.421,reaction,1,1,17.206,reaction,3.4,1
+397,computingmodule18,forward_prediction,computingmodule18 causes what?,cognitive,0,1,32.918,cognitive,0,1,20.202,cognitive,1.63,1
+398,computingmodule18,backward_retrodiction,thoughts happens due to what?,cognitive,0,0,91.569,brain,0,0,20.862,brain,4.39,1
+399,computingmodule18,forward_prediction,thoughts causes what?,memory,0,0,85.59,emotions,0,0,20.432,emotions,4.19,1
+400,neurosciencemodule18,forward_prediction,synapse causes what?,actionpotential,0,1,61.512,actionpotential,0,1,20.65,actionpotential,2.98,1
+401,geologymodule18,forward_prediction,geology causes what?,earthquakes,0,0,68.149,mountain,0,0,18.957,mountain,3.59,1
+402,geologymodule18,backward_retrodiction,platetectonics happens due to what?,mountains,0,1,30.115,mountains,0,1,20.136,mountains,1.5,1
+403,geologymodule18,forward_prediction,volcanoes causes what?,earthquakes,1,1,58.52,earthquakes,1,1,18.183,earthquakes,3.22,1
+404,thermodynamicsmodule18,forward_prediction,entropy causes what?,temperature,1,1,58.9,temperature,1,1,20.601,temperature,2.86,1
+405,thermodynamicsmodule18,backward_retrodiction,heat happens due to what?,work,1,1,69.513,work,1,1,18.704,work,3.72,1
+406,thermodynamicsmodule18,forward_prediction,pressure causes what?,volume,1,1,60.424,volume,1,1,18.572,volume,3.25,1
+407,ecologymodule18,forward_prediction,ecology causes what?,population,0,1,60.257,population,0,1,19.769,population,3.05,1
+408,ecologymodule18,backward_retrodiction,habitat happens due to what?,ecology,1,1,58.966,ecology,1,1,17.487,ecology,3.37,1
+409,ecologymodule18,forward_prediction,ecology causes what?,climate,0,1,60.008,climate,0,0,17.718,habitat,3.39,0
+410,opticsmodule18,forward_prediction,refraction causes what?,angle,1,1,60.729,angle,0,1,16.98,angle,3.58,1
+411,opticsmodule18,backward_retrodiction,wavelength happens due to what?,dispersion,1,1,60.805,dispersion,1,1,19.472,dispersion,3.12,1
+412,opticsmodule18,forward_prediction,refractionindex causes what?,medium,0,1,62.493,medium,0,1,17.08,medium,3.66,1
+413,astrophysicsmodule19,forward_prediction,blackbody causes what?,temperature,1,1,58.571,temperature,1,1,18.105,temperature,3.24,1
+414,astrophysicsmodule19,backward_retrodiction,spaceweather happens due to what?,solarflares,0,0,73.928,solarflare,0,0,21.675,solarflare,3.41,1
+415,astrophysicsmodule19,forward_prediction,neutronstars causes what?,blackhole,0,1,42.504,blackhole,0,1,26.293,blackhole,1.62,1
+416,biochemistrymodule19,forward_prediction,molecules causes what?,reaction,1,1,77.051,reaction,1,1,19.954,reaction,3.86,1
+417,biochemistrymodule19,backward_retrodiction,reaction happens due to what?,enzymes,0,0,75.61,molecules,0,0,21.022,substrate,3.6,0
+418,biochemistrymodule19,forward_prediction,substrates causes what?,reaction,1,1,91.609,reaction,1,1,20.612,reaction,4.44,1
+419,computingmodule19,forward_prediction,computingmodule19 causes what?,instruction,0,1,47.228,instruction,0,1,35.731,instruction,1.32,1
+420,computingmodule19,backward_retrodiction,instruction happens due to what?,word1,0,0,93.793,computingmodule19,0,0,22.96,computingmodule11,4.09,0
+421,computingmodule19,forward_prediction,word2 causes what?,instruction,0,0,94.504,word3,0,0,23.455,word3,4.03,1
+422,neurosciencemodule19,forward_prediction,brain causes what?,thought,0,0,75.511,thoughts,0,0,21.467,thoughts,3.52,1
+423,neurosciencemodule19,backward_retrodiction,memory happens due to what?,thought,1,1,59.883,thought,1,1,18.606,thought,3.22,1
+424,neurosciencemodule19,forward_prediction,memory causes what?,image,0,0,59.382,information,0,0,19.125,information,3.1,1
+425,geologymodule19,forward_prediction,geologymodule19 causes what?,mountain,0,1,30.188,mountain,0,1,21.13,mountain,1.43,1
+426,geologymodule19,backward_retrodiction,volcano happens due to what?,geologymodule19,0,0,59.856,geology,0,0,16.918,geology,3.54,1
+427,geologymodule19,forward_prediction,geologymodule19 causes what?,earthquake,0,1,60.452,earthquake,0,0,18.639,mountain,3.24,0
+428,thermodynamicsmodule19,forward_prediction,entropy causes what?,temperature,1,1,61.542,temperature,1,1,17.704,temperature,3.48,1
+429,thermodynamicsmodule19,backward_retrodiction,heat happens due to what?,work,1,1,60.718,work,1,1,17.539,work,3.46,1
+430,thermodynamicsmodule19,forward_prediction,heat causes what?,temperature,1,1,61.49,temperature,1,1,20.733,temperature,2.97,1
+431,ecologymodule19,forward_prediction,ecology causes what?,environment,0,1,80.09,environment,0,0,18.769,habitat,4.27,0
+432,ecologymodule19,backward_retrodiction,plants happens due to what?,ecosystem,1,1,95.263,ecosystem,1,1,21.007,ecosystem,4.53,1
+433,ecologymodule19,forward_prediction,plants causes what?,photosynthesis,0,0,95.703,soil,0,0,24.499,soil,3.91,1
+434,opticsmodule19,forward_prediction,refraction causes what?,light,0,0,96.516,angle,0,1,20.277,light,4.76,0
+435,astrophysicsmodule20,forward_prediction,blackbody causes what?,temperature,1,1,90.88,temperature,1,1,23.485,temperature,3.87,1
+436,astrophysicsmodule20,backward_retrodiction,spaceweather happens due to what?,solarflare,1,1,78.915,solarflare,1,1,19.363,solarflare,4.08,1
+437,astrophysicsmodule20,forward_prediction,galaxy causes what?,starformation,0,0,65.412,stars,0,0,17.852,stars,3.66,1
+438,biochemistrymodule20,forward_prediction,molecule causes what?,reaction,1,1,84.566,reaction,1,1,19.275,reaction,4.39,1
+439,biochemistrymodule20,backward_retrodiction,reaction happens due to what?,enzyme,0,0,60.064,molecules,0,0,17.678,substrate,3.4,0
+440,biochemistrymodule20,forward_prediction,substrate causes what?,reaction,1,1,62.792,reaction,1,1,18.299,reaction,3.43,1
+441,computingmodule20,forward_prediction,computingmodule20 causes what?,code,0,1,31.148,code,0,1,20.851,code,1.49,1
+442,computingmodule20,backward_retrodiction,library happens due to what?,computingmodule20,0,1,61.683,computingmodule20,0,1,18.237,computingmodule20,3.38,1
+443,computingmodule20,forward_prediction,computingmodule20 causes what?,algorithm,0,1,60.552,algorithm,0,0,17.516,code,3.46,0

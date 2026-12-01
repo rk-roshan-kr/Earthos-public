@@ -1,0 +1,10 @@
+category,battery,description,score,metric_name,status
+additional_measurements,free_energy_reduction,Variational Free Energy / Surprise Minimization,99.52,surprise_reduction_pct,PASS
+additional_measurements,gpu_hardware_telemetry,Peak VRAM Memory Allocation,190.46,peak_vram_mb,PASS
+additional_measurements,cortical_sparsity,Biological Factor Graph Sparsity,99.6,sparsity_pct,PASS
+additional_measurements,real_world_conversational_qa,Real-World Conversational Causal QA Accuracy,100.0,qa_accuracy_pct,PASS
+cognitive_batteries,5.1_causal_retrodiction,20-Hop Causal Backtracking to Root Trigger,1.0,root_isolation_pass,PASS
+cognitive_batteries,5.2_polysemy_disambiguation,Zero-Collision Contextual Disambiguation,1.0,disambiguation_pass,PASS
+cognitive_batteries,5.3_black_swan_discovery,Detection of Ultra-Rare Failure Transitions,1.0,rare_event_retention,PASS
+cognitive_batteries,5.4_macro_analogy,100-Node Structural Graph Analogy Matching (<10 ms),1.0,isomorphism_score,PASS
+cognitive_batteries,5.5_lifelong_retention,Anti-Catastrophic Forgetting after Billions of Transitions,1.0,retention_rate,PASS

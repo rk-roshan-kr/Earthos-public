@@ -1,0 +1,37 @@
+category,benchmark_item,cpu_metric,gpu_metric,residual_delta,cpu_latency_ms,gpu_latency_ms,speedup_factor,status
+physics_equation,Gravitational Force (Newton),1.9804922390990566e+20,1.9804922390990566e+20,0.0,0.0038,98.8172,0.0,PASS
+physics_equation,Coulomb Electrostatic Force,8.24242490206939e-08,8.24242490206939e-08,0.0,0.0038,2.5586,0.0,PASS
+physics_equation,Ideal Gas Law (Pressure),124716.89999999998,124716.89999999998,0.0,0.002,0.1204,0.02,PASS
+physics_equation,Relativistic Total Energy (Einstein),2.505429853258669e-10,2.505429853258669e-10,0.0,0.0045,7.0256,0.0,PASS
+physics_equation,Kinetic Energy,463037.04000000004,463037.04000000004,0.0,0.0025,0.1151,0.02,PASS
+physics_equation,Ohm's Law (Current),5.0,5.0,0.0,0.0009,0.0367,0.02,PASS
+causal_discovery_30worlds,world_01,0.5333,0.5333,0.0,0.992,134.662,0.01,PASS
+causal_discovery_30worlds,world_02,0.55,0.55,0.0,0.258,1.214,0.21,PASS
+causal_discovery_30worlds,world_03,0.381,0.381,0.0,0.13,1.043,0.13,PASS
+causal_discovery_30worlds,world_04,0.5714,0.5714,0.0,0.117,1.1,0.11,PASS
+causal_discovery_30worlds,world_05,0.6154,0.6154,0.0,0.114,1.081,0.11,PASS
+causal_discovery_30worlds,world_06,0.4,0.4,0.0,0.105,1.007,0.1,PASS
+causal_discovery_30worlds,world_07,0.5455,0.5455,0.0,0.103,1.023,0.1,PASS
+causal_discovery_30worlds,world_08,0.5294,0.5294,0.0,0.101,0.995,0.1,PASS
+causal_discovery_30worlds,world_09,0.4889,0.4889,0.0,0.099,1.0,0.1,PASS
+causal_discovery_30worlds,world_10,0.5405,0.5405,0.0,0.116,1.112,0.1,PASS
+causal_discovery_30worlds,world_11,0.5294,0.5294,0.0,0.101,0.991,0.1,PASS
+causal_discovery_30worlds,world_12,0.5143,0.5143,0.0,0.099,0.903,0.11,PASS
+causal_discovery_30worlds,world_13,0.5128,0.5128,0.0,0.1,1.019,0.1,PASS
+causal_discovery_30worlds,world_14,0.5581,0.5581,0.0,0.097,0.989,0.1,PASS
+causal_discovery_30worlds,world_15,0.5333,0.5333,0.0,0.099,0.992,0.1,PASS
+causal_discovery_30worlds,world_16,0.4865,0.4865,0.0,0.097,0.989,0.1,PASS
+causal_discovery_30worlds,world_17,0.5455,0.5455,0.0,0.098,1.018,0.1,PASS
+causal_discovery_30worlds,world_18,0.6364,0.6364,0.0,0.097,0.964,0.1,PASS
+causal_discovery_30worlds,world_19,0.5333,0.5333,0.0,0.096,1.095,0.09,PASS
+causal_discovery_30worlds,world_20,0.6667,0.6667,0.0,0.109,1.012,0.11,PASS
+causal_discovery_30worlds,world_21,0.4762,0.4762,0.0,0.105,1.008,0.1,PASS
+causal_discovery_30worlds,world_22,0.4444,0.4444,0.0,0.109,0.987,0.11,PASS
+causal_discovery_30worlds,world_23,0.5238,0.5238,0.0,0.097,1.022,0.09,PASS
+causal_discovery_30worlds,world_24,0.625,0.625,0.0,0.095,0.951,0.1,PASS
+causal_discovery_30worlds,world_25,0.5366,0.5366,0.0,0.096,1.008,0.1,PASS
+causal_discovery_30worlds,world_26,0.5882,0.5882,0.0,0.099,1.012,0.1,PASS
+causal_discovery_30worlds,world_27,0.56,0.56,0.0,0.1,0.925,0.11,PASS
+causal_discovery_30worlds,world_28,0.5405,0.5405,0.0,0.097,1.066,0.09,PASS
+causal_discovery_30worlds,world_29,0.625,0.625,0.0,0.1,1.124,0.09,PASS
+causal_discovery_30worlds,world_30,0.5455,0.5455,0.0,0.106,1.091,0.1,PASS

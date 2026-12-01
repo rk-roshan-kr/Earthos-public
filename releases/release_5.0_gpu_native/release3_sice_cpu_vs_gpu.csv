@@ -1,0 +1,7 @@
+category,benchmark_item,cpu_latency_ms,gpu_latency_ms,speedup_factor,residual_delta,status,representation_cosine
+structural_graph_analogy,graph_nodes_50,0.166,169.812,0.0,0.0,PASS,
+structural_graph_analogy,graph_nodes_100,0.137,1.212,0.11,0.0,PASS,
+structural_graph_analogy,graph_nodes_200,0.152,1.047,0.15,0.0,PASS,
+structural_graph_analogy,graph_nodes_500,0.367,1.019,0.36,0.0,PASS,
+structural_graph_analogy,graph_nodes_1000,2.598,1.582,1.64,0.0,PASS,
+active_inference_entropy,free_energy_1k_steps,0.068,7.256,0.01,,PASS,1.0

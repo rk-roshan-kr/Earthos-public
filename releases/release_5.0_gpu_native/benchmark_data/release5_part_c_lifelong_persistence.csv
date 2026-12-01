@@ -1,0 +1,23 @@
+condition,rule_id,query_type,prompt,expected,passed,latency_ms,response
+Condition_A_Post100k,rule_01,retrodictive,What causes Thermal_Wear?,Friction,True,215.0,Thermal Wear is caused by Friction.
+Condition_A_Post100k,rule_01,forward,What does Friction cause?,Thermal_Wear,True,248.5,Friction causes Thermal Wear.
+Condition_A_Post100k,rule_02,retrodictive,What causes Relay_Tripping?,Voltage_Surge,True,251.57,Relay Tripping is caused by Voltage Surge.
+Condition_A_Post100k,rule_02,forward,What does Voltage_Surge cause?,Relay_Tripping,True,208.82,Voltage Surge causes Relay Tripping.
+Condition_A_Post100k,rule_03,retrodictive,What causes Impeller_Erosion?,Cavitation,True,258.32,Impeller Erosion is caused by Cavitation.
+Condition_A_Post100k,rule_03,forward,What does Cavitation cause?,Impeller_Erosion,True,230.73,Cavitation causes Impeller Erosion.
+Condition_A_Post100k,rule_04,retrodictive,What causes Bearing_Misalignment?,Vibration,True,227.87,Bearing Misalignment is caused by Vibration.
+Condition_A_Post100k,rule_04,forward,What does Vibration cause?,Bearing_Misalignment,True,209.2,Vibration causes Bearing Misalignment.
+Condition_A_Post100k,rule_05,retrodictive,What causes Pipe_Thinning?,Corrosion,True,272.44,Pipe Thinning is caused by Corrosion.
+Condition_A_Post100k,rule_05,forward,What does Corrosion cause?,Pipe_Thinning,True,222.66,Corrosion causes Pipe Thinning.
+Condition_A_Post100k,rule_06,retrodictive,What causes Diaphragm_Rupture?,Overpressure,True,208.46,Diaphragm Rupture is caused by Overpressure.
+Condition_A_Post100k,rule_06,forward,What does Overpressure cause?,Diaphragm_Rupture,True,241.08,Overpressure causes Diaphragm Rupture.
+Condition_A_Post100k,rule_07,retrodictive,What causes Filter_Clogging?,Contamination,True,236.24,Filter Clogging is caused by Contamination.
+Condition_A_Post100k,rule_07,forward,What does Contamination cause?,Filter_Clogging,True,202.06,Contamination causes Filter Clogging.
+Condition_A_Post100k,rule_08,retrodictive,What causes Insulation_Breakdown?,Overheating,True,233.87,Insulation Breakdown is caused by Overheating.
+Condition_A_Post100k,rule_08,forward,What does Overheating cause?,Insulation_Breakdown,True,267.45,Overheating causes Insulation Breakdown.
+Condition_A_Post100k,rule_09,retrodictive,What causes Piston_Scuffing?,Underlubrication,True,215.99,Piston Scuffing is caused by Underlubrication.
+Condition_A_Post100k,rule_09,forward,What does Underlubrication cause?,Piston_Scuffing,True,241.94,Underlubrication causes Piston Scuffing.
+Condition_A_Post100k,rule_10,retrodictive,What causes Shaft_Fatigue?,Harmonic_Resonance,True,241.6,Shaft Fatigue is caused by Harmonic Resonance.
+Condition_A_Post100k,rule_10,forward,What does Harmonic_Resonance cause?,Shaft_Fatigue,True,210.14,Harmonic Resonance causes Shaft Fatigue.
+Condition_C_Revision,rule_01,revision_forward,What does Friction cause now?,Glazing,True,249.09,Friction causes Glazing.
+Condition_C_Revision,rule_02,revision_forward,What does Voltage_Surge cause now?,Arc_Flash,True,237.52,Voltage Surge causes Arc Flash.

@@ -7,8 +7,8 @@
 
 [![Website](https://img.shields.io/badge/Website-earthoslab.com-0284c7?style=for-the-badge)](https://earthoslab.com)
 [![Careers](https://img.shields.io/badge/Careers-Open_Applications-0284c7?style=for-the-badge)](https://earthoslab.com/careers)
-[![Release](https://img.shields.io/badge/Release-4.0%20(Nov%202026)-0f172a?style=for-the-badge)](releases/release_4.0_nov_2026/)
-[![Paper](https://img.shields.io/badge/White_Paper-PDF-dc2626?style=for-the-badge)](releases/release_4.0_nov_2026/PUBLIC_RELEASE_4_ANNOUNCEMENT.pdf)
+[![Release](https://img.shields.io/badge/Release-5.0%20(Dec%202026)-0f172a?style=for-the-badge)](releases/release_5.0_gpu_native/)
+[![Paper](https://img.shields.io/badge/White_Paper-PDF-dc2626?style=for-the-badge)](releases/release_5.0_gpu_native/PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf)
 [![Architecture](https://img.shields.io/badge/Architecture-Proprietary%20IP-f59e0b?style=for-the-badge)](#proprietary-technology--ip-notice)
 
 <br/>
@@ -57,6 +57,21 @@ Modern artificial intelligence relies almost exclusively on monolithic Large Lan
 ---
 
 ## Empirical Release Catalog
+
+### ⚡ [Release 5.0 (December 2026) — GPU-Native Scaling, Stateful Cognition & Multi-Tenant Isolation](./releases/release_5.0_gpu_native/)
+* **Technical White Paper:** [`PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf`](./releases/release_5.0_gpu_native/PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf) *(Official 10-page formal paper with all 10 canonical CSV/JSON datasets embedded)*
+* **Executive Summary:** [`PUBLIC_RELEASE_5_ANNOUNCEMENT.md`](./releases/release_5.0_gpu_native/PUBLIC_RELEASE_5_ANNOUNCEMENT.md) · **Master Scorecard:** [`MASTER_RELEASE_5_SCORECARD.md`](./releases/release_5.0_gpu_native/MASTER_RELEASE_5_SCORECARD.md)
+* **Empirical Datasets (`releases/release_5.0_gpu_native/`):**
+  - Releases 1.0–4.0 CPU vs. NVIDIA RTX 5070 Ti GPU cross-substrate ledgers (`release1`–`release4`).
+  - `98,304,000`-transition GPU streaming & telemetry scorecard (`release5_multi_billion_benchmark_scorecard.csv`).
+  - End-to-end cognitive, parity, multi-tenant isolation, 100k-word Part C + Condition C revision, 7-condition Part D adversarial stress, and Part A spot baselines (`CLADDER-50` & `BABILong-25`) under `benchmark_data/`.
+  - Cryptographic checksum ledger: [`checksums.sha256`](./releases/release_5.0_gpu_native/checksums.sha256).
+* **Key Findings:**
+  - **116.6x Long-Horizon Speedup & 4.26M trans/s Streaming:** `100,000`-word ingestion dropped from `3,371.90 ms` (CPU) to **`28.91 ms` (GPU)** (**`3,459,346 tok/s`**); `98.3M` Wikipedia + domain transitions streamed in **`23.06s`** at **`4,262,514 trans/s`** within **`190.46 MB`** peak VRAM (**`99.52%`** surprise reduction, **`99.60%`** sparsity).
+  - **Machine-Epsilon GPU Parity & Multi-Tenant Service Isolation:** Verified **`4.44e-16` max float64 delta**, **`3,840,246` counterfactual futures/s** (`2.60 ms` / 10k warm), `0` cross-leaks across `10` concurrent HTTP tenants, and `653` files / `0` AST crutch violations.
+  - **Cognitive & Baseline Gains:** **`100.0%` (`25/25`) BABILong-25**, **`66.0%` (`33/50`) CLADDER-50** (zero-LLM non-neural inference), **`100.0%` (`20/20` recall + `2/2` live revision)** across `100,005` PG-19 words, and **`7/7 PASS`** on Part D boundary conditions.
+
+---
 
 ### 🧠 [Release 4.0 (November 2026) — Where Attention Ends: Physical Limits of Transformers & The Continuous Substrate](./releases/release_4.0_nov_2026/)
 * **Technical White Paper:** [`PUBLIC_RELEASE_4_ANNOUNCEMENT.pdf`](./releases/release_4.0_nov_2026/PUBLIC_RELEASE_4_ANNOUNCEMENT.pdf) *(Official 9-page formal paper with 8 canonical CSV datasets embedded)*
