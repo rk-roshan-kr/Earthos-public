@@ -112,12 +112,12 @@ _Table 4: Raw verified outcomes on Part D adversarial boundaries (`benchmark_dat
 
 ## 6. Verifiable Release 5 Artifact & Checksum Ledger
 
-All `20` white papers, figures, benchmark CSV scorecards, execution traces, and cryptographic digests backing this announcement are archived in [`releases/release_5.0_gpu_native/`](./):
+All `26` white papers, standalone figures, benchmark CSV scorecards, execution traces, and cryptographic digests backing this announcement are archived in [`releases/release_5.0_gpu_native/`](./):
 
-* [`PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf`](./PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf) — Compiled formal white paper with all `10` canonical CSV/JSON datasets physically embedded
+* [`PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf`](./PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf) — Compiled formal `12`-page white paper with all `10` canonical CSV/JSON datasets physically embedded
 * [`PUBLIC_RELEASE_5_ANNOUNCEMENT.tex`](./PUBLIC_RELEASE_5_ANNOUNCEMENT.tex) & [`appendix_benchmark_tables.tex`](./appendix_benchmark_tables.tex) — Full LaTeX manuscript & Appendix A–F sources
 * [`MASTER_RELEASE_5_SCORECARD.md`](./MASTER_RELEASE_5_SCORECARD.md) — Compiled cross-release and Release 5 summary tables
-* [`figures/fig1_cpu_vs_gpu_scaling.pdf`](./figures/fig1_cpu_vs_gpu_scaling.pdf) & [`fig2_cognitive_capability_evolution.pdf`](./figures/fig2_cognitive_capability_evolution.pdf) — Vector & `300 DPI` PNG empirical benchmark figures
+* [`figures/fig1a_ingestion_scaling.png`](./figures/fig1a_ingestion_scaling.png), [`fig1b_analogy_scaling.png`](./figures/fig1b_analogy_scaling.png), [`fig1c_matched_hw_speedup.png`](./figures/fig1c_matched_hw_speedup.png), [`fig1_cpu_vs_gpu_scaling.png`](./figures/fig1_cpu_vs_gpu_scaling.png) & [`fig2_cognitive_capability_evolution.png`](./figures/fig2_cognitive_capability_evolution.png) — Standalone vector PDFs & `300 DPI` PNG benchmark figures
 * [`release1_distillation_cpu_vs_gpu.csv`](./release1_distillation_cpu_vs_gpu.csv) — `443` probe side-by-side CPU vs. GPU trace ledger
 * [`release2_academy_cpu_vs_gpu.csv`](./release2_academy_cpu_vs_gpu.csv) — `6` physics equations + `30`-world causal discovery parity ledger
 * [`release3_sice_cpu_vs_gpu.csv`](./release3_sice_cpu_vs_gpu.csv) — Sliced-Wasserstein 1-WL graph analogy (`50`–`1,000` nodes) + entropy CPU vs. GPU ledger
@@ -128,7 +128,7 @@ All `20` white papers, figures, benchmark CSV scorecards, execution traces, and 
 * [`benchmark_data/release5_part_d_adversarial_stress.csv`](./benchmark_data/release5_part_d_adversarial_stress.csv) — `7`-condition adversarial boundary trace log
 * [`benchmark_data/release5_part_a_cladder_babilong.csv`](./benchmark_data/release5_part_a_cladder_babilong.csv) — `75`-row CLADDER-50 & BABILong-25 trace log
 * [`benchmark_data/release5_publish_audit_traces.json`](./benchmark_data/release5_publish_audit_traces.json) — Machine-readable response & metric snapshot
-* [`checksums.sha256`](./checksums.sha256) — SHA-256 cryptographic verification ledger for all `19` Release 5 artifacts
+* [`checksums.sha256`](./checksums.sha256) — SHA-256 cryptographic verification ledger for all `25` Release 5 artifacts
 
 ---
 

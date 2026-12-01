@@ -59,7 +59,7 @@ Modern artificial intelligence relies almost exclusively on monolithic Large Lan
 ## Empirical Release Catalog
 
 ### ⚡ [Release 5.0 (December 2026) — GPU-Native Scaling, Stateful Cognition & Multi-Tenant Isolation](./releases/release_5.0_gpu_native/)
-* **Technical White Paper:** [`PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf`](./releases/release_5.0_gpu_native/PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf) *(Official 11-page formal paper with all 10 canonical CSV/JSON datasets embedded)*
+* **Technical White Paper:** [`PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf`](./releases/release_5.0_gpu_native/PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf) *(Official 12-page formal paper with all 10 canonical CSV/JSON datasets embedded)*
 * **Executive Summary:** [`PUBLIC_RELEASE_5_ANNOUNCEMENT.md`](./releases/release_5.0_gpu_native/PUBLIC_RELEASE_5_ANNOUNCEMENT.md) · **Master Scorecard:** [`MASTER_RELEASE_5_SCORECARD.md`](./releases/release_5.0_gpu_native/MASTER_RELEASE_5_SCORECARD.md)
 * **Empirical Datasets (`releases/release_5.0_gpu_native/`):**
   - Releases 1.0–4.0 CPU vs. NVIDIA RTX 5070 Ti GPU cross-substrate ledgers (`release1`–`release4`).

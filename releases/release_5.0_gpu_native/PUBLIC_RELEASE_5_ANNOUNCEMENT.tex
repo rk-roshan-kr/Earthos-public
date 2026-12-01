@@ -176,13 +176,27 @@ Every Releases 1.0--4.0 comparison ledger (\path{release1}--\path{release4} CSVs
 \end{calloutbox}
 
 \section{Historical Re-Evaluation: Releases 1.0--4.0 (CPU vs. GPU Substrate)}
-Each benchmark track from Releases 1.0--4.0 was re-executed side-by-side without extrapolation across host CPU and the RTX 5070 Ti GPU to quantify true crossover thresholds and acceleration headroom while verifying numerical equivalence. Figure~\ref{fig:gpu_scaling} visualizes both the full 1k--100k word horizon scaling (CPU sequential, matched CPU batched, and GPU batched) and warm structural graph kernel scaling, and Table~\ref{tab:hist_cpu_gpu} summarizes exact cross-release measurements.
+Each benchmark track from Releases 1.0--4.0 was re-executed side-by-side without extrapolation across host CPU and the RTX 5070 Ti GPU to quantify true crossover thresholds and acceleration headroom while verifying numerical equivalence. Figures~\ref{fig:gpu_ingestion}--\ref{fig:gpu_speedup_summary} present each scaling axis individually, and Table~\ref{tab:hist_cpu_gpu} summarizes exact cross-release measurements.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.96\linewidth,height=8.8cm,keepaspectratio]{figures/fig1_cpu_vs_gpu_scaling.pdf}
-\caption{Un-extrapolated CPU versus RTX 5070 Ti GPU scaling across historical Releases 1.0--4.0. (a) Full 1k--100k word execution across sequential CPU ($B=1$), matched-batch CPU ($B=32\dots2000$), and RTX 5070 Ti GPU (shaded batch crossover at $\approx 11$k words; 2.19x matched-HW / 84.5x vs. sequential at 100k). (b) Sliced-Wasserstein 1-WL graph analogy across 50--1,000 nodes after explicit cold-JIT warmup showing the $\sim$4--7 ms CUDA launch floor (CPU leads at $\le 200$ nodes; crossover at $\sim$500 nodes; 3.45x GPU speedup at 1,000 nodes). (c) Matched-hardware speedup summary centered on 1.0x parity.}
-\label{fig:gpu_scaling}
+\includegraphics[width=0.90\linewidth]{figures/fig1a_ingestion_scaling.pdf}
+\caption{Full un-extrapolated 1k--100k word ingestion scaling across sequential CPU ($B=1$), matched-batch CPU ($B=32\dots2000$), and RTX 5070 Ti GPU (shaded crossover at $\approx 11$k words; 2.19x matched-HW / 84.5x vs. sequential at 100k).}
+\label{fig:gpu_ingestion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/fig1b_analogy_scaling.pdf}
+\caption{Sliced-Wasserstein 1-WL structural analogy latency across 50--1,000 nodes after explicit cold-JIT warmup showing the $\sim$4--7 ms CUDA kernel launch floor (CPU leads at $\le 200$ nodes; crossover at $\sim$500 nodes; 3.45x GPU speedup at 1,000 nodes).}
+\label{fig:gpu_analogy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/fig1c_matched_hw_speedup.pdf}
+\caption{Matched-hardware speedup thresholds across Releases 1.0--4.0 centered on 1.0x parity ($<1.0\text{x}$ favors CPU; $>1.0\text{x}$ favors RTX 5070 Ti GPU).}
+\label{fig:gpu_speedup_summary}
 \end{figure}
 
 \begin{table}[H]
@@ -325,7 +339,7 @@ $\to$ Response: `The concept 'Quantum\_Decoherence' is not currently grounded in
 \end{tcolorbox}
 
 \section{Open Science: Embedded Data Attachments \& Integrity Ledger}
-All 10 canonical CSV and JSON verification ledgers supporting Public Release 5.0 are physically embedded inside this PDF document for independent third-party inspection and verified against \path{checksums.sha256} (19 Release 5.0 files and figures sealed; 0 checksum mismatches; 0 proprietary identifier leaks).
+All 10 canonical CSV and JSON verification ledgers supporting Public Release 5.0 are physically embedded inside this PDF document for independent third-party inspection and verified against \path{checksums.sha256} (25 Release 5.0 files and figures sealed; 0 checksum mismatches; 0 proprietary identifier leaks).
 
 \begin{table}[H]
 \centering
