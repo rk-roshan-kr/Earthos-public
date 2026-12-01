@@ -180,8 +180,8 @@ Each benchmark track from Releases 1.0--4.0 was re-executed side-by-side without
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\linewidth]{figures/fig1_cpu_vs_gpu_scaling.pdf}
-\caption{Un-extrapolated CPU versus RTX 5070 Ti GPU scaling across historical Release 3.0--4.0 workloads (log latency). (a) Full 1k--100k word execution across sequential CPU ($B=1$), matched-batch CPU ($B=32\dots2000$), and RTX 5070 Ti GPU (2.19x matched-HW / 84.5x vs. sequential at 100k). (b) Sliced-Wasserstein 1-WL graph analogy across 50--1,000 nodes after explicit cold-JIT warmup (CPU leads at $\le 200$ nodes; 3.45x GPU speedup at 1,000 nodes).}
+\includegraphics[width=0.96\linewidth,height=8.8cm,keepaspectratio]{figures/fig1_cpu_vs_gpu_scaling.pdf}
+\caption{Un-extrapolated CPU versus RTX 5070 Ti GPU scaling across historical Releases 1.0--4.0. (a) Full 1k--100k word execution across sequential CPU ($B=1$), matched-batch CPU ($B=32\dots2000$), and RTX 5070 Ti GPU (shaded batch crossover at $\approx 11$k words; 2.19x matched-HW / 84.5x vs. sequential at 100k). (b) Sliced-Wasserstein 1-WL graph analogy across 50--1,000 nodes after explicit cold-JIT warmup showing the $\sim$4--7 ms CUDA launch floor (CPU leads at $\le 200$ nodes; crossover at $\sim$500 nodes; 3.45x GPU speedup at 1,000 nodes). (c) Matched-hardware speedup summary centered on 1.0x parity.}
 \label{fig:gpu_scaling}
 \end{figure}
 
