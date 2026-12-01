@@ -37,8 +37,8 @@ Modern artificial intelligence relies almost exclusively on monolithic Large Lan
 | :--- | :--- | :--- |
 | **Primary Role** | Language realization & code compilation | **Continuous causal reasoning & lifelong memory** |
 | **Memory Persistence** | Stateless (Requires re-sending past context) | **Native lifelong persistence (0 past tokens re-sent)** |
-| **Operational Hardware** | Massive GPU VRAM (16 GB - 80 GB+) | **Host CPU (0 MB GPU VRAM required)** |
-| **Memory Footprint** | Bloats linearly with conversation history | **Flat predictable footprint (493 MB RAM)** |
+| **Operational Hardware** | Massive GPU VRAM (16 GB - 80 GB+) | **Host CPU (0 MB VRAM) or Certified GPU (<191 MB VRAM)** |
+| **Memory Footprint** | Bloats linearly with conversation history | **Flat predictable footprint (~1.1–1.9 GB RSS / 190.5 MB VRAM)** |
 | **Causal Grounding** | Probabilistic next-token sampling | **Deterministic causal graph proofs** |
 | **Unfamiliar Queries** | High risk of stochastic hallucination | **0.0% false-positive rate (Epistemic abstention)** |
 | **Edge Deployment** | Multi-hundred watt thermal limit | **Native edge execution on commodity hardware** |

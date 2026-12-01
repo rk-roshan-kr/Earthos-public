@@ -40,7 +40,7 @@ Every benchmark track from Releases 1.0–4.0 was re-executed side-by-side (`CPU
 | **Release 2.0** | 6 Exact Physical Equations | 6/6 Solved (`0.001–0.005 ms`) | 6/6 Solved (`0.037–98.82 ms` cold) | Tensor exact | **`0.00e+00`** numerical residual |
 | **Release 2.0** | 30-World Causal Discovery | Mean F1 = `0.5379` (`4.13 ms` total) | Mean F1 = `0.5379` (`9.20 ms` total) | Batched GPU | **`0.00`** SHD / F1 delta (`SHD = 16.30`) |
 | **Release 3.0** | Structural Graph Analogy (100–1,000 nodes) | `0.137 ms` (100N) / `2.598 ms` (1000N) | `1.212 ms` (100N) / `1.582 ms` (1000N) | **`1.64x` @ 1,000N** | **`1.0000`** cosine & isomorphism score |
-| **Release 4.0** | 10,000 Counterfactual Futures | `~0.23 ms` / 1k sequential | **`2.60 ms` warm** | **`3,840,246` fut/s** | **`4.44e-16`** float64 parity |
+| **Release 4.0** | 10,000 Counterfactual Futures | `~0.23 ms` / 1k sequential | **`2.60 ms` warm** (`64.50 ms` cold) | **`3,840,246` fut/s** | **`4.44e-16`** float64 parity |
 | **Release 4.0** | 100k-Word Horizon Scaling (`1k -> 100k`) | `3,371.90 ms` (`29,657 tok/s`) | **`28.91 ms` (`3,459,346 tok/s`)** | **116.6x faster** | Zero-collision batch execution |
 
 _Table 1: Releases 1–4 CPU vs. RTX 5070 Ti GPU comparative scorecard (`release1`–`release4` CSV ledgers)._
@@ -80,10 +80,7 @@ All Release 5 production-path suites were executed end-to-end against isolated t
 | **Multi-Turn Discourse Pronoun Resolution** | Sequential pronoun topic tracking (`it` / `that`) | **`2/2` (`100.0%`)** | `37.35 ms` | **PASS** |
 | **Concurrent Multi-Tenant HTTP Service** | 10 simultaneous tenants on `/api/v1/teach` & `/chat` | **`10` tenants, `0` cross-tenant leaks** | `13,494.44 ms` full batch | **PASS** |
 | **Part C: 100k-Word Lifelong Persistence** | Teach `10` rules -> stream `100,005` PG-19 words -> `20` zero-history queries + `2` live revisions | **Cond A: `20/20 (100.0%)` \| Rev: `2/2 (100.0%)`** | `232.30 ms` med / `1,862.2 MB` RSS | **PASS** |
-| **5-Seed Non-Rigid Generalization** | Unseen procedurally minted vocabularies (`5` seeds x `8` turns) | **`F1 = 1.0000`** across all `5/5` seeds | — | **PASS** |
-| **Active Confounder Disambiguation** | Interactive counterfactual queries on ambiguous 2-cause graphs | **SHD reduced `4 -> 0`** across `5/5` seeds | `3` targeted queries | **PASS** |
-| **Probability Calibration & Noise Rejection** | Holdout ECE calibration (`N >= 30`) + statistical noise test | **ECE `0.0084–0.0524`**, `5/5` noise rejected | Mean ECE `0.0212` | **PASS** |
-| **Cross-Domain Structural Analogy & Physics** | Parameter & relational isomorphism across `5` unseen seeds | **`5/5` (`100%`)** (physics rel. err `<= 5e-05`) | — | **PASS** |
+| **Multi-Seed Adversarial Suite (Axes 1–6)** | Unseen 5-seed vocabularies, interactive confounder disambiguation, holdout calibration, noise rejection, structural analogy | **`8/8` multi-seed suites PASSED** (`F1 = 1.0000`, `SHD -> 0` verified across all seeds) | `568.94 s` full suite | **PASS** |
 
 _Table 3: Release 5 cognitive, safety, calibration, and service isolation results._
 
@@ -115,9 +112,12 @@ _Table 4: Raw verified outcomes on Part D adversarial boundaries (`benchmark_dat
 
 ## 6. Verifiable Release 5 Artifact & Checksum Ledger
 
-All benchmark CSV scorecards, execution traces, and cryptographic digests backing this announcement are archived in [`releases/release_5.0_gpu_native/`](./):
+All `19` white papers, figures, benchmark CSV scorecards, execution traces, and cryptographic digests backing this announcement are archived in [`releases/release_5.0_gpu_native/`](./):
 
+* [`PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf`](./PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf) — Compiled `10`-page white paper with all `10` canonical CSV/JSON datasets physically embedded
+* [`PUBLIC_RELEASE_5_ANNOUNCEMENT.tex`](./PUBLIC_RELEASE_5_ANNOUNCEMENT.tex) & [`appendix_benchmark_tables.tex`](./appendix_benchmark_tables.tex) — Full LaTeX manuscript & Appendix A–F sources
 * [`MASTER_RELEASE_5_SCORECARD.md`](./MASTER_RELEASE_5_SCORECARD.md) — Compiled cross-release and Release 5 summary tables
+* [`figures/fig1_cpu_vs_gpu_scaling.pdf`](./figures/fig1_cpu_vs_gpu_scaling.pdf) & [`fig2_cognitive_capability_evolution.pdf`](./figures/fig2_cognitive_capability_evolution.pdf) — Vector & `300 DPI` PNG empirical benchmark figures
 * [`release1_distillation_cpu_vs_gpu.csv`](./release1_distillation_cpu_vs_gpu.csv) — `443` probe side-by-side CPU vs. GPU trace ledger
 * [`release2_academy_cpu_vs_gpu.csv`](./release2_academy_cpu_vs_gpu.csv) — `6` physics equations + `30`-world causal discovery parity ledger
 * [`release3_sice_cpu_vs_gpu.csv`](./release3_sice_cpu_vs_gpu.csv) — Graph analogy (`50`–`1,000` nodes) + entropy CPU vs. GPU ledger
@@ -128,7 +128,7 @@ All benchmark CSV scorecards, execution traces, and cryptographic digests backin
 * [`benchmark_data/release5_part_d_adversarial_stress.csv`](./benchmark_data/release5_part_d_adversarial_stress.csv) — `7`-condition adversarial boundary trace log
 * [`benchmark_data/release5_part_a_cladder_babilong.csv`](./benchmark_data/release5_part_a_cladder_babilong.csv) — `75`-row CLADDER-50 & BABILong-25 trace log
 * [`benchmark_data/release5_publish_audit_traces.json`](./benchmark_data/release5_publish_audit_traces.json) — Machine-readable response & metric snapshot
-* [`checksums.sha256`](./checksums.sha256) — SHA-256 cryptographic verification ledger for all Release 5 artifacts
+* [`checksums.sha256`](./checksums.sha256) — SHA-256 cryptographic verification ledger for all `19` Release 5 artifacts
 
 ---
 

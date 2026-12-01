@@ -15,7 +15,7 @@
 \subsection*{Appendix A: Multi-Million Scale Streaming Telemetry Scorecard}
 \noindent\textsf{\footnotesize Source Dataset: \path{release5_multi_billion_benchmark_scorecard.csv} (9 verified telemetry batteries)}\par\vspace{0.25em}
 {\footnotesize\sffamily\setlength{\tabcolsep}{3.5pt}\rowcolors{2}{rowgray}{white}\captionsetup{hypcap=false}
-\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} X >{\raggedright\arraybackslash}p{3.2cm} r c}
+\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.1cm} X >{\raggedright\arraybackslash}p{3.5cm} r c}
 \toprule
 \textbf{\color{brandnavy}Battery ID} & \textbf{\color{brandnavy}Domain} & \textbf{\color{brandnavy}Metric Name} & \textbf{\color{brandnavy}Score} & \textbf{\color{brandnavy}Status} \\
 \midrule
@@ -37,7 +37,7 @@ real\_\allowbreak{}world\_\allowbreak{}conversational\_\allowbreak{}qa & Real-Wo
 \subsection*{Appendix B: End-to-End Cognitive, Parity \& Service Isolation Suite}
 \noindent\textsf{\footnotesize Source Dataset: \path{benchmark_data/release5_cognitive_capabilities.csv} (10 suites)}\par\vspace{0.25em}
 {\footnotesize\sffamily\setlength{\tabcolsep}{3.5pt}\rowcolors{2}{rowgray}{white}\captionsetup{hypcap=false}
-\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.4cm} X r >{\raggedright\arraybackslash}p{2.1cm}}
+\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.2cm} X r >{\raggedright\arraybackslash}p{2.0cm}}
 \toprule
 \textbf{\color{brandnavy}Suite} & \textbf{\color{brandnavy}Domain} & \textbf{\color{brandnavy}Measured Result} & \textbf{\color{brandnavy}Lat. (ms)} & \textbf{\color{brandnavy}Status} \\
 \midrule
@@ -60,7 +60,7 @@ part\_\allowbreak{}a\_\allowbreak{}babilong\_\allowbreak{}25 & External Academic
 \subsection*{Appendix C: Part C 100k-Word Persistence \& Live Revision Ledger}
 \noindent\textsf{\footnotesize Source Dataset: \path{benchmark_data/release5_part_c_lifelong_persistence.csv} (22 rows after 100,005 distractor words)}\par\vspace{0.25em}
 {\scriptsize\sffamily\renewcommand{\arraystretch}{0.92}\setlength{\tabcolsep}{3pt}\rowcolors{2}{rowgray}{white}
-\noindent\begin{longtable}{>{\raggedright\arraybackslash}p{2.3cm} p{1.15cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.3cm} c r >{\raggedright\arraybackslash}p{4.3cm}}
+\noindent\begin{longtable}{>{\raggedright\arraybackslash}p{2.9cm} p{1.05cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{2.1cm} c r >{\raggedright\arraybackslash}p{4.2cm}}
 \toprule
 \textbf{\color{brandnavy}Condition} & \textbf{\color{brandnavy}Rule} & \textbf{\color{brandnavy}Prompt} & \textbf{\color{brandnavy}Expected} & \textbf{\color{brandnavy}Pass} & \textbf{\color{brandnavy}ms} & \textbf{\color{brandnavy}Raw Response} \\
 \midrule
@@ -89,11 +89,11 @@ Condition\_\allowbreak{}A\_\allowbreak{}Post100k & rule\_\allowbreak{}10 & What 
 Condition\_\allowbreak{}A\_\allowbreak{}Post100k & rule\_\allowbreak{}10 & What does Harmonic\_\allowbreak{}Resonance cause? & Shaft\_\allowbreak{}Fatigue & \textbf{\color{passgreen}True} & 210.14 & Harmonic Resonance causes Shaft Fatigue. \\
 Condition\_\allowbreak{}C\_\allowbreak{}Revision & rule\_\allowbreak{}01 & What does Friction cause now? & Glazing & \textbf{\color{passgreen}True} & 249.09 & Friction causes Glazing. \\
 Condition\_\allowbreak{}C\_\allowbreak{}Revision & rule\_\allowbreak{}02 & What does Voltage\_\allowbreak{}Surge cause now? & Arc\_\allowbreak{}Flash & \textbf{\color{passgreen}True} & 237.52 & Voltage Surge causes Arc Flash. \\
-\caption{Full 22-row trace log from Part C 100,005-word lifelong persistence and Condition C dynamic belief revision.}
 \end{longtable}
+\addtocounter{table}{-1}\vspace{-0.4em}\captionsetup{hypcap=false}\captionof{table}{Full 22-row trace log from Part C 100,005-word lifelong persistence and Condition C dynamic belief revision.}
 }
 
-\vspace{0.6em}
+\clearpage
 \subsection*{Appendix D: Part D 7-Condition Adversarial Stress Ledger}
 \noindent\textsf{\footnotesize Source Dataset: \path{benchmark_data/release5_part_d_adversarial_stress.csv} (7 conditions)}\par\vspace{0.25em}
 {\scriptsize\sffamily\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{3pt}\rowcolors{2}{rowgray}{white}\captionsetup{hypcap=false}
@@ -117,7 +117,7 @@ part\_\allowbreak{}d\_\allowbreak{}test7\_\allowbreak{}high\_\allowbreak{}densit
 \subsection*{Appendix E: Part A Academic Spot Comparison Ledger (75 Traces)}
 \noindent\textsf{\footnotesize Source Dataset: \path{benchmark_data/release5_part_a_cladder_babilong.csv} (50 CLADDER + 25 BABILong traces)}\par\vspace{0.25em}
 {\scriptsize\sffamily\renewcommand{\arraystretch}{0.90}\setlength{\tabcolsep}{3pt}\rowcolors{2}{rowgray}{white}
-\noindent\begin{longtable}{>{\raggedright\arraybackslash}p{2.1cm} c c >{\raggedright\arraybackslash}p{1.6cm} r >{\raggedright\arraybackslash}p{8.8cm}}
+\noindent\begin{longtable}{>{\raggedright\arraybackslash}p{1.9cm} c c >{\raggedright\arraybackslash}p{1.5cm} r >{\raggedright\arraybackslash}p{9.2cm}}
 \toprule
 \textbf{\color{brandnavy}Benchmark} & \textbf{\color{brandnavy}Idx} & \textbf{\color{brandnavy}Pass} & \textbf{\color{brandnavy}Target} & \textbf{\color{brandnavy}Lat. (ms)} & \textbf{\color{brandnavy}Raw Response} \\
 \midrule
@@ -199,6 +199,73 @@ BABILong\_\allowbreak{}25 & 21 & \textbf{\color{passgreen}True} & office & 21.45
 BABILong\_\allowbreak{}25 & 22 & \textbf{\color{passgreen}True} & bedroom & 26.93 & In active knowledge, Daniel is directly linked to Bedroom. \\
 BABILong\_\allowbreak{}25 & 23 & \textbf{\color{passgreen}True} & library & 26.87 & In active knowledge, Sandra is directly linked to Library. \\
 BABILong\_\allowbreak{}25 & 24 & \textbf{\color{passgreen}True} & pantry & 19.56 & In active knowledge, Fred is directly linked to Pantry. \\
-\caption{Complete 75-trace academic baseline ledger covering CLADDER-50 (33/50) and BABILong-25 (25/25).}
 \end{longtable}
+\addtocounter{table}{-1}\vspace{-0.4em}\captionsetup{hypcap=false}\captionof{table}{Complete 75-trace academic baseline ledger covering CLADDER-50 (33/50) and BABILong-25 (25/25).}
 }
+
+\vspace{0.7em}
+\subsection*{Appendix F: Releases 2.0--4.0 Detailed CPU vs. GPU Ledger (47 Rows)}
+\noindent\textsf{\footnotesize Source Datasets: \path{release2_academy_cpu_vs_gpu.csv} (36), \path{release3_sice_cpu_vs_gpu.csv} (6), \path{release4_academic_cpu_vs_gpu.csv} (5); all 443 probes of \path{release1_distillation_cpu_vs_gpu.csv} are attached natively in the PDF.}\par\vspace{0.25em}
+{\scriptsize\sffamily\renewcommand{\arraystretch}{0.90}\setlength{\tabcolsep}{3.5pt}\rowcolors{2}{rowgray}{white}
+\noindent\begin{longtable}{>{\raggedright\arraybackslash}p{1.3cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.5cm} r r r c}
+\toprule
+\textbf{\color{brandnavy}Source} & \textbf{\color{brandnavy}Category} & \textbf{\color{brandnavy}Benchmark Item} & \textbf{\color{brandnavy}CPU ms} & \textbf{\color{brandnavy}GPU ms} & \textbf{\color{brandnavy}Speedup} & \textbf{\color{brandnavy}Status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Rel 2.0 & physics\_\allowbreak{}equation & Gravitational Force (Newton) & 0.0038 & 98.8172 & 0.0x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & physics\_\allowbreak{}equation & Coulomb Electrostatic Force & 0.0038 & 2.5586 & 0.0x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & physics\_\allowbreak{}equation & Ideal Gas Law (Pressure) & 0.002 & 0.1204 & 0.02x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & physics\_\allowbreak{}equation & Relativistic Total Energy (Einstein) & 0.0045 & 7.0256 & 0.0x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & physics\_\allowbreak{}equation & Kinetic Energy & 0.0025 & 0.1151 & 0.02x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & physics\_\allowbreak{}equation & Ohm's Law (Current) & 0.0009 & 0.0367 & 0.02x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}01 & 0.992 & 134.662 & 0.01x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}02 & 0.258 & 1.214 & 0.21x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}03 & 0.13 & 1.043 & 0.13x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}04 & 0.117 & 1.1 & 0.11x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}05 & 0.114 & 1.081 & 0.11x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}06 & 0.105 & 1.007 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}07 & 0.103 & 1.023 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}08 & 0.101 & 0.995 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}09 & 0.099 & 1.0 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}10 & 0.116 & 1.112 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}11 & 0.101 & 0.991 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}12 & 0.099 & 0.903 & 0.11x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}13 & 0.1 & 1.019 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}14 & 0.097 & 0.989 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}15 & 0.099 & 0.992 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}16 & 0.097 & 0.989 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}17 & 0.098 & 1.018 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}18 & 0.097 & 0.964 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}19 & 0.096 & 1.095 & 0.09x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}20 & 0.109 & 1.012 & 0.11x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}21 & 0.105 & 1.008 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}22 & 0.109 & 0.987 & 0.11x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}23 & 0.097 & 1.022 & 0.09x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}24 & 0.095 & 0.951 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}25 & 0.096 & 1.008 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}26 & 0.099 & 1.012 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}27 & 0.1 & 0.925 & 0.11x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}28 & 0.097 & 1.066 & 0.09x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}29 & 0.1 & 1.124 & 0.09x & \textbf{\color{passgreen}PASS} \\
+Rel 2.0 & causal\_\allowbreak{}discovery\_\allowbreak{}30worlds & world\_\allowbreak{}30 & 0.106 & 1.091 & 0.1x & \textbf{\color{passgreen}PASS} \\
+Rel 3.0 & structural\_\allowbreak{}graph\_\allowbreak{}analogy & graph\_\allowbreak{}nodes\_\allowbreak{}50 & 0.166 & 169.812 & 0.0x & \textbf{\color{passgreen}PASS} \\
+Rel 3.0 & structural\_\allowbreak{}graph\_\allowbreak{}analogy & graph\_\allowbreak{}nodes\_\allowbreak{}100 & 0.137 & 1.212 & 0.11x & \textbf{\color{passgreen}PASS} \\
+Rel 3.0 & structural\_\allowbreak{}graph\_\allowbreak{}analogy & graph\_\allowbreak{}nodes\_\allowbreak{}200 & 0.152 & 1.047 & 0.15x & \textbf{\color{passgreen}PASS} \\
+Rel 3.0 & structural\_\allowbreak{}graph\_\allowbreak{}analogy & graph\_\allowbreak{}nodes\_\allowbreak{}500 & 0.367 & 1.019 & 0.36x & \textbf{\color{passgreen}PASS} \\
+Rel 3.0 & structural\_\allowbreak{}graph\_\allowbreak{}analogy & graph\_\allowbreak{}nodes\_\allowbreak{}1000 & 2.598 & 1.582 & 1.64x & \textbf{\color{passgreen}PASS} \\
+Rel 3.0 & active\_\allowbreak{}inference\_\allowbreak{}entropy & free\_\allowbreak{}energy\_\allowbreak{}1k\_\allowbreak{}steps & 0.068 & 7.256 & 0.01x & \textbf{\color{passgreen}PASS} \\
+Rel 4.0 & cladder\_\allowbreak{}counterfactual\_\allowbreak{}simulation & pearl\_\allowbreak{}do\_\allowbreak{}intervention\_\allowbreak{}10k\_\allowbreak{}futures & 0.226 & 64.497 & 0.04x & \textbf{\color{passgreen}PASS} \\
+Rel 4.0 & long\_\allowbreak{}horizon\_\allowbreak{}ingestion\_\allowbreak{}scaling & words\_\allowbreak{}1000 & 35.39 & 18.35 & 1.9x & \textbf{\color{passgreen}PASS} \\
+Rel 4.0 & long\_\allowbreak{}horizon\_\allowbreak{}ingestion\_\allowbreak{}scaling & words\_\allowbreak{}10000 & 330.42 & 25.01 & 13.2x & \textbf{\color{passgreen}PASS} \\
+Rel 4.0 & long\_\allowbreak{}horizon\_\allowbreak{}ingestion\_\allowbreak{}scaling & words\_\allowbreak{}50000 & 1668.36 & 26.12 & 63.9x & \textbf{\color{passgreen}PASS} \\
+Rel 4.0 & long\_\allowbreak{}horizon\_\allowbreak{}ingestion\_\allowbreak{}scaling & words\_\allowbreak{}100000 & 3371.9 & 28.91 & 116.6x & \textbf{\color{passgreen}PASS} \\
+\end{longtable}
+\addtocounter{table}{-1}\vspace{-0.4em}\captionsetup{hypcap=false}\captionof{table}{Complete 47-row historical CPU vs. RTX 5070 Ti GPU re-evaluation ledger across Releases 2.0--4.0.}
+}
+
+\vspace{0.6em}
+\noindent{\color{bordergray}\hrule height 0.75pt}
+\vspace{0.2em}
+\noindent{\footnotesize\textsf{\color{gray}Appendix transcription verified against cryptographic SHA-256 ledger (\path{checksums.sha256}). Benchmark datasets and hardware telemetry are archived for independent empirical verification.}}
