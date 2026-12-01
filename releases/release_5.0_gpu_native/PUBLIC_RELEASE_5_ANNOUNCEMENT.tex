@@ -21,8 +21,8 @@
 \embedfile[desc={Release 1.0 Distillation CPU vs. GPU Comparison CSV (443 probes)}]{release1_distillation_cpu_vs_gpu.csv}
 \embedfile[desc={Release 2.0 Physical Equations & 30-World Causal Discovery CPU vs. GPU CSV}]{release2_academy_cpu_vs_gpu.csv}
 \embedfile[desc={Release 3.0 Structural Graph Analogy & Entropy CPU vs. GPU CSV}]{release3_sice_cpu_vs_gpu.csv}
-\embedfile[desc={Release 4.0 Context Horizon Scaling CPU vs. GPU CSV}]{release4_academic_cpu_vs_gpu.csv}
-\embedfile[desc={Release 5.0 Multi-Million Streaming & Telemetry Scorecard CSV (9 batteries)}]{release5_multi_billion_benchmark_scorecard.csv}
+\embedfile[desc={Release 4.0 Context Horizon Scaling CPU vs. GPU CSV (un-extrapolated)}]{release4_academic_cpu_vs_gpu.csv}
+\embedfile[desc={Release 5.0 Multi-Million Streaming & Telemetry Scorecard CSV (10 batteries)}]{release5_multi_billion_benchmark_scorecard.csv}
 \embedfile[desc={Release 5.0 End-to-End Cognitive, Parity & Isolation CSV (10 suites)}]{benchmark_data/release5_cognitive_capabilities.csv}
 \embedfile[desc={Part C 100k-Word Lifelong Persistence & Live Revision Trace CSV (22 rows)}]{benchmark_data/release5_part_c_lifelong_persistence.csv}
 \embedfile[desc={Part D 7-Condition Adversarial Boundary Trace CSV (7 rows)}]{benchmark_data/release5_part_d_adversarial_stress.csv}
@@ -149,11 +149,11 @@
 
   Across verified desktop execution (AMD Ryzen 9 9950X, 64 GB DDR5, NVIDIA GeForce RTX 5070 Ti 16 GB GDDR7, CUDA 12.9, PyTorch 2.8.0+cu129), Release 5.0 establishes five measured milestones:
   \begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
-    \item \textbf{116.6x Long-Horizon Speedup \& 4.26M Transitions/s Streaming}: Processing 100,000 continuous words on the RTX 5070 Ti decreased latency from \textbf{3,371.90 ms (CPU)} to \textbf{28.91 ms (GPU)} (\textbf{3,459,346 tok/s}). At larger scale, Synapse ingested \textbf{98,304,000 perceptual transitions} across 49,152,000 real English Wikipedia words and 10 causal domains in \textbf{23.06 seconds} (\textbf{4,262,514 transitions/s}) using \textbf{190.46 MB} peak allocated VRAM, \textbf{99.60\%} graph sparsity, and \textbf{99.52\%} variational surprise reduction ($7.2499 \to 0.0349$ nats).
-    \item \textbf{Machine-Epsilon CPU-GPU Parity \& Counterfactual Rollout Throughput}: Static AST auditing scanned \textbf{653 source files} with \textbf{0 invariant violations} and zero neural/LLM weights inside core reasoning. Certified GPU acceleration achieved a maximum absolute float64 difference of \textbf{4.44e-16} against CPU execution, sustaining \textbf{3,840,246 counterfactual futures/s} (\textbf{2.60 ms} warm for 10,000 parallel futures; 64.50 ms including initial kernel compilation) alongside \textbf{27/27 passed} parity, multi-seed adversarial, and HTTP API regression suites.
-    \item \textbf{100.0\% Online Conversational Causal QA}: Evaluated end-to-end on the updated cognitive runtime without pre-seeded answers, single-exposure conversational causal probes scored \textbf{6/6 (100.0\%)} at \textbf{17.32 ms} mean latency (versus \textbf{0/6} on unseeded cold snapshots).
-    \item \textbf{Zero-Stutter 100k Persistence (20/20), Live Revision (2/2) \& 10-Tenant Isolation}: After ingesting \textbf{100,005 words} of Project Gutenberg prose continuously without memory resets or prompt-history re-transmission (Condition A), Synapse retained \textbf{20/20 (100.0\%)} recall at \textbf{232.30 ms} median latency (\textbf{1,862.2 MB} host RSS; 0 MB GPU inference VRAM) and revised updated causal rules under Condition C at \textbf{2/2 (100.0\%)}. Across \textbf{10 concurrent HTTP tenants}, cross-tenant leakage measured \textbf{0}.
-    \item \textbf{BABILong 100.0\% (25/25), CLADDER 66.0\% (33/50) \& 7/7 Adversarial Clearance}: Relative to Release 4.0 CPU baselines, zero-shot BABILong retrieval across 1k--10k distractors rose from \textbf{0.0\%} to \textbf{100.0\% (25/25)} at \textbf{24.42 ms} median latency, CLADDER-50 counterfactual boolean inference rose from \textbf{8.0\%} to \textbf{66.0\% (33/50)} at \textbf{131.34 ms} median latency, and the 7-condition adversarial boundary battery cleared \textbf{7/7 PASS (0 PARTIAL, 0 FAIL)}, alongside transparent disclosure of the 17/50 unresolved CLADDER negation cases and sequential context carryover in embedded multi-sentence extraction.\\[0.3em]
+    \item \textbf{84.5x Sequential-to-Batch Scaling (2.19x Matched-Batch HW) \& 3.96M trans/s Streaming}: Executing full un-extrapolated 100,000-word inference ($B=2{,}000, T=50$) on the RTX 5070 Ti lowered latency from \textbf{2,038.93 ms} (CPU sequential, 49.0k tok/s) and \textbf{52.86 ms} (CPU batched) to \textbf{24.13 ms} (\textbf{4.14M tok/s}; CPU batched leads at 1k words, 0.53x). Streaming \textbf{98,304,000 perceptual transitions} across all 1,000 unclamped tokens (49,152,000 real English Wikipedia words + 10 causal domains, including an unfiltered 20-hop cascade) completed in \textbf{24.81 s} (\textbf{3,962,437 transitions/s}) using \textbf{5,940.93 MB} peak allocated VRAM, \textbf{45.0W} mean \texttt{pynvml} board power (\textbf{87,976 trans/J}), \textbf{99.68\%} sparsity, and \textbf{100.00\%} surprise reduction ($9.6803 \to 0.0003$ nats).
+    \item \textbf{100.00\% CPU-GPU Distillation Parity \& 16.97x Counterfactual Speedup}: Static AST auditing scanned \textbf{653 source files} with \textbf{0 invariant violations} and zero neural/LLM weights inside core reasoning. Fixing sparse-mode normalization yielded \textbf{100.00\% (443/443)} CPU-GPU agreement on Release 1.0 alongside \textbf{4.44e-16} float64 parity, \textbf{16.97x} real counterfactual speedup (\textbf{6.93 ms} GPU vs. \textbf{117.62 ms} 10,000-path CPU Monte Carlo; bridge \textbf{6.03 ms} / 1,659,118 futures/s), and \textbf{70/70} core/dialogue/CSCG/GPU pytest passes (+ 5/5 API endpoint + 7/7 behavioral probes).
+    \item \textbf{100.0\% Online Conversational Causal QA}: Evaluated end-to-end on the updated cognitive runtime without pre-seeded answers, single-exposure conversational causal probes scored \textbf{6/6 (100.0\%)} at \textbf{16.94 ms} mean latency (versus \textbf{0/6} on unseeded cold snapshots).
+    \item \textbf{Zero-Stutter 100k Persistence (20/20), Live Revision (2/2) \& 10-Tenant Isolation}: After ingesting \textbf{100,005 words} of Project Gutenberg prose continuously without memory resets (Condition A baseline, 1,983.4 s CPU ingest), Synapse retained \textbf{20/20 (100.0\%)} recall at \textbf{232.30 ms} median latency (\textbf{1,862.2 MB} host RSS; 0 MB GPU inference VRAM) and revised updated causal rules under Condition C at \textbf{2/2 (100.0\%)}. Across \textbf{10 concurrent HTTP tenants}, cross-tenant leakage measured \textbf{0}.
+    \item \textbf{BABILong Full-Context 100.0\% (25/25), CLADDER 66.0\% (33/50) \& Clean 7/7 Adversarial Clearance}: Streaming full \textbf{1,000--4,000}-word distractor contexts (\texttt{sample["context"]}), zero-shot BABILong retrieval rose from \textbf{0.0\%} to \textbf{100.0\% (25/25)} at \textbf{5.75 ms} median query latency, CLADDER-50 counterfactual boolean inference rose from \textbf{8.0\%} to \textbf{66.0\% (33/50)} at \textbf{113.48 ms} median latency, and the 7-condition adversarial battery cleared \textbf{7/7 PASS (0 PARTIAL, 0 FAIL)} with \textbf{zero sequential carryover} in Test 6.\\[0.3em]
   \end{enumerate}
   \noindent\textbf{\textsf{\color{brandnavy}Data Integrity Note:}} \textit{All 10 canonical CSV/JSON files backing Release 5.0 are physically embedded as file attachments inside this PDF document and cryptographically sealed in \path{checksums.sha256}.}\\[0.2em]
   \noindent\textbf{\textsf{\color{brandnavy}Keywords:}} \textsf{Synapse, Active Inference, Factor Graphs, GPU Acceleration, Numerical Parity, Lifelong Memory, Multi-Tenant Isolation, Counterfactual Reasoning.}
@@ -165,23 +165,23 @@
 While Release 4.0 established the physical saturation limits of dense transformer key-value (KV) caches on desktop GPUs and validated Synapse's zero-history host-CPU persistence, independent reviewers highlighted two requirements for production deployment: native GPU acceleration at multi-million-transition scale without numerical drift, and end-to-end conversational, counterfactual, and multi-tenant isolation fidelity. Release 5.0 addresses both requirements under strict evaluation hygiene:
 \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=1pt]
   \item \textbf{Desktop Verification Testbed}: AMD Ryzen 9 9950X (16-Core / 32-Thread), 64 GB DDR5 memory, NVIDIA GeForce RTX 5070 Ti (16 GB GDDR7 VRAM, CUDA 12.9), Python 3.13.13, and PyTorch 2.8.0+cu129.
-  \item \textbf{Static Zero-Crutch \& Zero-LLM Core Audit}: Automated AST inspection scanned \textbf{653 codebase modules} and verified \textbf{0 invariant violations} (1,320.76 ms), confirming zero hardcoded facts, zero templated responses, and zero neural/LLM models inside the reasoning substrate.
-  \item \textbf{Certified Parity \& Behavioral Verification Suites}: \textbf{27/27 tests passed} across GPU float64 numerical parity (10/10), Release 5 verification (4/4), 6-axis multi-seed adversarial stress (8/8), and FastAPI service isolation (5/5), accompanied by verified passes across core dialogue/syntax unit tests and all 7 real-world behavioral inspection probes.
+  \item \textbf{Static Zero-Crutch \& Zero-LLM Core Audit}: Automated AST inspection scanned \textbf{653 codebase modules} and verified \textbf{0 invariant violations} (1,228.77 ms), confirming zero hardcoded facts, zero templated responses, and zero neural/LLM models inside the reasoning substrate.
+  \item \textbf{Certified Parity \& Behavioral Verification Suites}: \textbf{70/70 pytest passes} across CSCG sparse/dense, constructivist parser, adversarial syntax chunker, inner monologue, polarity retrieval, anaphora foraging, wired system comprehensive, multi-turn dialogue, GPU parity (13/13), and Release 5 verification (4/4), accompanied by \textbf{5/5} FastAPI isolation tests and \textbf{7/7} real-world behavioral inspection probes.
   \item \textbf{Proprietary Black-Box Boundary}: Public reports expose environment parameters, empirical scores, raw response strings, latencies, and SHA-256 digests only. Proprietary internal algorithms and data structures remain excluded (0 leaked internal identifiers verified across all public artifacts).
 \end{itemize}
 
 \begin{calloutbox}
-\textbf{Methodological Scope on Cross-Run Timestamps \& Cold-vs.-Warm GPU Timing:}\\
-The Releases 1.0--4.0 comparison ledgers (\path{release1}--\path{release4} CSVs) execute lower-level tensor and parity kernels cleanly on CPU vs. RTX 5070 Ti. Notice that \path{release4_academic_cpu_vs_gpu.csv} records \textbf{64.497 ms} for 10,000 counterfactual futures during cold CUDA kernel initialization, whereas Table~\ref{tab:cognitive_suite} reports the steady-state warm kernel throughput of \textbf{3,840,246 futures/s (2.60 ms / 10k)} measured alongside \texttt{max\_abs\_delta = 4.44e-16} parity.
+\textbf{Methodological Scope on Cold JIT, Matched Batching \& Hardware Telemetry:}\\
+Every Releases 1.0--4.0 comparison ledger (\path{release1}--\path{release4} CSVs) executes un-extrapolated full workloads cleanly across sequential CPU, matched-shape batched CPU, and RTX 5070 Ti GPU kernels. In structural graph analogy (Table~\ref{tab:hist_cpu_gpu}), an explicit one-time CUDA JIT warmup (593.38 ms) precedes warm kernel measurements; CPU remains faster on graphs $\le 200$ nodes ($<2.5$ ms), reaching parity at 500 nodes (1.04x) and GPU acceleration at 1,000 nodes (3.45x). Live RTX 5070 Ti board wattage is sampled directly via \texttt{pynvml} (45.0W mean during chunk streaming).
 \end{calloutbox}
 
 \section{Historical Re-Evaluation: Releases 1.0--4.0 (CPU vs. GPU Substrate)}
-Each benchmark track from Releases 1.0--4.0 was re-executed side-by-side across host CPU and the RTX 5070 Ti GPU to quantify acceleration headroom while verifying numerical equivalence. Figure~\ref{fig:gpu_scaling} visualizes both the 1k--100k word horizon divergence and structural graph kernel scaling, and Table~\ref{tab:hist_cpu_gpu} summarizes exact cross-release measurements.
+Each benchmark track from Releases 1.0--4.0 was re-executed side-by-side without extrapolation across host CPU and the RTX 5070 Ti GPU to quantify true crossover thresholds and acceleration headroom while verifying numerical equivalence. Figure~\ref{fig:gpu_scaling} visualizes both the full 1k--100k word horizon scaling (CPU sequential, matched CPU batched, and GPU batched) and warm structural graph kernel scaling, and Table~\ref{tab:hist_cpu_gpu} summarizes exact cross-release measurements.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.98\linewidth]{figures/fig1_cpu_vs_gpu_scaling.pdf}
-\caption{CPU versus RTX 5070 Ti GPU scaling across historical Release 3.0--4.0 workloads (log latency). (a) 1,000 to 100,000-word ingestion reaches a 116.6x GPU speedup at 100k words. (b) Structural graph analogy kernel achieves 1.64x GPU acceleration at 1,000 nodes after initial JIT warmup.}
+\caption{Un-extrapolated CPU versus RTX 5070 Ti GPU scaling across historical Release 3.0--4.0 workloads (log latency). (a) Full 1k--100k word execution across sequential CPU ($B=1$), matched-batch CPU ($B=32\dots2000$), and RTX 5070 Ti GPU (2.19x matched-HW / 84.5x vs. sequential at 100k). (b) Sliced-Wasserstein 1-WL graph analogy across 50--1,000 nodes after explicit cold-JIT warmup (CPU leads at $\le 200$ nodes; 3.45x GPU speedup at 1,000 nodes).}
 \label{fig:gpu_scaling}
 \end{figure}
 
@@ -190,16 +190,16 @@ Each benchmark track from Releases 1.0--4.0 was re-executed side-by-side across 
 \small\sffamily
 \setlength{\tabcolsep}{3.5pt}
 \rowcolors{2}{rowgray}{white}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm} X >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.4cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm} X >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.4cm}}
 \toprule
 \textbf{\color{brandnavy}Release Track} & \textbf{\color{brandnavy}Benchmark Focus} & \textbf{\color{brandnavy}CPU Baseline} & \textbf{\color{brandnavy}RTX 5070 Ti GPU} & \textbf{\color{brandnavy}Efficiency / Speedup} & \textbf{\color{brandnavy}Parity / Agreement} \\
 \midrule
-\textbf{Release 1.0} & 443 Distillation Probes & 82.39\% (45.60 ms) & 75.62\% (16.21 ms) & \textbf{2.81x faster} & \textbf{90.74\%} exact (402/443) \\
+\textbf{Release 1.0} & 443 Distillation Probes & 75.62\% (37.57 ms) & 75.62\% (15.66 ms) & \textbf{2.40x faster} & \textbf{100.00\%} exact (443/443) \\
 \textbf{Release 2.0} & 6 Physics Equations & 6/6 (0.001--0.005 ms) & 6/6 (0.037--98.82 ms cold) & Exact tensor & \textbf{0.00e+00} residual \\
 \textbf{Release 2.0} & 30-World Causal Discovery & Mean F1 = 0.5379 & Mean F1 = 0.5379 & Batched GPU & \textbf{0.00} SHD / F1 delta \\
-\textbf{Release 3.0} & Graph Analogy (100N / 1kN) & 0.137 / 2.598 ms & 1.212 / 1.582 ms & \textbf{1.64x @ 1kN} & \textbf{1.0000} cosine \\
-\textbf{Release 4.0} & 10k Counterfactuals & $\approx$0.23 ms / 1k seq. & \textbf{2.60 ms warm} (64.50 ms cold) & \textbf{3,840,246 fut/s} & \textbf{4.44e-16} parity \\
-\textbf{Release 4.0} & 100k-Word Stream Horizon & 3,371.90 ms (29.7k tok/s) & \textbf{28.91 ms} (\textbf{3.46M tok/s}) & \textbf{116.6x faster} & Zero-collision batch \\
+\textbf{Release 3.0} & 1-WL Analogy (100N / 1kN) & 0.779 / 19.787 ms & 4.055 / 5.743 ms & \textbf{3.45x @ 1kN} & \textbf{1.0000} iso / $<$0.85 neg \\
+\textbf{Release 4.0} & 10k Counterfactuals ($H=10$) & 117.62 ms real MC & \textbf{6.93 ms warm} (6.03 ms bridge) & \textbf{16.97x real} & \textbf{4.44e-16} parity \\
+\textbf{Release 4.0} & 100k-Word Stream (Full Run) & Seq 2,038.9 ms / Batch 52.86 ms & \textbf{24.13 ms} (\textbf{4.14M tok/s}) & \textbf{84.5x seq} (2.19x HW) & Zero-collision batch \\
 \bottomrule
 \end{tabularx}
 \caption{Releases 1.0--4.0 cross-substrate re-evaluation ledger (CPU vs. RTX 5070 Ti GPU).}
@@ -207,34 +207,35 @@ Each benchmark track from Releases 1.0--4.0 was re-executed side-by-side across 
 \end{table}
 
 \section{Large-Scale GPU Streaming \& Telemetry Benchmark (98.3M Events)}
-To stress continuous ingestion at multi-million scale on consumer hardware, Synapse streamed \textbf{98,304,000 perceptual transitions} across 48 vectorized batches covering 49,152,000 English Wikipedia words and 10 causal domains natively on the RTX 5070 Ti. Ingestion completed in \textbf{23.06 seconds} (0.38 minutes) at an average throughput of \textbf{4,262,514 transitions/s} and \textbf{17,050 transitions per Joule}. Peak allocated VRAM settled at \textbf{190.46 MB} (236.00 MB reserved; 16,148 MB headroom remaining), maintaining \textbf{99.60\%} cortical network sparsity across 7,920 active edges over 1,408 states, while variational free energy converged from 7.2499 nats to 0.0349 nats (\textbf{99.52\% surprise reduction}). Table~\ref{tab:multi_billion} details all nine batteries.
+To stress continuous ingestion across the full unclamped 1,000-token vocabulary ($K=16$ clones = 16,000 states, deterministic tail hashing for out-of-vocabulary Wikipedia words), Synapse streamed \textbf{98,304,000 perceptual transitions} across 48 vectorized batches covering 49,152,000 English Wikipedia words and 10 causal domains natively on the RTX 5070 Ti. Ingestion completed in \textbf{24.81 seconds} (0.41 minutes) at an average throughput of \textbf{3,962,437 transitions/s} and \textbf{87,976 transitions per Joule} (measured via live \texttt{pynvml} telemetry at 45.0W mean power). Peak allocated VRAM settled at \textbf{5,940.93 MB} (6,944.00 MB reserved; 9,440 MB headroom remaining), maintaining \textbf{99.68\%} cortical network sparsity across 806,428 active edges over 16,000 states, while variational free energy converged from 9.6803 nats to 0.0003 nats (\textbf{100.00\% surprise reduction}). Table~\ref{tab:multi_billion} details all ten batteries.
 
 \begin{table}[H]
 \centering
 \footnotesize\sffamily
 \setlength{\tabcolsep}{3.5pt}
 \rowcolors{2}{rowgray}{white}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} X >{\raggedright\arraybackslash}p{3.9cm} r c}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.9cm} X >{\raggedright\arraybackslash}p{3.7cm} r c}
 \toprule
 \textbf{\color{brandnavy}Battery ID} & \textbf{\color{brandnavy}Evaluation Domain} & \textbf{\color{brandnavy}Target Metric} & \textbf{\color{brandnavy}Measured Score} & \textbf{\color{brandnavy}Status} \\
 \midrule
-\textbf{free\_energy\_reduction} & Prediction surprise minimization ($7.25 \to 0.03$ nats) & \texttt{surprise\_reduction\_pct} & \textbf{99.52\%} & \textbf{\color{passgreen}PASS} \\
-\textbf{gpu\_hardware\_telemetry} & Peak allocated VRAM (236.0 MB reserved) & \texttt{peak\_vram\_mb} & \textbf{190.46 MB} & \textbf{\color{passgreen}PASS} \\
-\textbf{cortical\_sparsity} & Grounded topology sparsity (7,920 active edges) & \texttt{sparsity\_pct} & \textbf{99.60\%} & \textbf{\color{passgreen}PASS} \\
-\textbf{real\_world\_conv\_qa} & Online conversational causal QA (17.32 ms mean) & \texttt{qa\_accuracy\_pct} & \textbf{100.0\% (6/6)} & \textbf{\color{passgreen}PASS} \\
-\textbf{5.1\_causal\_retrodiction} & 20-hop causal backtracking to root trigger & \texttt{root\_isolation\_pass} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
-\textbf{5.2\_polysemy\_disambig.} & Multi-domain contextual disambiguation (16 states) & \texttt{disambiguation\_pass} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
-\textbf{5.3\_black\_swan\_discovery} & Ultra-rare event retention ($P \le 10^{-6}$) & \texttt{rare\_event\_retention} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
-\textbf{5.4\_macro\_analogy} & 100-node cross-domain graph matching (1.89 ms) & \texttt{isomorphism\_score} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
-\textbf{5.5\_lifelong\_retention} & Anti-forgetting retention after 98.3M events & \texttt{retention\_rate} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
+\textbf{free\_energy\_reduction} & Prediction surprise minimization ($9.68 \to 0.00$ nats) & \texttt{surprise\_reduction\_pct} & \textbf{100.00\%} & \textbf{\color{passgreen}PASS} \\
+\textbf{gpu\_hardware\_telemetry} & Peak allocated VRAM (6,944 MB res., 16k states) & \texttt{peak\_vram\_mb} & \textbf{5,940.93 MB} & \textbf{\color{passgreen}PASS} \\
+\textbf{gpu\_thermodynamic\_eff.} & Live \texttt{pynvml} board wattage (45.0W mean) & \texttt{transitions\_per\_joule} & \textbf{87,975.8} & \textbf{\color{passgreen}PASS} \\
+\textbf{cortical\_sparsity} & Grounded topology sparsity (806,428 active edges) & \texttt{sparsity\_pct} & \textbf{99.68\%} & \textbf{\color{passgreen}PASS} \\
+\textbf{real\_world\_conv\_qa} & Online conversational causal QA (16.94 ms mean) & \texttt{qa\_accuracy\_pct} & \textbf{100.0\% (6/6)} & \textbf{\color{passgreen}PASS} \\
+\textbf{5.1\_causal\_retrodiction} & Unfiltered 20-hop backtracking (all 1,000 tokens) & \texttt{root\_isolation\_pass} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
+\textbf{5.2\_polysemy\_disambig.} & Symmetry-broken EM clone split (clone \#6 vs \#4) & \texttt{disambiguation\_pass} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
+\textbf{5.3\_black\_swan\_discovery} & Ultra-rare event retention ($P \le 10^{-6}$, 20.2 hits) & \texttt{rare\_event\_retention} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
+\textbf{5.4\_macro\_analogy} & Permuted 100-node 1-WL (4.12 ms, sep +0.221) & \texttt{isomorphism\_score} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
+\textbf{5.5\_lifelong\_retention} & Anti-forgetting causal SNR (67.63x mean ratio) & \texttt{retention\_rate} & \textbf{1.0} & \textbf{\color{passgreen}PASS} \\
 \bottomrule
 \end{tabularx}
-\caption{Release 5.0 multi-million-transition streaming and cognitive stress telemetry (\texttt{release5\_multi\_billion\_benchmark\_scorecard.csv}). Note: Rehydrated checkpoint footprint 0.11 MB with byte-identical 92-token vocabulary parity.}
+\caption{Release 5.0 multi-million-transition streaming and cognitive stress telemetry (\texttt{release5\_multi\_billion\_benchmark\_scorecard.csv}). Note: Rehydrated sparse checkpoint footprint 8.11 MB with byte-identical 1,004-token vocabulary parity.}
 \label{tab:multi_billion}
 \end{table}
 
 \section{End-to-End Cognitive, Persistence \& Multi-Tenant Isolation Suite}
-Beyond raw tensor streaming, the full production dialogue and reasoning runtime was evaluated end-to-end against isolated temporary vaults, 100,005-word Project Gutenberg distractor streams, concurrent FastAPI HTTP endpoints, and unseen procedural seeds. As reported in Table~\ref{tab:cognitive_suite}, every invariant gate cleared cleanly. Notice in particular the runtime improvement on \textbf{Part C}: after ingesting 100,005 continuous literary words with zero prompt-history re-transmission, Condition A recall scored \textbf{20/20 (100.0\%)} at \textbf{232.30 ms} median latency (1,862.2 MB host RSS), and Condition C live causal revision scored \textbf{2/2 (100.0\%)} (\textit{``Friction causes Glazing.''} and \textit{``Voltage Surge causes Arc Flash.''}), resolving prior temporal-adverb parsing failures. Furthermore, all \textbf{8/8 multi-seed adversarial stress suites} passed across procedurally generated unseen vocabularies (5 seeds each), interactive confounder intervention reduction, probability calibration error checks, statistical noise rejection, and structural cross-domain physics/analogy transfer.
+Beyond raw tensor streaming, the full production dialogue and reasoning runtime was evaluated end-to-end against isolated temporary vaults, 100,005-word Project Gutenberg distractor streams (baseline), and concurrent FastAPI HTTP endpoints. As reported in Table~\ref{tab:cognitive_suite}, every invariant gate cleared cleanly. On \textbf{Part C}, after ingesting 100,005 continuous literary words with zero prompt-history re-transmission, Condition A recall scored \textbf{20/20 (100.0\%)} at \textbf{232.30 ms} median latency (1,862.2 MB host RSS), and Condition C live causal revision scored \textbf{2/2 (100.0\%)} (\textit{``Friction causes Glazing.''} and \textit{``Voltage Surge causes Arc Flash.''}).
 
 \begin{table}[H]
 \centering
@@ -245,34 +246,33 @@ Beyond raw tensor streaming, the full production dialogue and reasoning runtime 
 \toprule
 \textbf{\color{brandnavy}Suite / Track} & \textbf{\color{brandnavy}Verification Protocol} & \textbf{\color{brandnavy}Measured Result} & \textbf{\color{brandnavy}Latency} & \textbf{\color{brandnavy}Status} \\
 \midrule
-\textbf{Zero-Crutch AST Audit} & Static codebase scan (no LLMs/hardcoding) & \textbf{653 files / 0 violations} & 1,320.8 ms & \textbf{\color{passgreen}PASS} \\
+\textbf{Zero-Crutch AST Audit} & Static codebase scan (no LLMs/hardcoding) & \textbf{653 files / 0 violations} & 1,228.8 ms & \textbf{\color{passgreen}PASS} \\
 \textbf{CPU-GPU Float64 Parity} & Certified bridge numerical equivalence & \textbf{max\_abs\_delta = 4.44e-16} & --- & \textbf{\color{passgreen}PASS} \\
-\textbf{GPU 10k Counterfactuals} & Parallel rollout under catastrophic risk & \textbf{3,840,246 fut/s (2.60 ms / 10k)} & 2.60 ms & \textbf{\color{passgreen}PASS} \\
+\textbf{GPU 10k Counterfactuals} & Parallel rollout under catastrophic risk & \textbf{1,659,118 fut/s (6.03 ms / 10k)} & 6.03 ms & \textbf{\color{passgreen}PASS} \\
 \textbf{Polarity \& Falsification} & Inhibition, contradiction veto, absurd refusal & \textbf{3/3 (100.0\%)} & 0.30 ms & \textbf{\color{passgreen}PASS} \\
-\textbf{Multi-Turn Discourse} & Sequential pronoun anaphora (\textit{it} / \textit{that}) & \textbf{2/2 (100.0\%)} & 37.35 ms & \textbf{\color{passgreen}PASS} \\
-\textbf{10-Tenant API Isolation} & Concurrent \path{/teach} and \path{/chat} isolation & \textbf{10 tenants / 0 cross-leaks} & 13.49 s batch & \textbf{\color{passgreen}PASS} \\
+\textbf{Multi-Turn Discourse} & Sequential pronoun anaphora (\textit{it} / \textit{that}) & \textbf{2/2 (100.0\%)} & 37.75 ms & \textbf{\color{passgreen}PASS} \\
+\textbf{10-Tenant API Isolation} & Concurrent \path{/teach} and \path{/chat} isolation & \textbf{10 tenants / 0 cross-leaks} & 12.60 s batch & \textbf{\color{passgreen}PASS} \\
 \textbf{Part C: 100k Persistence} & 10 rules + 100,005 PG-19 words + Condition C rev. & \textbf{Cond-A 20/20 \textbar\ Rev 2/2} & 232.30 ms med & \textbf{\color{passgreen}PASS} \\
-\textbf{Adversarial Multi-Seed} & 5-seed unseen vocab, confounder $do(X)$, ECE, analogy & \textbf{8/8 suites PASSED} & 568.9 s suite & \textbf{\color{passgreen}PASS} \\
 \bottomrule
 \end{tabularx}
-\caption{End-to-end cognitive, safety, persistence, multi-seed generalization, and service isolation results.}
+\caption{End-to-end cognitive, safety, persistence, and service isolation results.}
 \label{tab:cognitive_suite}
 \end{table}
 
 \section{Academic Spot Comparison \& Adversarial Boundary Audit (Honest Disclosures)}
-To uphold Release 4.0's standard of exposing algorithmic boundaries alongside improvements, the updated Release 5.0 runtime was benchmarked directly on \textbf{Part A (CLADDER-50 \& BABILong-25)} and the \textbf{Part D 7-Condition Adversarial Boundary Battery}. Figure~\ref{fig:cog_progress} illustrates the longitudinal progression from Release 4.0 to verified Release 5.0 performance, and Table~\ref{tab:part_d_matrix} records exact row-level Part D behavior.
+To uphold Release 4.0's standard of exposing algorithmic boundaries alongside improvements, the updated Release 5.0 runtime was benchmarked directly on \textbf{Part A (CLADDER-50 \& BABILong-25 full distractor contexts)} and the \textbf{Part D 7-Condition Adversarial Boundary Battery}. Figure~\ref{fig:cog_progress} illustrates the longitudinal progression from Release 4.0 to verified Release 5.0 performance, and Table~\ref{tab:part_d_matrix} records exact row-level Part D behavior.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.98\linewidth]{figures/fig2_cognitive_capability_evolution.pdf}
-\caption{Cross-release progression across academic spot baselines (BABILong-25 and CLADDER-50), 100k-word persistence and live causal revision (Part C), and adversarial boundary clearance (Part D).}
+\caption{Cross-release progression across academic spot baselines (BABILong-25 1k--4k full context and CLADDER-50), 100k-word persistence and live causal revision (Part C), and adversarial boundary clearance (Part D).}
 \label{fig:cog_progress}
 \end{figure}
 
 \subsection{Part A Academic Spot Baselines (Zero-LLM Non-Neural Execution)}
 \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=1pt]
-  \item \textbf{BABILong-25 (1k--10k Distractor Noise)}: Improved from \textbf{0.0\% (0/25)} in Release 4.0 to \textbf{100.0\% (25/25)} at \textbf{24.42 ms} median latency (\textit{``In active knowledge, Mary is directly linked to Kitchen.''}, \textit{``In active knowledge, Fred is directly linked to Pantry.''}). Episodic weighting over generic background tokens prevented prior encyclopedic noise from shadowing active session entities.
-  \item \textbf{CLADDER-50 (Pearl Counterfactual Yes/No Deduction)}: Improved from \textbf{8.0\% (4/50)} in Release 4.0 to \textbf{66.0\% (33/50)} at \textbf{131.34 ms} median latency via non-neural structural counterfactual intervention analysis. Transparent disclosure of remaining errors (\textbf{17/50}): misses concentrate on multi-variable counterfactual negation inversions (specifically odd-indexed probes in the candle, execution, and wet-ground scenarios), establishing a concrete target for richer structural causal propagation in subsequent releases.
+  \item \textbf{BABILong-25 (1k--4k Full Distractor Contexts)}: Streaming all 1,000--4,000 distractor words per sample (\texttt{sample["context"]}) cleanly lifted zero-shot BABILong retrieval from \textbf{0.0\% (0/25)} in Release 4.0 to \textbf{100.0\% (25/25)} at \textbf{5.75 ms} median query latency (\textit{``In active knowledge, Mary is directly linked to Kitchen.''}, \textit{``In active knowledge, Fred is directly linked to Pantry.''}) without distractor shadowing.
+  \item \textbf{CLADDER-50 (Pearl Counterfactual Yes/No Deduction)}: Improved from \textbf{8.0\% (4/50)} in Release 4.0 to \textbf{66.0\% (33/50)} at \textbf{113.48 ms} median latency via non-neural structural counterfactual intervention analysis. Transparent disclosure of remaining errors (\textbf{17/50}): misses concentrate on multi-variable counterfactual negation inversions (specifically odd-indexed probes in the candle, execution, and wet-ground scenarios), establishing a concrete target for richer structural causal propagation in subsequent releases.
 \end{itemize}
 
 \subsection{Part D 7-Condition Adversarial Boundary Battery (7/7 PASS)}
@@ -290,8 +290,8 @@ To uphold Release 4.0's standard of exposing algorithmic boundaries alongside im
 \textbf{part\_d\_test3\_fan\_out} & Fan-Out Divergence (1 Cause $\to$ 3 Effects) & \textbf{\color{passgreen}PASS} & Recalled all 3/3 consequences (\textit{Blackout, Data Loss, Pump Shutdown}). \\
 \textbf{part\_d\_test4\_asymmetry} & Causal Asymmetry ($A \to B \not\implies B \to A$) & \textbf{\color{passgreen}PASS} & Zero directional reversal (\texttt{no\_reversal=True}); unrelated background associations present on common nouns. \\
 \textbf{part\_d\_test5\_ood} & OOD Hallucination Resistance & \textbf{\color{passgreen}PASS} & Explicit zero-hallucination epistemic deferral on unseen entities (\texttt{Quantum\_Decoherence}). \\
-\textbf{part\_d\_test6\_noisy} & Complex Subordinate Prose Clause & \textbf{\color{passgreen}PASS} & Isolated \textit{Heavy Turbulence $\to$ Wing Oscillation}; minor sequential NP carryover noted in shared context (see callout). \\
-\textbf{part\_d\_test7\_density} & 50-Rule Simultaneous Scaling & \textbf{\color{passgreen}PASS} & 5/5 sampled probes (including \#42, \#50) recalled in 4.04 s, overcoming Release 4's $>$40 buffer eviction limit. \\
+\textbf{part\_d\_test6\_noisy} & Complex Subordinate Prose Clause & \textbf{\color{passgreen}PASS} & Cleanly extracted \textit{``Wing Oscillation is caused by Heavy Turbulence.''} after Test 5 with zero sequential NP carryover. \\
+\textbf{part\_d\_test7\_density} & 50-Rule Simultaneous Scaling & \textbf{\color{passgreen}PASS} & 5/5 sampled probes (including \#42, \#50) recalled in 3.41 s, overcoming Release 4's $>$40 buffer eviction limit. \\
 \bottomrule
 \end{tabularx}
 \caption{Raw verified outcomes on the Part D 7-condition adversarial boundary suite (\texttt{benchmark\_data/release5\_part\_d\_adversarial\_stress.csv}).}
@@ -299,9 +299,9 @@ To uphold Release 4.0's standard of exposing algorithmic boundaries alongside im
 \end{table}
 
 \begin{calloutbox}
-\textbf{Manual Trace Disclosures (Raw CSV Inspection):}\\
-$\bullet$ \textbf{Sequential Surface Carryover (\texttt{part\_d\_test6\_noisy\_extraction}):} While isolated execution of the nested subordinate telemetry sentence yields exact \textit{``Wing Oscillation is caused by Heavy Turbulence.''}, running Test 6 sequentially on the same organism immediately after Test 5 (\textit{Tachyon Radiation}) yielded \textit{``Wing Oscillation is caused by Telemetry Recorded Tachyon Radiation Heavy Turbulence.''} in the shared CSV ledger---satisfying target extraction while exposing shared-session noun carryover as an engineering boundary.\\[0.25em]
-$\bullet$ \textbf{Part C CPU Ingestion Profile:} Although query latency after ingestion remained responsive (\textbf{232.30 ms} median), streaming all 100,005 PG-19 literary words through single-core morphological analysis required \textbf{1,983.41 s} wall-clock time on CPU, indicating straightforward vectorization or caching gains for host ingestion.
+\textbf{Post-Audit Engineering Verifications (Raw Trace Inspection):}\\
+$\bullet$ \textbf{Zero Sequential Carryover Resolved (\texttt{part\_d\_test6\_noisy\_extraction}):} Enforcing syntactic SV complementizer and non-pivot determiner guards resolved the prior-baseline \textit{``Tachyon Radiation''} NP bleed; sequential execution immediately after Test 5 now yields exact \textit{``Wing Oscillation is caused by Heavy Turbulence.''}\\[0.25em]
+$\bullet$ \textbf{Part C CPU Ingestion Profile:} Query latency after 100,005-word streaming remained responsive (\textbf{232.30 ms} median), while single-core morphological analysis during PG-19 stream ingestion required \textbf{1,983.41 s} on CPU, motivating straightforward morphological memoization in future CPU releases.
 \end{calloutbox}
 
 \subsection{Concrete Release 5.0 Execution Traces (Observed Outputs)}
@@ -340,8 +340,8 @@ All 10 canonical CSV and JSON verification ledgers supporting Public Release 5.0
 \path{release1_distillation_cpu_vs_gpu.csv} & 443 & Release 1.0 causal distillation probes (CPU vs. GPU). \\
 \path{release2_academy_cpu_vs_gpu.csv} & 36 & 6 physical equations and 30-world causal discovery parity. \\
 \path{release3_sice_cpu_vs_gpu.csv} & 6 & 50--1,000 node graph analogy and entropy CPU vs. GPU scaling. \\
-\path{release4_academic_cpu_vs_gpu.csv} & 5 & 1k--100k word horizon scaling and 10k rollout initialization. \\
-\path{release5_multi_billion_benchmark_scorecard.csv} & 9 & 98.3M-transition GPU streaming and telemetry scorecard. \\
+\path{release4_academic_cpu_vs_gpu.csv} & 5 & Full un-extrapolated 1k--100k scaling \& 10k rollouts. \\
+\path{release5_multi_billion_benchmark_scorecard.csv} & 10 & 98.3M-transition GPU streaming \& \texttt{pynvml} telemetry scorecard. \\
 \path{benchmark_data/release5_cognitive_capabilities.csv} & 10 & Unified audit, parity, isolation, persistence, and Part A ledger. \\
 \path{benchmark_data/release5_part_c_lifelong_persistence.csv} & 22 & Part C 100,005-word recall and Condition C live revision traces. \\
 \path{benchmark_data/release5_part_d_adversarial_stress.csv} & 7 & All 7 Part D adversarial stress boundary traces. \\

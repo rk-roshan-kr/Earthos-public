@@ -10,8 +10,8 @@
     "parity_max_diff": 4.440892098500626e-16
   },
   "gpu_10k_counterfactual_rollout": {
-    "latency_ms": 2.604,
-    "futures_per_sec": 3840245.7,
+    "latency_ms": 6.027,
+    "futures_per_sec": 1659117.7,
     "catastrophic_rate": 0.9396
   },
   "polarity_inhibition_falsification": {
@@ -80,13 +80,13 @@
       "name": "Embedded Subordinate Prose Extraction",
       "status": "PASS",
       "details": "extracted_nested_clause=True",
-      "sample_output": "Wing Oscillation is caused by Telemetry Recorded Tachyon Radiation Heavy Turbulence."
+      "sample_output": "Wing Oscillation is caused by Heavy Turbulence."
     },
     {
       "test_id": "part_d_test7_high_density",
       "name": "High-Density 50-Rule Simultaneous Scaling",
       "status": "PASS",
-      "details": "5/5 sampled probes recalled (including #42, #50) in 4.04s",
+      "details": "5/5 sampled probes recalled (including #42, #50) in 3.41s",
       "sample_output": "p7: Symptom 07 is caused by Factor 07. | p19: Symptom 19 is caused by Factor 19. | p33: Symptom 33 is caused by Factor 33. | p42: Symptom 42 is caused by Factor 42. | p50: Symptom 50 is caused by Factor 50."
     }
   ],

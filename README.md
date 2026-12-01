@@ -37,8 +37,8 @@ Modern artificial intelligence relies almost exclusively on monolithic Large Lan
 | :--- | :--- | :--- |
 | **Primary Role** | Language realization & code compilation | **Continuous causal reasoning & lifelong memory** |
 | **Memory Persistence** | Stateless (Requires re-sending past context) | **Native lifelong persistence (0 past tokens re-sent)** |
-| **Operational Hardware** | Massive GPU VRAM (16 GB - 80 GB+) | **Host CPU (0 MB VRAM) or Certified GPU (<191 MB VRAM)** |
-| **Memory Footprint** | Bloats linearly with conversation history | **Flat predictable footprint (~1.1–1.9 GB RSS / 190.5 MB VRAM)** |
+| **Operational Hardware** | Massive GPU VRAM (16 GB - 80 GB+) | **Host CPU (0 MB VRAM) or Certified GPU (<6 GB VRAM @ 16k states)** |
+| **Memory Footprint** | Bloats linearly with conversation history | **Flat predictable footprint (~1.1–1.9 GB RSS CPU)** |
 | **Causal Grounding** | Probabilistic next-token sampling | **Deterministic causal graph proofs** |
 | **Unfamiliar Queries** | High risk of stochastic hallucination | **0.0% false-positive rate (Epistemic abstention)** |
 | **Edge Deployment** | Multi-hundred watt thermal limit | **Native edge execution on commodity hardware** |
@@ -67,9 +67,9 @@ Modern artificial intelligence relies almost exclusively on monolithic Large Lan
   - End-to-end cognitive, parity, multi-tenant isolation, 100k-word Part C + Condition C revision, 7-condition Part D adversarial stress, and Part A spot baselines (`CLADDER-50` & `BABILong-25`) under `benchmark_data/`.
   - Cryptographic checksum ledger: [`checksums.sha256`](./releases/release_5.0_gpu_native/checksums.sha256).
 * **Key Findings:**
-  - **116.6x Long-Horizon Speedup & 4.26M trans/s Streaming:** `100,000`-word ingestion dropped from `3,371.90 ms` (CPU) to **`28.91 ms` (GPU)** (**`3,459,346 tok/s`**); `98.3M` Wikipedia + domain transitions streamed in **`23.06s`** at **`4,262,514 trans/s`** within **`190.46 MB`** peak VRAM (**`99.52%`** surprise reduction, **`99.60%`** sparsity).
-  - **Machine-Epsilon GPU Parity & Multi-Tenant Service Isolation:** Verified **`4.44e-16` max float64 delta**, **`3,840,246` counterfactual futures/s** (`2.60 ms` / 10k warm), `0` cross-leaks across `10` concurrent HTTP tenants, and `653` files / `0` AST crutch violations.
-  - **Cognitive & Baseline Gains:** **`100.0%` (`25/25`) BABILong-25**, **`66.0%` (`33/50`) CLADDER-50** (zero-LLM non-neural inference), **`100.0%` (`20/20` recall + `2/2` live revision)** across `100,005` PG-19 words, and **`7/7 PASS`** on Part D boundary conditions.
+  - **84.5x Sequential-to-Batch Scaling (`2.19x` Matched-Batch HW) & `3.96M` trans/s Streaming:** Full un-extrapolated `100,000`-word ingestion dropped from `2,038.93 ms` (CPU sequential) and `52.86 ms` (CPU batched) to **`24.13 ms` (GPU, `4.14M tok/s`)**; `98.3M` Wikipedia + domain transitions across `1,000` unclamped tokens (`16,000` states) streamed in **`24.81s`** at **`3,962,437 trans/s`**, **`45.0W` mean `pynvml` board power (`87,976 trans/J`)**, **`5,940.93 MB`** peak VRAM (**`100.00%`** surprise reduction, **`99.68%`** sparsity).
+  - **100.00% Distillation Parity & Multi-Tenant Service Isolation:** Verified **`4.44e-16` max float64 delta**, **`100.00%` (`443/443`)** Release 1 CPU-GPU exact agreement, **`16.97x` real counterfactual speedup** (`6.93 ms` vs `117.62 ms` 10k-path CPU Monte Carlo; bridge `6.03 ms`), `0` cross-leaks across `10` concurrent HTTP tenants, and `653` files / `0` AST crutch violations.
+  - **Cognitive & Baseline Gains:** **`100.0%` (`25/25`) BABILong-25 (`1k–4k` full distractor contexts)**, **`66.0%` (`33/50`) CLADDER-50** (zero-LLM non-neural inference), **`100.0%` (`20/20` recall + `2/2` live revision)** across `100,005` PG-19 words, and **`7/7 PASS`** on Part D boundary conditions with zero sequential carryover.
 
 ---
 
