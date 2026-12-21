@@ -1,0 +1,3 @@
+system,causal_lever_acc_mean,causal_lever_acc_std,causal_lever_acc_worst,noisytv_late_dwell,mcnemar_p_vs_passive
+earthos_interventional_do,1.0,0.0,1.0,0.0,1.58e-30
+passive_correlation_baseline,0.0,0.0,0.0,0.3333,1.58e-30

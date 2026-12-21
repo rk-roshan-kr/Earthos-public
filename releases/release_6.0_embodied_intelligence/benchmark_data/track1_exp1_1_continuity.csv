@@ -1,0 +1,6 @@
+metric,modality,release_5_0,release_6_0,passed
+Strict Static AST Audit,Full System + Static AST Audit,0 violations (653 files),0 violations (672 files),True
+Causal Directionality Asymmetry,Core Synaptic Plasticity,Directional,"forward=0.6269, reverse=0.0000",True
+Contradiction Polarity Defense,Text/Relational Interface,Active,rejected_conflict,True
+10-Tenant Service Isolation,Multi-Tenant Vault Interface,"10/10 recall, 0 leaks","10/10 recall, 0/90 leaks",True
+Non-Transitive Closure Guard,Offline Consolidation Interface,Not benchmarked,"blocked=0.0000, transitive=1.0000",True

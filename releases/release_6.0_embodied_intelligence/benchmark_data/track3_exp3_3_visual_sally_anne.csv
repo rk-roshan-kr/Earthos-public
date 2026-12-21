@@ -1,0 +1,6 @@
+blind_seed,n_rooms,occlusion_acc,mean_blocked_drift,intact_divergence_mean,egocentric_lesion_div_mean
+96503,20,0.75,0.112255,0.6308,0.0
+626909,20,0.65,0.161935,0.4875,0.0
+78812,20,0.8,0.09485,0.7238,0.0
+942740,20,0.7,0.171475,0.5318,0.0
+927499,20,0.65,0.1344,0.5558,0.0

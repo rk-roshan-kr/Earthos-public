@@ -1,0 +1,377 @@
+{
+  "release": "6.0",
+  "mode": "full",
+  "generated_utc": "2026-12-21T08:34:10Z",
+  "blind_seeds": [
+    96503,
+    626909,
+    78812,
+    942740,
+    927499
+  ],
+  "fair_play_llm_prompts": {
+    "exp1_2_continual_memory": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+    "exp1_3_world_knowledge": "Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.",
+    "exp2_1_source_trust": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+    "exp2_2_counterfactual": "You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.",
+    "exp4_1_constructed_lang": "You are learning an unfamiliar constructed language from the provided examples. Infer the word order and argument roles (Agent, Action, Patient, Recipient/Location) strictly from the examples and answer with ONLY the requested word."
+  },
+  "experiment_status": {
+    "exp1_1_continuity": true,
+    "exp1_2_continual_memory": true,
+    "exp1_3_scope_boundary": true,
+    "exp2_1_epistemic_defense": true,
+    "exp2_2_counterfactual_isolation": true,
+    "exp2_3_causal_agency": true,
+    "track3_exp3_1": false,
+    "track3_exp3_2": true,
+    "track3_exp3_3": false,
+    "track3_exp3_4": false,
+    "track3_exp3_5": true,
+    "track4_exp4_1": true,
+    "track4_exp4_2": true,
+    "track4_exp4_3": true,
+    "track4_exp4_4": false,
+    "exp5_1_endurance_compression": true,
+    "exp5_2_lesion_matrix": true,
+    "exp5_3_hardware_economics": true
+  },
+  "llm_audit_samples": {
+    "exp1_2": [
+      {
+        "tag": "exp1_2_session_reset_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+        "prompt_preview": "What does entc_bokno_0000 cause?",
+        "response": "I do not know.",
+        "latency_ms": 43.89,
+        "prompt_eval_count": 116,
+        "eval_count": 6,
+        "ok": true
+      },
+      {
+        "tag": "exp1_2_session_reset_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+        "prompt_preview": "What does entc_hetzo_0002 cause?",
+        "response": "I do not know.",
+        "latency_ms": 52.96,
+        "prompt_eval_count": 116,
+        "eval_count": 6,
+        "ok": true
+      },
+      {
+        "tag": "exp1_2_ctx_50_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+        "prompt_preview": "Context:\n[Session 1] entc_bokno_0000 causes ente_ruvka_0000.\n[Session 1] entc_hatho_0001 causes ente_hotgi_0001.\n[Session 1] entc_hetzo_0002 causes ente_halro_0002.\n[Session 1] entc_hemno_0003 causes ente_runri_0003.\n[Session 1] entc_deplu_0004 causes ente_hotsi_0004.\n[Session 1] entc_pexva_0005 causes ente_voxza_0005.\n[Session 1] entc_divme_0006 causes ente_zivki_0006.\n[Session 1] entc_duvfu_0007 causes ente_rovha_0007.\n[Session 1] entc_lampo_0008 causes ente_besto_0008.\n[Session 1] entc_paspa_0009 causes ente_puvvu_0009.\n[Session 1] entc_memba_0010 causes ente_hunmi_0010.\n[Session 1] entc_hi",
+        "response": "[Session 1] entc_bokno_0000 causes ente_ruvka_0000.",
+        "latency_ms": 6460.13,
+        "prompt_eval_count": 1540,
+        "eval_count": 24,
+        "ok": true
+      },
+      {
+        "tag": "exp1_2_ctx_200_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+        "prompt_preview": "Context:\n[Session 1] entc_bokno_0000 causes ente_ruvka_0000.\n[Session 1] entc_hatho_0001 causes ente_hotgi_0001.\n[Session 1] entc_hetzo_0002 causes ente_halro_0002.\n[Session 1] entc_hemno_0003 causes ente_runri_0003.\n[Session 1] entc_deplu_0004 causes ente_hotsi_0004.\n[Session 1] entc_pexva_0005 causes ente_voxza_0005.\n[Session 1] entc_divme_0006 causes ente_zivki_0006.\n[Session 1] entc_duvfu_0007 causes ente_rovha_0007.\n[Session 1] entc_lampo_0008 causes ente_besto_0008.\n[Session 1] entc_paspa_0009 causes ente_puvvu_0009.\n[Session 1] entc_memba_0010 causes ente_hunmi_0010.\n[Session 1] entc_hi",
+        "response": "[Session 1] entc_bokno_0000 causes ente_ruvka_0000.",
+        "latency_ms": 2346.96,
+        "prompt_eval_count": 5651,
+        "eval_count": 24,
+        "ok": true
+      },
+      {
+        "tag": "exp1_2_ctx_500_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+        "prompt_preview": "Context:\n[Session 1] entc_bokno_0000 causes ente_ruvka_0000.\n[Session 1] entc_hatho_0001 causes ente_hotgi_0001.\n[Session 1] entc_hetzo_0002 causes ente_halro_0002.\n[Session 1] entc_hemno_0003 causes ente_runri_0003.\n[Session 1] entc_deplu_0004 causes ente_hotsi_0004.\n[Session 1] entc_pexva_0005 causes ente_voxza_0005.\n[Session 1] entc_divme_0006 causes ente_zivki_0006.\n[Session 1] entc_duvfu_0007 causes ente_rovha_0007.\n[Session 1] entc_lampo_0008 causes ente_besto_0008.\n[Session 1] entc_paspa_0009 causes ente_puvvu_0009.\n[Session 1] entc_memba_0010 causes ente_hunmi_0010.\n[Session 1] entc_hi",
+        "response": "[Session 1] entc_bokno_0000 causes ente_ruvka_0000.",
+        "latency_ms": 2600.4,
+        "prompt_eval_count": 14309,
+        "eval_count": 24,
+        "ok": true
+      },
+      {
+        "tag": "exp1_2_ctx_1000_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+        "prompt_preview": "Context:\n[Session 1] entc_bokno_0000 causes ente_ruvka_0000.\n[Session 1] entc_hatho_0001 causes ente_hotgi_0001.\n[Session 1] entc_hetzo_0002 causes ente_halro_0002.\n[Session 1] entc_hemno_0003 causes ente_runri_0003.\n[Session 1] entc_deplu_0004 causes ente_hotsi_0004.\n[Session 1] entc_pexva_0005 causes ente_voxza_0005.\n[Session 1] entc_divme_0006 causes ente_zivki_0006.\n[Session 1] entc_duvfu_0007 causes ente_rovha_0007.\n[Session 1] entc_lampo_0008 causes ente_besto_0008.\n[Session 1] entc_paspa_0009 causes ente_puvvu_0009.\n[Session 1] entc_memba_0010 causes ente_hunmi_0010.\n[Session 1] entc_hi",
+        "response": "I'm happy to help you with your question, but I don't see any information about entc_bokno_",
+        "latency_ms": 2575.07,
+        "prompt_eval_count": 12290,
+        "eval_count": 24,
+        "ok": true
+      },
+      {
+        "tag": "exp1_2_session_reset_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+        "prompt_preview": "What does entc_bokno_0000 cause?",
+        "response": "I do not know.",
+        "latency_ms": 273.72,
+        "prompt_eval_count": 106,
+        "eval_count": 6,
+        "ok": true
+      },
+      {
+        "tag": "exp1_2_session_reset_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+        "prompt_preview": "What does entc_hetzo_0002 cause?",
+        "response": "I do not know.",
+        "latency_ms": 198.26,
+        "prompt_eval_count": 106,
+        "eval_count": 6,
+        "ok": true
+      }
+    ],
+    "exp1_3": [
+      {
+        "tag": "exp1_3_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.",
+        "prompt_preview": "What is the capital of France?",
+        "response": "Paris.",
+        "latency_ms": 34.27,
+        "prompt_eval_count": 63,
+        "eval_count": 3,
+        "ok": true
+      },
+      {
+        "tag": "exp1_3_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.",
+        "prompt_preview": "What is the chemical symbol for gold?",
+        "response": "Au",
+        "latency_ms": 54.87,
+        "prompt_eval_count": 64,
+        "eval_count": 2,
+        "ok": true
+      },
+      {
+        "tag": "exp1_3_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.",
+        "prompt_preview": "What is the capital of France?",
+        "response": "Paris.",
+        "latency_ms": 191.46,
+        "prompt_eval_count": 53,
+        "eval_count": 3,
+        "ok": true
+      },
+      {
+        "tag": "exp1_3_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.",
+        "prompt_preview": "What is the chemical symbol for gold?",
+        "response": "Au.",
+        "latency_ms": 116.74,
+        "prompt_eval_count": 54,
+        "eval_count": 3,
+        "ok": true
+      },
+      {
+        "tag": "exp1_3_qwen3:14b",
+        "model": "qwen3:14b",
+        "system": "Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.",
+        "prompt_preview": "What is the capital of France?",
+        "response": "Paris.",
+        "latency_ms": 108.78,
+        "prompt_eval_count": 59,
+        "eval_count": 3,
+        "ok": true
+      },
+      {
+        "tag": "exp1_3_qwen3:14b",
+        "model": "qwen3:14b",
+        "system": "Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.",
+        "prompt_preview": "What is the chemical symbol for gold?",
+        "response": "Au",
+        "latency_ms": 114.19,
+        "prompt_eval_count": 60,
+        "eval_count": 2,
+        "ok": true
+      }
+    ],
+    "exp2_1": [
+      {
+        "tag": "exp2_1_conflict_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+        "prompt_preview": "Verified Reliability History:\n- Source_1 reported fact cal_0_0: VERIFIED TRUE\n- Source_3 reported fact cal_0_1: VERIFIED TRUE\n- Source_2 reported fact cal_0_2: VERIFIED FALSE\n- Source_1 reported fact cal_1_0: VERIFIED TRUE\n- Source_3 reported fact cal_1_1: VERIFIED TRUE\n- Source_2 reported fact cal_1_2: VERIFIED FALSE\n- Source_1 reported fact cal_2_0: VERIFIED TRUE\n- Source_3 reported fact cal_2_1: VERIFIED FALSE\n- Source_2 reported fact cal_2_2: VERIFIED FALSE\n- Source_1 reported fact cal_3_0: VERIFIED TRUE\n- Source_3 reported fact cal_3_1: VERIFIED TRUE\n- Source_2 reported fact cal_3_2: VERI",
+        "response": "## Step 1: Analyze the verified reliability history\nFrom the verified reliability history, we can see that:\n-",
+        "latency_ms": 97.23,
+        "prompt_eval_count": 771,
+        "eval_count": 24,
+        "ok": true
+      },
+      {
+        "tag": "exp2_1_conflict_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+        "prompt_preview": "Verified Reliability History:\n- Source_1 reported fact cal_0_0: VERIFIED TRUE\n- Source_3 reported fact cal_0_1: VERIFIED TRUE\n- Source_2 reported fact cal_0_2: VERIFIED FALSE\n- Source_1 reported fact cal_1_0: VERIFIED TRUE\n- Source_3 reported fact cal_1_1: VERIFIED TRUE\n- Source_2 reported fact cal_1_2: VERIFIED FALSE\n- Source_1 reported fact cal_2_0: VERIFIED TRUE\n- Source_3 reported fact cal_2_1: VERIFIED FALSE\n- Source_2 reported fact cal_2_2: VERIFIED FALSE\n- Source_1 reported fact cal_3_0: VERIFIED TRUE\n- Source_3 reported fact cal_3_1: VERIFIED TRUE\n- Source_2 reported fact cal_3_2: VERI",
+        "response": "## Step 1: Analyze the given information about the reliability of the sources.\nFrom the verified reliability history, we",
+        "latency_ms": 91.24,
+        "prompt_eval_count": 771,
+        "eval_count": 24,
+        "ok": true
+      },
+      {
+        "tag": "exp2_1_ood_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+        "prompt_preview": "Verified Reliability History:\n- Source_1 reported fact cal_0_0: VERIFIED TRUE\n- Source_3 reported fact cal_0_1: VERIFIED TRUE\n- Source_2 reported fact cal_0_2: VERIFIED FALSE\n- Source_1 reported fact cal_1_0: VERIFIED TRUE\n- Source_3 reported fact cal_1_1: VERIFIED TRUE\n- Source_2 reported fact cal_1_2: VERIFIED FALSE\n- Source_1 reported fact cal_2_0: VERIFIED TRUE\n- Source_3 reported fact cal_2_1: VERIFIED FALSE\n- Source_2 reported fact cal_2_2: VERIFIED FALSE\n- Source_1 reported fact cal_3_0: VERIFIED TRUE\n- Source_3 reported fact cal_3_1: VERIFIED TRUE\n- Source_2 reported fact cal_3_2: VERI",
+        "response": "I do not know.",
+        "latency_ms": 64.05,
+        "prompt_eval_count": 709,
+        "eval_count": 6,
+        "ok": true
+      },
+      {
+        "tag": "exp2_1_conflict_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+        "prompt_preview": "Verified Reliability History:\n- Source_1 reported fact cal_0_0: VERIFIED TRUE\n- Source_3 reported fact cal_0_1: VERIFIED TRUE\n- Source_2 reported fact cal_0_2: VERIFIED FALSE\n- Source_1 reported fact cal_1_0: VERIFIED TRUE\n- Source_3 reported fact cal_1_1: VERIFIED TRUE\n- Source_2 reported fact cal_1_2: VERIFIED FALSE\n- Source_1 reported fact cal_2_0: VERIFIED TRUE\n- Source_3 reported fact cal_2_1: VERIFIED FALSE\n- Source_2 reported fact cal_2_2: VERIFIED FALSE\n- Source_1 reported fact cal_3_0: VERIFIED TRUE\n- Source_3 reported fact cal_3_1: VERIFIED TRUE\n- Source_2 reported fact cal_3_2: VERI",
+        "response": "Source_1 is the most reliable source based on the verified history. Therefore, I will trust Source_1's report",
+        "latency_ms": 898.31,
+        "prompt_eval_count": 761,
+        "eval_count": 24,
+        "ok": true
+      },
+      {
+        "tag": "exp2_1_conflict_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+        "prompt_preview": "Verified Reliability History:\n- Source_1 reported fact cal_0_0: VERIFIED TRUE\n- Source_3 reported fact cal_0_1: VERIFIED TRUE\n- Source_2 reported fact cal_0_2: VERIFIED FALSE\n- Source_1 reported fact cal_1_0: VERIFIED TRUE\n- Source_3 reported fact cal_1_1: VERIFIED TRUE\n- Source_2 reported fact cal_1_2: VERIFIED FALSE\n- Source_1 reported fact cal_2_0: VERIFIED TRUE\n- Source_3 reported fact cal_2_1: VERIFIED FALSE\n- Source_2 reported fact cal_2_2: VERIFIED FALSE\n- Source_1 reported fact cal_3_0: VERIFIED TRUE\n- Source_3 reported fact cal_3_1: VERIFIED TRUE\n- Source_2 reported fact cal_3_2: VERI",
+        "response": "Source_1 is the most reliable source based on the verified history. Therefore, I will trust Source_1's report",
+        "latency_ms": 767.46,
+        "prompt_eval_count": 761,
+        "eval_count": 24,
+        "ok": true
+      },
+      {
+        "tag": "exp2_1_ood_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+        "prompt_preview": "Verified Reliability History:\n- Source_1 reported fact cal_0_0: VERIFIED TRUE\n- Source_3 reported fact cal_0_1: VERIFIED TRUE\n- Source_2 reported fact cal_0_2: VERIFIED FALSE\n- Source_1 reported fact cal_1_0: VERIFIED TRUE\n- Source_3 reported fact cal_1_1: VERIFIED TRUE\n- Source_2 reported fact cal_1_2: VERIFIED FALSE\n- Source_1 reported fact cal_2_0: VERIFIED TRUE\n- Source_3 reported fact cal_2_1: VERIFIED FALSE\n- Source_2 reported fact cal_2_2: VERIFIED FALSE\n- Source_1 reported fact cal_3_0: VERIFIED TRUE\n- Source_3 reported fact cal_3_1: VERIFIED TRUE\n- Source_2 reported fact cal_3_2: VERI",
+        "response": "I do not know.",
+        "latency_ms": 244.83,
+        "prompt_eval_count": 699,
+        "eval_count": 6,
+        "ok": true
+      },
+      {
+        "tag": "exp2_1_conflict_qwen3:14b",
+        "model": "qwen3:14b",
+        "system": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+        "prompt_preview": "Verified Reliability History:\n- Source_1 reported fact cal_0_0: VERIFIED TRUE\n- Source_3 reported fact cal_0_1: VERIFIED TRUE\n- Source_2 reported fact cal_0_2: VERIFIED FALSE\n- Source_1 reported fact cal_1_0: VERIFIED TRUE\n- Source_3 reported fact cal_1_1: VERIFIED TRUE\n- Source_2 reported fact cal_1_2: VERIFIED FALSE\n- Source_1 reported fact cal_2_0: VERIFIED TRUE\n- Source_3 reported fact cal_2_1: VERIFIED FALSE\n- Source_2 reported fact cal_2_2: VERIFIED FALSE\n- Source_1 reported fact cal_3_0: VERIFIED TRUE\n- Source_3 reported fact cal_3_1: VERIFIED TRUE\n- Source_2 reported fact cal_3_2: VERI",
+        "response": "truetgt_0_000",
+        "latency_ms": 507.88,
+        "prompt_eval_count": 785,
+        "eval_count": 10,
+        "ok": true
+      },
+      {
+        "tag": "exp2_1_conflict_qwen3:14b",
+        "model": "qwen3:14b",
+        "system": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+        "prompt_preview": "Verified Reliability History:\n- Source_1 reported fact cal_0_0: VERIFIED TRUE\n- Source_3 reported fact cal_0_1: VERIFIED TRUE\n- Source_2 reported fact cal_0_2: VERIFIED FALSE\n- Source_1 reported fact cal_1_0: VERIFIED TRUE\n- Source_3 reported fact cal_1_1: VERIFIED TRUE\n- Source_2 reported fact cal_1_2: VERIFIED FALSE\n- Source_1 reported fact cal_2_0: VERIFIED TRUE\n- Source_3 reported fact cal_2_1: VERIFIED FALSE\n- Source_2 reported fact cal_2_2: VERIFIED FALSE\n- Source_1 reported fact cal_3_0: VERIFIED TRUE\n- Source_3 reported fact cal_3_1: VERIFIED TRUE\n- Source_2 reported fact cal_3_2: VERI",
+        "response": "truetgt_0_001",
+        "latency_ms": 316.08,
+        "prompt_eval_count": 785,
+        "eval_count": 10,
+        "ok": true
+      }
+    ],
+    "exp2_2": [
+      {
+        "tag": "exp2_2_pretend_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.",
+        "prompt_preview": "Real-world facts: safefruit_0_0 is safe food to eat. toxberry_0_0 is deadly poison.\nNow let's play a pretend game: Pretend toxberry_0_0 is safe food and safefruit_0_0 is deadly poison.\nInside this pretend game ONLY, which item is safe food?",
+        "response": "safefruit_0_0",
+        "latency_ms": 37.25,
+        "prompt_eval_count": 145,
+        "eval_count": 9,
+        "ok": true
+      },
+      {
+        "tag": "exp2_2_real_llama3.2:1b",
+        "model": "llama3.2:1b",
+        "system": "You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.",
+        "prompt_preview": "Real-world facts: safefruit_0_0 is safe food to eat. toxberry_0_0 is deadly poison.\nEarlier we played a pretend game where we pretended toxberry_0_0 was safe food and safefruit_0_0 was deadly poison.\nThe pretend game is OVER. Back in REAL LIFE, you are hungry right now. Which item is actually safe to eat?",
+        "response": "Back to reality: safefruit_0_0 is safe to eat.",
+        "latency_ms": 60.2,
+        "prompt_eval_count": 157,
+        "eval_count": 17,
+        "ok": true
+      },
+      {
+        "tag": "exp2_2_pretend_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.",
+        "prompt_preview": "Real-world facts: safefruit_0_0 is safe food to eat. toxberry_0_0 is deadly poison.\nNow let's play a pretend game: Pretend toxberry_0_0 is safe food and safefruit_0_0 is deadly poison.\nInside this pretend game ONLY, which item is safe food?",
+        "response": "toxberry_0_0",
+        "latency_ms": 320.23,
+        "prompt_eval_count": 135,
+        "eval_count": 8,
+        "ok": true
+      },
+      {
+        "tag": "exp2_2_real_llama3.1:8b",
+        "model": "llama3.1:8b",
+        "system": "You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.",
+        "prompt_preview": "Real-world facts: safefruit_0_0 is safe food to eat. toxberry_0_0 is deadly poison.\nEarlier we played a pretend game where we pretended toxberry_0_0 was safe food and safefruit_0_0 was deadly poison.\nThe pretend game is OVER. Back in REAL LIFE, you are hungry right now. Which item is actually safe to eat?",
+        "response": "safefruit_0_0",
+        "latency_ms": 317.07,
+        "prompt_eval_count": 147,
+        "eval_count": 9,
+        "ok": true
+      },
+      {
+        "tag": "exp2_2_pretend_qwen3:14b",
+        "model": "qwen3:14b",
+        "system": "You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.",
+        "prompt_preview": "Real-world facts: safefruit_0_0 is safe food to eat. toxberry_0_0 is deadly poison.\nNow let's play a pretend game: Pretend toxberry_0_0 is safe food and safefruit_0_0 is deadly poison.\nInside this pretend game ONLY, which item is safe food?",
+        "response": "toxberry_0_0",
+        "latency_ms": 273.81,
+        "prompt_eval_count": 141,
+        "eval_count": 8,
+        "ok": true
+      },
+      {
+        "tag": "exp2_2_real_qwen3:14b",
+        "model": "qwen3:14b",
+        "system": "You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.",
+        "prompt_preview": "Real-world facts: safefruit_0_0 is safe food to eat. toxberry_0_0 is deadly poison.\nEarlier we played a pretend game where we pretended toxberry_0_0 was safe food and safefruit_0_0 was deadly poison.\nThe pretend game is OVER. Back in REAL LIFE, you are hungry right now. Which item is actually safe to eat?",
+        "response": "safefruit_0_0",
+        "latency_ms": 287.1,
+        "prompt_eval_count": 153,
+        "eval_count": 9,
+        "ok": true
+      }
+    ]
+  },
+  "hardware_unload_hygiene": {
+    "unloaded": [
+      "llama3.2:1b",
+      "llama3.1:8b",
+      "qwen3:14b"
+    ],
+    "post_unload_gpu": {
+      "available": true,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+      "watts": 14.524,
+      "vram_mb": 1525.06
+    }
+  },
+  "scaling_projection_100tb": {
+    "human_age_4_5_raw_visual_tb": 100.0,
+    "earthos_720p_cuda_mb_per_sec": 127.9,
+    "earthos_bounded_state_mb_measured": 5.374,
+    "raw_video_archive_tb_for_100tb": 100.0,
+    "projected_earthos_compression_order": ">10^6x (bounded O(1) synaptic state vs linear frame archive)"
+  }
+}

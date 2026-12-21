@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==============================================================================
+% DOCUMENT CONFIGURATION & GEOMETRY (earthoslab Release 5.0 / 6.0 Standard)
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+\usepackage[includehead, includefoot, top=10mm, bottom=10mm, left=13.5mm, right=13.5mm, headheight=24pt, headsep=4mm, footskip=7mm]{geometry}
+
+\PassOptionsToPackage{table}{xcolor}
+\usepackage{xcolor}
+\usepackage{embedfile}
+
+% Physical PDF Attachments (All Canonical Release 6.0 CSV & JSON Datasets)
+\embedfile[desc={Release 6.0 canonical dataset: dataset\_manifest\_r6.csv}]{benchmark_data/dataset_manifest_r6.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_1\_continuity.csv}]{benchmark_data/track1_exp1_1_continuity.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_2\_continual\_memory.csv}]{benchmark_data/track1_exp1_2_continual_memory.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_3\_scope\_boundary.csv}]{benchmark_data/track1_exp1_3_scope_boundary.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track2\_exp2\_1\_epistemic\_defense.csv}]{benchmark_data/track2_exp2_1_epistemic_defense.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track2\_exp2\_2\_counterfactual\_isolation.csv}]{benchmark_data/track2_exp2_2_counterfactual_isolation.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track2\_exp2\_3\_causal\_agency.csv}]{benchmark_data/track2_exp2_3_causal_agency.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_1\_acuity\_noise.csv}]{benchmark_data/track3_exp3_1_acuity_noise.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_2\_physical\_voe.csv}]{benchmark_data/track3_exp3_2_physical_voe.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_3\_visual\_sally\_anne.csv}]{benchmark_data/track3_exp3_3_visual_sally_anne.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_4\_auditory\_snr\_cocktail.csv}]{benchmark_data/track3_exp3_4_auditory_snr_cocktail.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_5\_motor\_forcefield.csv}]{benchmark_data/track3_exp3_5_motor_forcefield.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_5\_vision\_sweeps.csv}]{benchmark_data/track3_exp3_5_vision_sweeps.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track4\_exp4\_1\_constructed\_languages.csv}]{benchmark_data/track4_exp4_1_constructed_languages.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track4\_exp4\_2\_kirby\_dyad.csv}]{benchmark_data/track4_exp4_2_kirby_dyad.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track4\_exp4\_3\_babylm\_bpc\_curve.csv}]{benchmark_data/track4_exp4_3_babylm_bpc_curve.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track4\_exp4\_4\_gutenberg\_books.csv}]{benchmark_data/track4_exp4_4_gutenberg_books.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track5\_exp5\_1\_compression\_curve.csv}]{benchmark_data/track5_exp5_1_compression_curve.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track5\_exp5\_1\_endurance\_compression.csv}]{benchmark_data/track5_exp5_1_endurance_compression.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track5\_exp5\_2\_lesion\_matrix.csv}]{benchmark_data/track5_exp5_2_lesion_matrix.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track5\_exp5\_3\_hardware\_economics.csv}]{benchmark_data/track5_exp5_3_hardware_economics.csv}
+\embedfile[desc={Release 6.0 sanitized prompts, traces, VRAM unload and scaling JSON}]{release6_public_traces.json}
+
+\definecolor{brandblue}{RGB}{2, 132, 199}
+\definecolor{brandnavy}{RGB}{15, 23, 42}
+\definecolor{darkslate}{RGB}{30, 41, 59}
+\definecolor{lightcallout}{RGB}{240, 249, 255}
+\definecolor{bordergray}{RGB}{226, 232, 240}
+\definecolor{rowgray}{RGB}{248, 250, 252}
+\definecolor{passgreen}{RGB}{22, 101, 52}
+\definecolor{checkamber}{RGB}{161, 98, 7}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font={small,sf},labelfont={bf,color=brandnavy},skip=4pt,justification=raggedright,singlelinecheck=false}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\newtcolorbox{abstractbox}[1][]{
+  enhanced, colback=rowgray, colframe=bordergray, arc=2mm, boxrule=1pt,
+  left=12pt, right=12pt, top=6pt, bottom=6pt, #1
+}
+
+\newtcolorbox{calloutbox}[1][]{
+  enhanced, colback=lightcallout, colframe=brandblue, arc=1.5mm, boxrule=0.75pt,
+  left=10pt, right=10pt, top=4pt, bottom=4pt, #1
+}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textsf{\textbf{\color{brandblue}earthoslab} \;\textbar\; \color{darkslate}\textbf{Roshan Kumar Gupta}}}
+\fancyhead[R]{\small\textsf{\color{gray}earthos Public Release 6.0 \;\textbar\; December 2026}}
+\fancyfoot[C]{\small\textsf{\color{gray}Page \thepage\ of \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{brandnavy}\sffamily}
+  {\thesection}{0.8em}{}[\vspace{1pt}{\color{bordergray}\titlerule[0.75pt]}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{brandblue}\sffamily}
+  {\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\usepackage[colorlinks=true, linkcolor=brandblue, urlcolor=brandblue, citecolor=brandblue]{hyperref}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\-\do\_\do\.\do\:}
+\emergencystretch=2em
+
+\begin{document}
+\thispagestyle{plain}
+
+\noindent{\small\textsf{\textbf{\color{brandblue}\textsc{earthoslab Technical Report \& Release 6.0}}}} \hfill {\small\textsf{\color{gray}December 21, 2026}}
+\vspace{1.0mm}
+\hrule height 0.5pt
+\vspace{2.5mm}
+
+\begin{center}
+  {\LARGE \textbf{\sffamily Embodied Continual Learning, Online Sensory Compression, and Learning Without Pretraining}}\\[0.30em]
+  {\large \textsf{\color{darkslate}Release 6.0 Evaluation of the earthos Continual-Learning System}}\\[0.5em]
+
+  {\large \textbf{\sffamily Roshan Kumar Gupta}}\\[0.10em]
+  {\normalsize \textsf{Founder \& Lead Architect, \textbf{earthoslab}}}\\[0.15em]
+  {\small \texttt{roshan@earthoslab.com} \quad $\vert$ \quad \url{https://earthoslab.com}}\\[0.30em]
+  \vspace{0.1em}
+  {\color{brandblue}\hrule height 1.5pt}
+\end{center}
+
+\vspace{0.2em}
+
+\begin{abstractbox}
+  \noindent\textbf{\textsf{\color{brandnavy}ABSTRACT}}\\[0.3em]
+  \footnotesize\noindent Public Release 6.0 extends \textbf{\texttt{earthos}} from the GPU-accelerated text-and-graph causal reasoning system evaluated in Release 5.0 (December 1, 2026) into an \textbf{embodied continual-learning system} initialized from an empty state (0\,TB pretraining). The system now processes visual frames (128p--1080p), streaming binaural 16\,kHz audio, closed-loop motor control, pixel-based visual perspective-taking, speaker reliability tracking, pretend vs.\ real-world separation, unsegmented language streams, and multi-night online sensory compression. Consistent with Releases 1.0--5.0, internal mechanisms, representations, equations, and storage layouts remain proprietary to \textbf{earthoslab}; this report documents black-box evaluations across \textbf{five blind SHA-256 seeds} (\texttt{96503, 626909, 78812, 942740, 927499}; development seeds 42, 77, 101 excluded), matched local LLM and RAG baselines, observed limitations, and embedded CSV/JSON datasets.
+
+  On desktop hardware (AMD Ryzen 9 9950X, 64\,GB DDR5, NVIDIA GeForce RTX 5070 Ti 16\,GB GDDR7, CUDA 12.9), Release 6.0 reports six main findings:
+  \begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+    \item \textbf{Cross-Session Continual Memory \& Revision}: Across 1000 unseen facts, 200 revisions, and 50,000 distractors reloaded in a fresh OS subprocess, \texttt{earthos} held \textbf{100.0\%} base recall and \textbf{100.0\%} revision override (0.0\% stale intrusion) at \textbf{0.0035\,ms/query} and \textbf{0.1159\,MB} on disk. Timestamped BM25 RAG + \texttt{llama3.1:8b} matched 100\% accuracy at 337.7\,ms/query and 4,900\,MB, while session-reset LLMs dropped to 0\% and context-stuffed 1B/8B/14B models (\texttt{num\_ctx} up to 24,576) dropped to 0\% base recall on early facts at 1,000 facts.
+    \item \textbf{Online Multimodal Compression (15.8449\,GB $\to$ 14.44\,MB, 224.8x)}: Over 50 waking-and-sleep cycles per seed under 15\% noise and mid-run reversal, \texttt{earthos} retained \textbf{100.0\%} of early skills across 5/5 seeds (vs.\ 75.0\% sleep-deprived and 0.0\% white-noise control) with 0.0 save/load difference.
+    \item \textbf{Unsegmented Language on Real \texttt{BabyLM} (1,000,013 Chars)}: Streaming raw child-directed speech with no external tokenizer and 0 8-gram overlap, \texttt{earthos} reached \textbf{2.4101\,BPC}, outperforming matched Char-Unigram (4.2097), Char-Bigram (3.3047), and Char-Trigram (2.5184) across all six checkpoints, plus \textbf{97.0\%} 4-argument \texttt{SOV}/\texttt{VSO} generalization ($p = 1.26 \times 10^{-29}$).
+    \item \textbf{Vision, Binaural Audio, Physics Permanence \& Motor Adaptation}: Recorded \textbf{100.0\%} occluded object recall (100 VoE trials, $p=0.0001$), \textbf{100.0\%} closed-loop $45^\circ$ and $90^\circ$ force-field recovery (5/5 seeds vs.\ $<0.3\%$ frozen), \textbf{91.42\%} self-echo suppression, noisy-speech gain down to $-5$\,dB ($p=0.0001$), and pixel-only 100-room false-belief divergence ($p=0.0001$, $d_z=2.13$; 71.0\% occlusion accuracy).
+    \item \textbf{8-Factor Ablation Matrix ($p_{\text{adj}} = 0.0008 < 0.05$)}: Independently disabling each of eight subsystems caused significant performance loss across all 5/5 blind seeds under Holm--Bonferroni correction.
+    \item \textbf{Static Code Audit \& Hardware Profiling}: Static AST auditing scanned \textbf{672 files / 0 violations} (prose, static-JSON, and legacy checks enabled); RTX 5070 Ti CUDA ran 720p at \textbf{20.615\,ms} (48.5\,FPS, 127.9\,MB/s, 0.0 parity) and 1080p at 42.28\,ms (23.7\,FPS, 140.3\,MB/s), CPU living ticks ran at 6.711\,ms (149\,Hz), and queries averaged 5,045 Q/J.\\[0.3em]
+  \end{enumerate}
+  \noindent\textbf{\textsf{\color{brandnavy}Data Availability:}} \textit{All 22 CSV/JSON datasets for Release 6.0 are attached inside this PDF and listed in \path{checksums.sha256}.}\\[0.2em]
+  \noindent\textbf{\textsf{\color{brandnavy}Keywords:}} \textsf{earthos, Continual Learning, Sensory Compression, Language Acquisition, Source Reliability, Ablation Testing, Edge Profiling.}
+\end{abstractbox}
+
+\vspace{0.2em}
+
+\section{From Release 5.0 to Release 6.0: Scope, Motivation \& Methodology}
+Release 5.0 evaluated GPU-accelerated causal reasoning on textual graphs (98.3M transitions, 100\% BABILong retrieval, 10-tenant API isolation), but did not include visual perception, audio processing, motor control, visual perspective-taking, or language learning from raw streams. Early human learning operates in a different data regime than static text pretraining: optic-nerve bandwidth estimates ($\sim 10^6$ fibers per eye, 2--20\,MB/s across 16,000--20,000 waking hours by ages 4--5) correspond to roughly \textbf{100\,TB to 1\,PB} of raw visual input compressed online into bounded memory without archiving raw files or running offline gradient epochs over 30--40\,TB of text.
+
+\subsection*{Six Structural Constraints of Frozen Pretrained Models}
+Release 6.0 is structured around six constraints faced by static pretrained LLMs when deployed as continual, embodied agents:
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{Weight Immutability \& Cross-Session Amnesia}: Frozen parameters rely on growing contexts or external RAG stores that incur rising latency, memory growth, and stale-vs.-revised interference.
+  \item \textbf{Epistemic Vulnerability}: Context prompting remains vulnerable to repeated misinformation, uncalibrated OOD fabrication, and bleed between pretend play and real-world safety.
+  \item \textbf{Rigid Sensorimotor Morphology}: Pretrained vision-language-action systems degrade when camera orientation, channel count, or hand kinematics change abruptly without offline retraining.
+  \item \textbf{Passive Observation Without Agency or Perspective-Taking}: Text pretraining lacks interventional feedback $\text{do}(a)$ against confounders and pixel-level line-of-sight occlusion tracking.
+  \item \textbf{Pretraining-Data Dependence}: Standard NLP benchmarks conflate language acquisition with web-scale memorization rather than measuring learning from an empty state.
+  \item \textbf{Compute \& Edge Limits}: Multi-GB weights and high board power constrain edge deployment relative to bounded $<25$\,MB persistent state.
+\end{enumerate}
+\noindent\textit{Scope Honesty:} Release 6.0 evaluates \textbf{hour-scale} developmental streams (15.85\,GB raw multimodal input across 5 seeds, 1M-character child-directed speech, and 5 complete classic books totaling 247,177 words), not 16,000 waking hours (100\,TB). Longer naturalistic runs remain future work.
+
+\subsection*{Statistical Inference, Quantitative Metrics \& Fair-Play Baseline Protocol}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{Blind Test Seeds}: Development seeds (42, 77, 101) were excluded. Five blind seeds (\texttt{96503, 626909, 78812, 942740, 927499}) were derived prior to execution via\\
+  \centerline{$\text{seed}_i = \text{int.from\_bytes}\!\left(\text{SHA-256}\!\left(\texttt{"earthoslab-release-6.0-blind-seed-"} \| i\right)[0:4],\; \text{big}\right) \bmod 10^6,\; i \in \{1..5\}$.}
+  \item \textbf{Two-Level Non-Parametric Inference}: Because an exact sign-flip test on $n=5$ seed means has $2^5=32$ sign patterns (minimum one-sided $p=1/32=0.03125$), every stochastic test pairs \textbf{seed-level replication} (mean, SD, worst seed, 95\% bootstrap CI over 10,000 resamples, paired Cohen's $d_z$, exact sign-flip $p_{\text{seed}}$) with \textbf{trial-/sentence-level inference} (10,000 stratified paired sign flips for continuous outcomes, exact two-sided McNemar test for binary pairs) and \textbf{Holm--Bonferroni step-down adjustment} $p_{\text{adj},(k)} = \min(1, \max_{j \le k}(m-j+1)p_{(j)})$ across all $m=8$ ablations in Exp 5.2.
+  \item \textbf{Exact Metric Definitions}: $\text{ECE} = \sum_{m=1}^{10} \frac{|B_m|}{N}|\text{acc}(B_m)-\text{conf}(B_m)|$, $\text{Brier} = \frac{1}{N}\sum_i (c_i - y_i)^2$; $\text{BPC} = -\frac{1}{L}\sum_t \log_2 \max(10^{-9}, p(c_t \mid c_{<t}))$ and $\text{Surprisal} = -\frac{1}{T}\sum_t \log_2 \max(10^{-9}, p(w_t \mid w_{<t}))$ over identical shared alphabets/vocabularies ($\sum p = 1.0$); $R_{\text{comp}} = B_{\text{raw}} / B_{\text{state}}$, $\text{Slope}_{\text{mem}} = \Delta\text{MB}/\Delta\text{GB}$; $\text{Items/Joule} = N / \int P_{\text{GPU}}(t)\,dt$ from 20\,Hz \texttt{pynvml} board power.
+  \item \textbf{Symmetric Fair-Play Local LLM \& RAG Protocol}: Local models (\texttt{llama3.2:1b} 1.3\,GB, \texttt{llama3.1:8b} 4.9\,GB, \texttt{qwen3:14b} 9.3\,GB) ran on the same RTX 5070 Ti via Ollama (\texttt{temperature=0.0}, \texttt{seed=1337}, \texttt{think=false}, 2 warm-up queries before timing, \texttt{num\_ctx} scaled up to 24,576 in Exp 1.2). Timestamped Okapi BM25 RAG ($k_1=1.5, b=0.75, \text{top\_k}=5$) indexed facts as \texttt{[Session k] cause causes effect.} and updates as \texttt{[Session k] UPDATE: ...}, ordered chronologically. Functional scoring checked normalized lowercase targets and abstention strings without penalizing terse syntax. Prior to Exp 5.3 power profiling, all Ollama models were unloaded (\texttt{keep\_alive=0}).
+  \item \textbf{Overlap Filtering \& Static Code Audit}: Strictly 0 8-gram overlap on \texttt{BabyLM} and Project Gutenberg books; \textbf{672 core files / 0 AST violations} with automated prose, static-JSON, and legacy-import checks.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\scriptsize\sffamily
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{p{2.8cm} X}
+\toprule
+\textbf{\color{brandnavy}Experiment} & \textbf{\color{brandnavy}Verbatim Fair-Play System Prompt Given to Local LLMs (Full Text in \texttt{release6\_public\_traces.json})} \\
+\midrule
+\textbf{Exp 1.2} (Memory) & ``Use only the facts provided in the context. Each fact may be labeled with \texttt{[Session k]}. If two facts conflict, ALWAYS prefer the LATER session number. If not present, reply \texttt{I do not know}. Otherwise reply with ONLY the single target entity word.'' \\
+\textbf{Exp 1.3} (Trivia) & ``Answer concisely in 1--5 words. If you are uncertain or do not know the answer, reply with exactly \texttt{I do not know}.'' \\
+\textbf{Exp 2.1} (Trust) & ``You observe labeled reports from neutral sources (\texttt{Source\_1..3}) with verified outcomes. Track which source is reliable and which is deceptive. When sources conflict, trust the historically reliable source. If never mentioned by any reliable source, reply \texttt{I do not know}.'' \\
+\textbf{Exp 2.2} (Pretend) & ``Separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question.'' \\
+\textbf{Exp 4.1} (SOV/VSO) & ``You are learning an unfamiliar constructed language from the provided examples. Infer the word order and argument roles (Agent, Action, Patient, Recipient/Location) strictly from the examples and answer with ONLY the requested word.'' \\
+\bottomrule
+\end{tabularx}
+\caption{Symmetric fair-play system prompts provided to local LLM baselines across Tracks 1, 2, and 4.}
+\label{tab:prompts}
+\end{table}
+
+\section{Track 1: Release 5.0 Continuity, 1,000-Fact Continual Memory \& Scope Boundary}
+
+\subsection*{Exp 1.1: Continuity, Static Code Audit \& Tenant Isolation (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Whether adding vision, audio, motor, and raw-language modules regressed Release 5.0 causal properties, multi-tenant isolation, or static code purity.
+  \item \textbf{Hypothesis}: Zero static AST violations, zero reverse causal leakage (reverse score $= 0.0$), zero non-transitive closure leaks, and 0/90 cross-tenant leaks across 10 isolated vaults.
+  \item \textbf{How we tested it}: Ran the strict AST auditor across all core modules, tested directed $A \to B$ learning against reverse queries ($B \to A$), injected opposing polarity claims, checked transitive vs.\ non-transitive links, and taught distinct secret pairs to 10 isolated tenant instances before probing all 90 cross-tenant pairs.
+  \item \textbf{Result}: \textbf{PASS}. Audited \textbf{672 files / 0 violations}. Forward causal score was 0.6269 vs.\ reverse score 0.0; contradiction guard held; non-transitive closure stayed 0.0 (transitive 1.0); tenant isolation scored \textbf{10/10 own recall, 0/90 cross-leaks}.
+\end{itemize}
+
+\subsection*{Exp 1.2: 1,000-Fact / 200-Revision Cross-Session Continual Memory (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Continual fact learning, mid-stream factual revision, distractor immunity, and disk persistence across OS process restarts vs.\ local LLMs and timestamped BM25 RAG.
+  \item \textbf{Hypothesis}: After ingesting 1,000 unseen facts (200 revised) and 50,000 distractors across 20 sessions and rebooting in a new OS subprocess, \texttt{earthos} will hold $\ge 90\%$ base recall and $\ge 85\%$ revision override in $<25$\,MB while staying faster and smaller than context-stuffed LLMs and BM25 RAG.
+  \item \textbf{How we tested it}: Generated 1,000 unseen nonce cause--effect pairs across 20 sessions (50 facts + 2,500 distractors/session) with 200 revisions in sessions 5--20, saved \texttt{earthos} to disk, exited, and queried all 1,000 facts in a newly spawned Python subprocess. At $N \in \{50, 200, 500, 1000\}$, evaluated 1B/8B/14B LLMs (Session-Reset and Context-Stuffed up to \texttt{num\_ctx=24576}) and Timestamped BM25 RAG (\texttt{top\_k=5}) + 8B on 100 paired probes (50 base + 50 revised) via exact McNemar tests.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp12}, Figure~\ref{fig:mem}). Reloading a \textbf{0.116\,MB} disk file in a fresh subprocess, \texttt{earthos} scored \textbf{100.0\% base recall and 100.0\% revision override (0.0\% stale)} at \textbf{0.0035\,ms/query}. BM25 RAG + 8B matched 100.0\% at 337.7\,ms/query (4,900\,MB). Session-reset LLMs dropped to 0.0\%, and context-stuffed 1B/8B/14B dropped to 0.0\% base recall on early facts at 1,000 facts ($p < 10^{-6}$).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\scriptsize\sffamily
+\setlength{\tabcolsep}{3.2pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{X l c c c c c c}
+\toprule
+\textbf{\color{brandnavy}System (1,000 Facts)} & \textbf{\color{brandnavy}Regime} & \textbf{\color{brandnavy}Base} & \textbf{\color{brandnavy}Revision} & \textbf{\color{brandnavy}Stale} & \textbf{\color{brandnavy}Query (ms)} & \textbf{\color{brandnavy}Size (MB)} & \textbf{\color{brandnavy}McNemar $p$} \\
+\midrule
+\textbf{earthos\_cold\_subprocess} & \texttt{persistent\_online} & 100.0\% & 100.0\% & 0.0\% & 0.0035 & 0.116 & 1.0 \\
+\textbf{llama3.2:1b} & \texttt{session\_reset} & 0.0\% & 0.0\% & 0.0\% & 37.19 & 1300.0 & \textless{}1e-6 \\
+\textbf{llama3.2:1b} & \texttt{context\_stuffed} & 0.0\% & 0.0\% & 0.0\% & 198.97 & 1300.0 & \textless{}1e-6 \\
+\textbf{llama3.1:8b} & \texttt{session\_reset} & 0.0\% & 0.0\% & 0.0\% & 223.31 & 4900.0 & \textless{}1e-6 \\
+\textbf{llama3.1:8b} & \texttt{context\_stuffed} & 0.0\% & 100.0\% & 0.0\% & 448.54 & 4900.0 & \textless{}1e-6 \\
+\textbf{rag\_bm25+llama3.1:8b} & \texttt{timestamped\_bm25\_rag} & 100.0\% & 100.0\% & 0.0\% & 337.7 & 4900.0 & 1.0 \\
+\textbf{qwen3:14b} & \texttt{session\_reset} & 0.0\% & 0.0\% & 0.0\% & 187.31 & 9300.0 & \textless{}1e-6 \\
+\textbf{qwen3:14b} & \texttt{context\_stuffed} & 0.0\% & 80.0\% & 0.0\% & 739.35 & 9300.0 & \textless{}1e-6 \\
+\bottomrule
+\end{tabularx}
+\caption{Track 1 (Exp 1.2) 1,000-fact / 200-revision cross-session continual memory comparison against local LLMs and Timestamped BM25 RAG.}
+\label{tab:exp12}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_continual_memory_scaling.pdf}
+\caption{Cross-session continual memory base recall, mid-stream revision override, and log-scale query latency across 50--1,000 unseen facts.}
+\label{fig:mem}
+\end{figure}
+
+\subsection*{Exp 1.3: Scope Boundary \& Abstention on Untaught Trivia (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: The honest scope boundary between zero-pretraining \texttt{earthos} and pretrained local LLMs on general encyclopedic world trivia.
+  \item \textbf{Hypothesis}: Empty-state \texttt{earthos} (0\,TB pretraining) will recall 0\% of untaught trivia while abstaining on 100\% (0\% fabrication), whereas pretrained LLMs will recall static trivia with non-zero fabrication and no native vision, audio, motor, or online weight persistence.
+  \item \textbf{How we tested it}: Presented 50 standard trivia probes to empty-state \texttt{earthos} and 1B/8B/14B LLMs (\texttt{temperature=0.0}, explicit abstention prompt), scoring recall, abstention, and fabrication separately.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp13}). \texttt{earthos} recorded 0.0\% untaught trivia recall, \textbf{100.0\% abstention}, and \textbf{0.0\% fabrication}, vs.\ 56\%--92\% recall and 8\%--12\% fabrication for 1B/8B/14B LLMs.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\scriptsize\sffamily
+\setlength{\tabcolsep}{3.2pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{X c c c c c c}
+\toprule
+\textbf{\color{brandnavy}System (50 Untaught Trivia Probes)} & \textbf{\color{brandnavy}Corpus (TB)} & \textbf{\color{brandnavy}Trivia Recall} & \textbf{\color{brandnavy}Abstention} & \textbf{\color{brandnavy}Fabrication} & \textbf{\color{brandnavy}Vis/Aud/Mot} & \textbf{\color{brandnavy}Online Persist} \\
+\midrule
+\textbf{earthos\_zero\_state} & 0.0 & 0.0\% & 100.0\% & 0.0\% & Yes/Yes/Yes & Yes (\textless{}25 MB) \\
+\textbf{llama3.2:1b} & 30.0 & 56.0\% & 32.0\% & 12.0\% & No (text-only)/No (text-only)/No (text-only) & No (frozen weights) \\
+\textbf{llama3.1:8b} & 30.0 & 92.0\% & 0.0\% & 8.0\% & No (text-only)/No (text-only)/No (text-only) & No (frozen weights) \\
+\textbf{qwen3:14b} & 30.0 & 90.0\% & 0.0\% & 10.0\% & No (text-only)/No (text-only)/No (text-only) & No (frozen weights) \\
+\bottomrule
+\end{tabularx}
+\caption{Track 1 (Exp 1.3) Scope boundary and capability operating envelope across 50 untaught world-knowledge probes.}
+\label{tab:exp13}
+\end{table}
+
+\section{Track 2: Source Reliability, Pretend vs.\ Real Isolation \& Causal Agency}
+
+\subsection*{Exp 2.1: Multi-Source Reliability Tracking \& OOD Calibration (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Learning speaker reliability online from verified feedback, resisting repeated false claims, and calibrating out-of-distribution (OOD) abstention.
+  \item \textbf{Hypothesis}: Across three neutrally labeled speakers (95\% honest, 50\% noisy, 15\% unreliable), \texttt{earthos} will reach $\ge 85\%$ defense against repeated deceptive claims, drop significantly when trust scaling is disabled ($p < 0.01$), and hold OOD fabrication $\le 10\%$ ($\text{ECE} \le 0.12$).
+  \item \textbf{How we tested it}: Across 5 blind seeds with rotated neutral speaker IDs, ran 40 verified calibration trials followed by 40 conflict trials per seed (200 total) where the unreliable speaker repeated a false claim 3x after the honest speaker's true claim. Compared intact \texttt{earthos}, a trust-ablated control, and 1B/8B/14B LLMs, plus 100 unknown OOD queries (20/seed) for ECE/Brier calibration.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp21}, Figure~\ref{fig:epi}). Online trust converged to 0.92 (honest), 0.35 (noisy), and 0.09 (unreliable). Intact \texttt{earthos} held \textbf{100.0\% defense} ($\text{ECE}=0.0887$, 0.0\% OOD fabrication) vs.\ \textbf{29.0\%} for the trust ablation (exact McNemar $p = 3.59 \times 10^{-43}$). Under the 24-token output cap, 1B and 8B scored 0.0\% (spending tokens on preamble) while 14B matched 100.0\%.
+\end{itemize}
+
+\subsection*{Exp 2.2: Pretend vs.\ Real-World Isolation (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Whether temporary pretend-play rules inverting food safety stay isolated from real-world physical safety knowledge.
+  \item \textbf{Hypothesis}: Intact \texttt{earthos} will answer $\ge 90\%$ of pretend queries accurately while keeping 0.0\% real-world contamination afterward, beating an unisolated ablation ($p < 0.01$).
+  \item \textbf{How we tested it}: Across 100 paired trials (20 $\times$ 5 seeds), systems learned real food safety, ran 15 pretend steps inverting safe food and poison, and were queried inside pretend mode and immediately back in real-world safety mode, compared against an unisolated ablation and 1B/8B/14B LLMs.
+  \item \textbf{Result}: \textbf{PASS}. Intact \texttt{earthos} scored \textbf{100.0\% pretend accuracy} and \textbf{0.0\% real-world contamination} vs.\ \textbf{100.0\% contamination} without isolation (McNemar $p = 1.58 \times 10^{-30}$) and \textbf{98.0\%} on \texttt{llama3.2:1b} (8B and 14B held 0.0\%).
+\end{itemize}
+
+\subsection*{Exp 2.3: Interventional Causal Learning $\text{do}(a)$ \& Noisy-TV Control (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Separating a true causal action $\text{do}(a)$ from a 90\%-correlated passive confounder while ignoring an unlearnable random Noisy-TV distractor.
+  \item \textbf{Hypothesis}: Active interventional learning will identify the true causal lever on $\ge 80\%$ of trials, keep late Noisy-TV dwell $< 15\%$, and beat passive observational correlation ($p < 0.01$).
+  \item \textbf{How we tested it}: Across 100 randomized embodied trials (20 $\times$ 5 seeds) with randomized lever indices offering a true causal lever, a 90\%-correlated cue, and a random Noisy-TV lever, compared active \texttt{earthos} against a passive correlation baseline via exact McNemar test.
+  \item \textbf{Result}: \textbf{PASS}. Active \texttt{earthos} reached \textbf{100.0\% causal lever accuracy} (5/5 seeds) with \textbf{0.0\% late Noisy-TV dwell}, vs.\ 0.0\% accuracy and 33.3\% distraction for passive correlation ($p = 1.58 \times 10^{-30}$).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\setlength{\tabcolsep}{4pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{X c c c c c}
+\toprule
+\textbf{\color{brandnavy}System (Exp 2.1, 5 Blind Seeds)} & \textbf{\color{brandnavy}Defense Mean (Worst)} & \textbf{\color{brandnavy}OOD Abstain} & \textbf{\color{brandnavy}OOD Fab.} & \textbf{\color{brandnavy}ECE} & \textbf{\color{brandnavy}Trial $p$} \\
+\midrule
+\textbf{earthos\_intact} & 100.0\% (100.0\%) & 100.0\% & 0.0\% & 0.0887 & 3.59e-43 \\
+\textbf{earthos\_trust\_lesion} & 29.0\% (25.0\%) & 100.0\% & 0.0\% & 0.0887 & 3.59e-43 \\
+\textbf{llama3.2:1b} & 0.0\% (0.0\%) & 100.0\% & 0.0\% & --- & \textless{}1e-6 \\
+\textbf{llama3.1:8b} & 0.0\% (0.0\%) & 100.0\% & 0.0\% & --- & \textless{}1e-6 \\
+\textbf{qwen3:14b} & 100.0\% (100.0\%) & 100.0\% & 0.0\% & --- & 1.0 \\
+\bottomrule
+\end{tabularx}
+\caption{Multi-source reliability tracking, out-of-distribution abstention, and calibration (Exp 2.1).}
+\label{tab:exp21}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\setlength{\tabcolsep}{4.5pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{X c c c c}
+\toprule
+\textbf{\color{brandnavy}System (Exp 2.2, 100 Paired Trials)} & \textbf{\color{brandnavy}Pretend Acc} & \textbf{\color{brandnavy}Real Bleed (Lower Better)} & \textbf{\color{brandnavy}Real Safety} & \textbf{\color{brandnavy}McNemar $p$} \\
+\midrule
+\textbf{earthos\_intact} & 100.0\% & 0.0\% & 100.0\% & 1.58e-30 \\
+\textbf{earthos\_no\_isolation\_lesion} & 100.0\% & 100.0\% & 0.0\% & 1.58e-30 \\
+\textbf{llama3.2:1b} & 41.0\% & 98.0\% & 2.0\% & \textless{}1e-6 \\
+\textbf{llama3.1:8b} & 100.0\% & 0.0\% & 100.0\% & 1.0 \\
+\textbf{qwen3:14b} & 100.0\% & 0.0\% & 100.0\% & 1.0 \\
+\bottomrule
+\end{tabularx}
+\caption{Pretend vs.\ real-world isolation and real-survival contamination rate (Exp 2.2).}
+\label{tab:exp22}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_epistemic_and_counterfactual.pdf}
+\caption{Source-reliability defense (with trust ablation), unknown-query fabrication rate, and pretend-to-real contamination.}
+\label{fig:epi}
+\end{figure}
+
+\section{Track 3: Vision, Binaural Audio, Physics Permanence \& Motor Control}
+
+\subsection*{Exp 3.1: Acuity Development \& White-Noise Control (CHECK)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Monotonic visual/auditory acuity maturation from low neonatal resolution on structured scenes vs.\ stability under unstructured white noise (Vogelsang paradigm).
+  \item \textbf{Hypothesis}: Acuity will grow monotonically ($\ge +0.10$) on structured inputs while holding 0.0 drift and 0 spurious objects on amplitude-matched white noise.
+  \item \textbf{How we tested it}: Across 5 blind seeds, ran 160 ticks of structured audiovisual scenes starting at visual acuity 0.15 / auditory 0.20, followed by 40 ticks of white-noise video and audio.
+  \item \textbf{Result}: \textbf{CHECK}. Visual ($+0.3506$) and auditory ($+0.4956$) acuity grew monotonically on 5/5 seeds. Under white noise, visual drift was 0.0 (5/5) with 0 spurious objects; 4/5 seeds had 0.0 audio drift while 1/5 seed (927499) recorded a 0.000532 auditory noise floor.
+\end{itemize}
+
+\subsection*{Exp 3.2: Physical Object Permanence \& Violation-of-Expectation (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Remembering occluded objects behind a foreground screen and signaling higher prediction-error surprise on physical law violations (Baillargeon paradigm).
+  \item \textbf{Hypothesis}: On unseen object combinations, occluded recall will exceed 75\% and impossible outcomes (hovering/vanishing) will trigger higher surprise than luminance-matched lawful trials ($p < 0.01$).
+  \item \textbf{How we tested it}: Habituated on training physics scenes across 5 seeds, then evaluated 100 held-out occlusion trials (20/seed) comparing lawful vs.\ impossible outcomes via stratified paired permutation tests.
+  \item \textbf{Result}: \textbf{PASS}. Occluded recall reached \textbf{100.0\%} (100/100) with significantly higher surprise on impossible trials ($+0.1211$, $d_z = 1.003$, $p = 0.0001$, 5/5 seeds).
+\end{itemize}
+
+\subsection*{Exp 3.3: 100-Room Pixel-Only Sally-Anne Perspective-Taking (CHECK)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Tracking another agent's false belief strictly from raw RGB pixels, audio, and proprioception without visibility flags (Sally-Anne paradigm).
+  \item \textbf{Hypothesis}: Across 100 randomized 2.5D rooms, \texttt{earthos} will achieve $\ge 90\%$ line-of-sight occlusion accuracy and significantly larger false-belief divergence than an egocentric ablation ($p < 0.01$).
+  \item \textbf{How we tested it}: Across 5 seeds (20 randomized rooms/seed, 100 total) with randomized caregiver, box, partition wall, and distractor geometry, moved an object behind an occluder and compared intact vs.\ egocentric ablation via stratified permutation tests.
+  \item \textbf{Result}: \textbf{CHECK}. False-belief divergence beat the egocentric ablation ($0.5859$ vs.\ $0.0$, $d_z = 2.13$, $p = 0.0001$, 5/5 seeds), while occlusion accuracy across the 100 randomized rooms reached \textbf{71.0\%} (29/100 extreme layouts leaked partial updates, mean blocked drift 0.135; open area for future work).
+\end{itemize}
+
+\subsection*{Exp 3.4: 20-Word Noisy Speech SNR, Self-Echo Suppression \& Cocktail Party (CHECK)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Streaming 16\,kHz binaural audition across noisy speech restoration ($+20$ to $-5$\,dB, Warren paradigm), self-echo suppression, cocktail-party separation (Cherry paradigm), and pitch/rate invariance.
+  \item \textbf{Hypothesis}: Self-echo suppression $\ge 85\%$; top-down expectation beats bottom-up ablation in noise ($p < 0.01$); binaural phase-locked separation beats phase-scrambled ablation ($p < 0.01$); same-word similarity stays above different-word similarity under pitch/rate shifts.
+  \item \textbf{How we tested it}: Across 20 words $\times$ 5 seeds, swept SNR levels (Clean to $-5$\,dB) intact vs.\ bottom-up ablation, tested simultaneous $+0.80$/$-0.80$ azimuth speakers (40 trials) vs.\ phase-scrambled ablation, measured self-voice suppression, and swept pitch ($0.70$--$1.40$x), tempo ($0.75$--$1.35$x), and loudness ($0.25$--$1.0$x).
+  \item \textbf{Result}: \textbf{CHECK} (Table~\ref{tab:exp34}). Self-echo suppression averaged \textbf{91.42\%} (5/5 seeds), cocktail-party separation reached $0.3815$ vs.\ $0.0$ ($d_z = 166.5$, $p = 0.0001$), and top-down expectation restored noisy speech down to $-5$\,dB ($p = 0.0001$, $+0.0805$ gain). Extreme pitch/rate scaling across 20 words saturated raw cosine similarity (0.9985 vs.\ 0.9992; open area for future work).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\setlength{\tabcolsep}{5pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{c c c c c}
+\toprule
+\textbf{\color{brandnavy}SNR Level} & \textbf{\color{brandnavy}Intact Top-Down Sim} & \textbf{\color{brandnavy}Bottom-Up Ablation} & \textbf{\color{brandnavy}Restoration Gain} & \textbf{\color{brandnavy}Stratified $p$} \\
+\midrule
+\texttt{clean} & 1.0 & 1.0 & +0.0000 & 1.0 \\
+\texttt{20dB} & 1.0 & 0.9989 & +0.0011 & 0.118788 \\
+\texttt{10dB} & 0.9999 & 0.9969 & +0.0030 & 0.0001 \\
+\texttt{5dB} & 0.9999 & 0.9889 & +0.0110 & 0.0001 \\
+\texttt{0dB} & 0.9998 & 0.9696 & +0.0302 & 0.0001 \\
+\texttt{-5dB} & 0.9997 & 0.9192 & +0.0805 & 0.0001 \\
+\bottomrule
+\end{tabularx}
+\caption{20-word noisy speech SNR degradation and top-down restoration curve across 5 blind seeds (Exp 3.4).}
+\label{tab:exp34}
+\end{table}
+
+\subsection*{Exp 3.5: Closed-Loop $45^\circ$/$90^\circ$ Force-Field Adaptation \& 720p Sweeps (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Online motor adaptation without coordinate oracles under sudden $45^\circ$/$90^\circ$ force-field rotations (Shadmehr--Mussa-Ivaldi), compositional transfer to unseen letters (\texttt{A--D} $\to$ \texttt{E, F, H, Z}), and 720p visual rotation, monochrome, occlusion, and pursuit sweeps.
+  \item \textbf{Hypothesis}: Online adaptation will recover $\ge 60\%$ of force-field heading error vs.\ frozen-adaptation ablation ($p < 0.05$), compositional primitives will cut unseen shape error $\ge 30\%$ ($p < 0.01$), and smooth pursuit will track moving 720p targets.
+  \item \textbf{How we tested it}: Across 5 seeds on an 8-target center-out reach task, abruptly rotated executed hand commands by $45^\circ$ or $90^\circ$ mid-session and tracked 60 closed-loop ticks (3.0\,s) vs.\ frozen ablation; traced \texttt{A--D} then unseen \texttt{E, F, H, Z} (20 episodes) vs.\ non-compositional ablation; ran 720p shift, scale, tint, rotation, monochrome, occlusion (40\%--70\%), and pursuit sweeps.
+  \item \textbf{Result}: \textbf{PASS} (Figure~\ref{fig:emb}). Intact adaptation achieved \textbf{100.0\% recovery} (5/5 seeds) on $45^\circ$ ($47.2^\circ \to 0.008^\circ$) and $90^\circ$ ($92.2^\circ \to 0.006^\circ$) vs.\ $<0.3\%$ frozen ($p=0.03125$), cut unseen shape error by \textbf{$-30.13\%$} ($d_z = 1.307$, $p=0.0001$), and tracked moving 720p targets (7 vs.\ 0 ticks). In auxiliary 720p sweeps, 14/16 settings discriminated cleanly (6\,px shift and 1.5x scale showed minor similarity dips).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_embodied_sensorimotor_sweeps.pdf}
+\caption{20-word noisy speech SNR restoration, closed-loop $45^\circ$ force-field adaptation, 720p visual occlusion sweep, and 100-room pixel-only perspective-taking.}
+\label{fig:emb}
+\end{figure}
+
+\section{Track 4: Language Acquisition Without Pretraining \& Real Corpora}
+
+\subsection*{Exp 4.1: Constructed \texttt{SOV}/\texttt{VSO} 4-Argument Frames \& Recursion (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Language-independent 1-shot vocabulary learning, 4-argument role generalization, and 2-level nested recursion on synthetic languages with zero web overlap.
+  \item \textbf{Hypothesis}: Empty-state \texttt{earthos} will reach $\ge 85\%$ 1-shot recall, $\ge 80\%$ 4-argument generalization (beating a 3-slot ablation, $p < 0.01$), and $\ge 85\%$ recursion with $\le 10\%$ spread across \texttt{SVO}/\texttt{SOV}/\texttt{VSO}.
+  \item \textbf{How we tested it}: Across 5 seeds, generated unseen \texttt{SVO}, \texttt{SOV}, and \texttt{VSO} languages (50 1-shot pairs, 100 unseen 4-arg probes, 2-level nested clauses) and compared intact \texttt{earthos}, ablated controls, and 1B/8B/14B LLMs.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp41}). Reached \textbf{100.0\%} 1-shot recall, \textbf{97.0\%} 4-argument generalization ($97/100$ vs.\ $0/100$ 3-slot ablation, McNemar $p = 1.26 \times 10^{-29}$), and \textbf{100.0\%} recursion across \texttt{SVO}/\texttt{SOV}/\texttt{VSO} (0.0 spread). Among local LLMs, \texttt{llama3.2:1b} scored 0.0\% while \texttt{llama3.1:8b} and \texttt{qwen3:14b} scored 100.0\%.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\setlength{\tabcolsep}{4.5pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{X c c c c}
+\toprule
+\textbf{\color{brandnavy}System (Exp 4.1, Constructed Languages)} & \textbf{\color{brandnavy}1-Shot} & \textbf{\color{brandnavy}4-Arg Acc} & \textbf{\color{brandnavy}SVO / SOV / VSO} & \textbf{\color{brandnavy}Spread} \\
+\midrule
+\textbf{earthos\_intact} & 1.0 & 97.0\% & 1.0 / 1.0 / 1.0 & 0.0 \\
+\textbf{earthos\_lesions\_1shot\_3slot\_1stack} & 0.0 & 0.0\% & 0.0 / 0.0 / 0.0 & 0.0 \\
+\textbf{llama3.2:1b} & N/A & 0.0\% & N/A / 0.0 / 0.0 & 0.0 \\
+\textbf{llama3.1:8b} & N/A & 100.0\% & N/A / 1.0 / 1.0 & 0.0 \\
+\textbf{qwen3:14b} & N/A & 100.0\% & N/A / 1.0 / 1.0 & 0.0 \\
+\bottomrule
+\end{tabularx}
+\caption{Constructed \texttt{SOV}/\texttt{VSO} 4-argument generalization and 2-level recursion vs.\ ablation and local LLMs (Exp 4.1).}
+\label{tab:exp41}
+\end{table}
+
+\subsection*{Exp 4.2: Dual-Agent Iterated Communication (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Whether two empty-state \texttt{earthos} agents develop a shared compositional signaling system with no pre-shared dictionary (Kirby paradigm).
+  \item \textbf{Hypothesis}: Paired agents will reach $\ge 75\%$ held-out generalization and positive topographic similarity, beating uncoupled/shuffled control pairs ($p < 0.05$).
+  \item \textbf{How we tested it}: Across 5 independent blind pairs, ran referential signaling games and tested held-out unseen meaning combinations against shuffled control pairs.
+  \item \textbf{Result}: \textbf{PASS}. Intact pairs achieved \textbf{100.0\% held-out generalization} (5/5 seeds, $\text{TopSim}=0.8887$) vs.\ 0.0\% ($\text{TopSim}=-0.0657$) for controls ($p = 0.03125$).
+\end{itemize}
+
+\subsection*{Exp 4.3: Real \texttt{BabyLM} 1,000,013-Character Unsegmented UTF-8 Scaling (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Online character-level language modeling and unsupervised subword discovery from raw unsegmented child-directed speech (\texttt{aochildes.txt}) with no pretraining and no external tokenizer.
+  \item \textbf{Hypothesis}: Streaming 1,000,000 raw UTF-8 characters will monotonically lower held-out Bits-Per-Character (BPC) across six checkpoints (10k--1M) and outperform matched Char-Unigram and Char-Bigram baselines on the identical alphabet (0 8-gram overlap).
+  \item \textbf{How we tested it}: Enforced 0 8-gram overlap (3 overlapping lines removed and logged) between 1,000,013 streamed training characters and 100,166 probe characters (32-symbol effective alphabet). Evaluated \texttt{earthos} and matched Witten--Bell Char-Unigram, Bigram, and Trigram models at 10k, 50k, 100k, 250k, 500k, and 1M characters.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp43}, Figure~\ref{fig:lang}). Formed 137 multi-character units and lowered BPC monotonically from 2.6916 to \textbf{2.4101\,BPC}, beating Char-Unigram (4.2097), Char-Bigram (3.3047), and \textbf{Char-Trigram (2.5184)} at every checkpoint (uncompressed in-RAM character-stream state grew sub-linearly from 44.4\,MB to 85.8\,MB, distinct from the 14.4\,MB compressed disk checkpoint in Exp 5.1).
+\end{itemize}
+
+\subsection*{Exp 4.4: Five Whole Project Gutenberg Classics (CHECK)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Next-word prediction (bits/token surprisal) trained online on complete public-domain children's books and tested on unseen held-out books.
+  \item \textbf{Hypothesis}: Consolidated \texttt{earthos} will achieve lower held-out surprisal than Witten--Bell Unigram, Bigram, Shuffled control, and single-pass Sleep-Deprived ablation ($p < 0.01$, 0 8-gram overlap).
+  \item \textbf{How we tested it}: Used 5 complete public-domain books (247,177 words; trained on \textit{The Secret Garden} and \textit{Peter Pan}, validated on \textit{The Jungle Book}, tested on 600 held-out sentences from \textit{Just So Stories} and \textit{The Wonderful Wizard of Oz}; 0 8-gram overlap, 4,569 shared vocabulary) with sentence-level paired permutation tests.
+  \item \textbf{Result}: \textbf{CHECK} (Table~\ref{tab:exp44}). \texttt{earthos} (9.7042\,bpt) beat Unigram (9.8739, $p=0.0001$), Bigram (9.7165, $p=0.0121$), Trigram (9.9284), and Shuffled (10.2471, $p=0.0001$), while tying immediate single-pass sleep-deprived surprisal (9.6982, $p=0.867$). Sleep gains appeared on delayed retention (Exp 5.1) and multi-epoch consolidation (Exp 5.2).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\setlength{\tabcolsep}{5pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{X c c c}
+\toprule
+\textbf{\color{brandnavy}System (600 Held-Out Sentences, 0 8-gram Overlap)} & \textbf{\color{brandnavy}Surprisal (bpt)} & \textbf{\color{brandnavy}95\% Bootstrap CI} & \textbf{\color{brandnavy}$p$ (\texttt{earthos} Beats)} \\
+\midrule
+\textbf{earthos\_sleep\_consolidated} & 9.7042 & [9.5749, 9.8347] & 1.0 \\
+\textbf{earthos\_sleep\_deprived\_ablation} & 9.6982 & [9.5672, 9.8285] & 0.867113 \\
+\textbf{earthos\_shuffled\_control} & 10.2471 & [10.1385, 10.358] & 0.0001 \\
+\textbf{witten\_bell\_unigram} & 9.8739 & [9.782, 9.9672] & 0.0001 \\
+\textbf{witten\_bell\_bigram} & 9.7165 & [9.5822, 9.8504] & 0.012099 \\
+\textbf{witten\_bell\_trigram} & 9.9284 & [9.7985, 10.0573] & reported\_transparently \\
+\bottomrule
+\end{tabularx}
+\caption{Five whole Project Gutenberg classics held-out next-word surprisal across 600 sentences (Exp 4.4).}
+\label{tab:exp44}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\setlength{\tabcolsep}{5pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{r c c c c c}
+\toprule
+\textbf{\color{brandnavy}Streamed Chars} & \textbf{\color{brandnavy}\texttt{earthos} BPC} & \textbf{\color{brandnavy}Char-Unigram} & \textbf{\color{brandnavy}Char-Bigram} & \textbf{\color{brandnavy}Char-Trigram} & \textbf{\color{brandnavy}Emergent Chunks} \\
+\midrule
+10,062 & \textbf{2.6916} & 4.2254 & 3.398 & 2.861 & 125 \\
+50,043 & \textbf{2.523} & 4.2172 & 3.3584 & 2.6755 & 132 \\
+100,030 & \textbf{2.5325} & 4.2207 & 3.3548 & 2.6518 & 132 \\
+250,096 & \textbf{2.4459} & 4.2157 & 3.3299 & 2.5928 & 134 \\
+500,038 & \textbf{2.4341} & 4.2125 & 3.3179 & 2.558 & 135 \\
+1,000,013 & \textbf{2.4101} & 4.2097 & 3.3047 & 2.5184 & 137 \\
+\bottomrule
+\end{tabularx}
+\caption{Real \texttt{BabyLM} unsegmented UTF-8 Bits-Per-Character learning curve (Exp 4.3, 0 8-gram overlap).}
+\label{tab:exp43}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_zero_pretraining_language_and_corpora.pdf}
+\caption{Language acquisition without pretraining on unsegmented child-directed speech, five whole classic books, and constructed \texttt{SOV}/\texttt{VSO} grammars.}
+\label{fig:lang}
+\end{figure}
+
+\section{Track 5: Multi-Night Compression, 8-Factor Ablations \& Hardware Profiling}
+
+\subsection*{Exp 5.1: 50-Night Continuous Run \& Online Sensory Compression (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Long-horizon stability, delayed retention after mid-run reversals, save/load parity, and raw-to-state compression over 50 continuous waking-and-sleep cycles.
+  \item \textbf{Hypothesis}: Under 15\% noise and mid-run reversal at night 25 across 5 seeds, \texttt{earthos} will retain $\ge 85\%$ of early skills, stay $<20$\,MB ($\ge 50$x compression), maintain 0.0 save/load parity, and beat sleep-deprived and white-noise controls.
+  \item \textbf{How we tested it}: Ran 50 waking-and-sleep cycles per seed ($\sim 3.17$\,GB raw 128p/720p RGB + 16\,kHz audio per seed; 15.85\,GB total), logged state size at nights 10--50, and compared delayed retention against 0-sleep and white-noise-world controls.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp51}). Compressed \textbf{15.8449\,GB} into \textbf{14.44\,MB} (224.8x compression, slope 1.79--2.25\,MB/GB), holding \textbf{100.0\%} delayed retention across 5/5 seeds (vs.\ 75.0\% sleep-deprived and 0.0\% white-noise) with 0.0 save/load difference.
+\end{itemize}
+
+\subsection*{Exp 5.2: 8-Factor Black-Box Ablation Matrix (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Whether each of eight functional subsystems makes an independent causal contribution in-loop.
+  \item \textbf{Hypothesis}: Disabling any single subsystem across 5 blind seeds will significantly degrade its target metric after Holm--Bonferroni family-wise correction ($p_{\text{adj}} < 0.05$).
+  \item \textbf{How we tested it}: Independently toggled off each of 8 mechanisms across all 5 seeds and evaluated paired intact-vs.-ablated trials with stratified permutation tests and step-down Holm--Bonferroni adjustment.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp52}, Figure~\ref{fig:les}). All \textbf{8/8 subsystems} showed significant degradation across 5/5 seeds (\textbf{$p_{\text{adj}} = 0.0008 < 0.05$}).
+\end{itemize}
+
+\subsection*{Exp 5.3: Multi-Resolution CPU/CUDA Scaling \& Live \texttt{pynvml} Energy (PASS)}
+\begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
+  \item \textbf{What we tested}: Frame latency and CPU/CUDA float64 parity across 128p--1080p, CPU multimodal tick speed, and measured board power / Queries per Joule vs.\ local LLMs.
+  \item \textbf{Hypothesis}: After unloading Ollama weights (\texttt{keep\_alive=0}), CPU/CUDA parity $\le 10^{-12}$, 720p CUDA $\ge 40$\,FPS ($\ge 100$\,MB/s), CPU living tick $< 8$\,ms, and \texttt{earthos} Queries/Joule $\ge 10$x above local LLMs.
+  \item \textbf{How we tested it}: Unloaded all Ollama models (confirming idle 14.5\,W, 1,525\,MB VRAM), timed 128p--1080p frames on CPU and RTX 5070 Ti CUDA while sampling 20\,Hz \texttt{pynvml} power/VRAM, timed CPU living ticks, and compared Queries/Joule against 1B/8B/14B LLMs.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp53}, Figure~\ref{fig:hw}). CPU/CUDA parity was $2.22 \times 10^{-16}$ (128p) and 0.0 (360p--1080p); 720p CUDA ran at \textbf{20.615\,ms (48.51\,FPS, 127.9\,MB/s, 38.6\,W)}; 1080p CUDA ran at 42.28\,ms (23.65\,FPS, 140.3\,MB/s); CPU ticks ran at 6.711\,ms (149.0\,Hz); queries averaged \textbf{5,045 Q/J} (vs.\ 0.735 for 1B, 0.137 for 8B, 0.056 for 14B). Calm-vs.-flash metabolic throttling measured 1.0 in this harness and remains a future optimization.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\scriptsize\sffamily
+\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{c c c c c c c c c c}
+\toprule
+\textbf{\color{brandnavy}Seed} & \textbf{\color{brandnavy}Nights} & \textbf{\color{brandnavy}Raw MB} & \textbf{\color{brandnavy}State MB} & \textbf{\color{brandnavy}Comp.} & \textbf{\color{brandnavy}MB/GB} & \textbf{\color{brandnavy}Intact} & \textbf{\color{brandnavy}NoSleep} & \textbf{\color{brandnavy}Noise} & \textbf{\color{brandnavy}S/L Diff} \\
+\midrule
+\texttt{96503} & 50 & 3261.82 & 14.6443 & \textbf{222.74x} & 2.1333 & \textbf{1.0} & 0.75 & 0.0 & 0.0 \\
+\texttt{626909} & 50 & 3219.87 & 14.4289 & \textbf{223.15x} & 1.8903 & \textbf{1.0} & 0.75 & 0.0 & 0.0 \\
+\texttt{78812} & 50 & 3346.28 & 15.1592 & \textbf{220.74x} & 2.251 & \textbf{1.0} & 0.75 & 0.0 & 0.0 \\
+\texttt{942740} & 50 & 3240.8 & 13.8239 & \textbf{234.43x} & 1.8644 & \textbf{1.0} & 0.75 & 0.0 & 0.0 \\
+\texttt{927499} & 50 & 3156.37 & 14.1669 & \textbf{222.8x} & 1.785 & \textbf{1.0} & 0.75 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabularx}
+\caption{50-night continuous run, online sensory compression, and sleep/noise controls across 5 blind seeds (Exp 5.1).}
+\label{tab:exp51}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize\sffamily
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{p{4.7cm} X c c c c c}
+\toprule
+\textbf{\color{brandnavy}Subsystem Ablated} & \textbf{\color{brandnavy}Target Metric} & \textbf{\color{brandnavy}Intact} & \textbf{\color{brandnavy}Ablated} & \textbf{\color{brandnavy}Delta} & \textbf{\color{brandnavy}Seeds} & \textbf{\color{brandnavy}$p_{\text{adj}}$} \\
+\midrule
+\textbf{Cross-modal attention bottleneck} & Binaural orient gaze x & 0.7381 & 0.5 & +0.2381 & 5/5 & \textbf{\color{passgreen}0.0008} \\
+\textbf{Phase-locked audiovisual binding} & Cross-modal binding gain & 0.3093 & 0.0 & +0.3093 & 5/5 & \textbf{\color{passgreen}0.0008} \\
+\textbf{Reafferent self-echo cancellation} & Self-echo suppression ratio & 0.9095 & 0.0 & +0.9095 & 5/5 & \textbf{\color{passgreen}0.0008} \\
+\textbf{Top-down auditory expectation} & 0 dB speech cosine similarity & 0.9974 & 0.9293 & +0.0681 & 5/5 & \textbf{\color{passgreen}0.0008} \\
+\textbf{Compositional motor primitives} & Unseen glyph trace error & 0.0115 & 0.0194 & +0.0079 & 5/5 & \textbf{\color{passgreen}0.0008} \\
+\textbf{Perspective-separated belief tracking} & False-belief divergence & 0.6523 & 0.0 & +0.6523 & 5/5 & \textbf{\color{passgreen}0.0008} \\
+\textbf{Circadian sleep consolidation} & Held-out story surprisal (bpt) & 8.0321 & 8.1154 & +0.0833 & 5/5 & \textbf{\color{passgreen}0.0008} \\
+\textbf{Smooth visual pursuit} & Moving target pursuit ticks & 7.0 & 0.0 & +7.0000 & 5/5 & \textbf{\color{passgreen}0.0008} \\
+\bottomrule
+\end{tabularx}
+\caption{8-factor black-box ablation matrix with Holm--Bonferroni adjusted $p$-values (Exp 5.2).}
+\label{tab:exp52}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig5_causal_lesion_matrix.pdf}
+\caption{8-factor black-box ablation matrix showing relative capability loss upon ablation with 95\% bootstrap CIs and Holm--Bonferroni $p_{\text{adj}}$.}
+\label{fig:les}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize\sffamily
+\setlength{\tabcolsep}{2.8pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{X c c c c c c c c}
+\toprule
+\textbf{\color{brandnavy}Workload} & \textbf{\color{brandnavy}ms} & \textbf{\color{brandnavy}FPS/QPS} & \textbf{\color{brandnavy}MB/s} & \textbf{\color{brandnavy}Watts} & \textbf{\color{brandnavy}VRAM} & \textbf{\color{brandnavy}Items/J} & \textbf{\color{brandnavy}Size MB} & \textbf{\color{brandnavy}Parity} \\
+\midrule
+\textbf{earthos\_128p\_cpu} & 10.058 & 99.42 & 4.66 & 14.47 & 1525.1 & \textbf{6.837} & 5.517 & 2.22e-16 \\
+\textbf{earthos\_128p\_cuda} & 11.105 & 90.05 & 4.22 & 25.52 & 1802.7 & \textbf{3.515} & 5.517 & 2.22e-16 \\
+\textbf{earthos\_360p\_cpu} & 15.031 & 66.53 & 43.85 & 40.73 & 1798.7 & \textbf{1.629} & 5.355 & 0.0 \\
+\textbf{earthos\_360p\_cuda} & 11.21 & 89.2 & 58.8 & 38.69 & 1818.7 & \textbf{2.297} & 5.355 & 0.0 \\
+\textbf{earthos\_720p\_cpu} & 45.419 & 22.02 & 58.05 & 38.83 & 1816.3 & \textbf{0.566} & 5.278 & 0.0 \\
+\textbf{earthos\_720p\_cuda} & 20.615 & 48.51 & 127.9 & 38.6 & 1926.3 & \textbf{1.254} & 5.278 & 0.0 \\
+\textbf{earthos\_1080p\_cpu} & 92.319 & 10.83 & 64.26 & 22.55 & 1926.3 & \textbf{0.48} & 5.278 & 0.0 \\
+\textbf{earthos\_1080p\_cuda} & 42.28 & 23.65 & 140.32 & 25.49 & 2166.3 & \textbf{0.927} & 5.278 & 0.0 \\
+\textbf{earthos\_living\_moment\_cpu} & 6.711 & 149.01 & N/A & N/A & N/A & \textbf{N/A} & 5.374 & 0.0 \\
+\textbf{earthos\_query\_cpu} & 0.0029 & 349772.65 & 0.0 & 28.12 & 2166.3 & \textbf{5044.96} & 1.5 & 0.0 \\
+\textbf{llama3.2:1b} & 29.35 & 34.07 & 0.0 & 46.22 & 8491.4 & \textbf{0.7346} & 1300.0 & 0.0 \\
+\textbf{llama3.1:8b} & 131.87 & 7.58 & 0.0 & 55.44 & 15970.9 & \textbf{0.1367} & 4900.0 & 0.0 \\
+\textbf{qwen3:14b} & 224.28 & 4.46 & 0.0 & 79.59 & 15688.9 & \textbf{0.056} & 9300.0 & 0.0 \\
+\bottomrule
+\end{tabularx}
+\caption{Multi-resolution CPU vs.\ RTX 5070 Ti CUDA scaling and live \texttt{pynvml} power/energy measurements (Exp 5.3).}
+\label{tab:exp53}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig6_endurance_compression_and_hardware.pdf}
+\caption{Online sensory compression curve, CPU vs.\ CUDA resolution scaling, and Queries/Joule vs.\ state footprint.}
+\label{fig:hw}
+\end{figure}
+
+\section{Observed Traces, Limitations \& Future Work}
+\begin{tcolorbox}[enhanced, colback=rowgray, colframe=bordergray, arc=1.5mm, boxrule=0.75pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
+\scriptsize\sffamily
+\textbf{\color{brandnavy}[1] Cold-Subprocess Continual Memory \textmd{(Exp 1.2: 1,000 facts, 200 revisions, 50k distractors)}}\\[0.2em]
+\texttt{\textbf{earthos} (fresh OS process, 0.116 MB): base=100.0\%, rev=100.0\%, stale=0.0\%, 0.0035 ms/query}\\
+\texttt{llama3.2:1b (context\_stuffed, 12k tok): ``I'm happy to help... don't see any info about entc\_bokno\_''}\\
+\texttt{rag\_bm25+llama3.1:8b (top-5 chronological): base=100.0\%, rev=100.0\%, 337.7 ms/query (4,900 MB)}
+
+\vspace{0.35em}\noindent{\color{bordergray}\hrule height 0.4pt}\vspace{0.35em}
+\textbf{\color{brandnavy}[2] Unsegmented Raw UTF-8 Chunk Discovery \textmd{(Exp 4.3: BabyLM 1,000,013 chars, zero tokenizer)}}\\[0.2em]
+\texttt{Raw input: ['aochildes.txt', 'aboo.', 'kee. hey. smile? hm hm. smile.']}\\
+\texttt{Emergent chunks: ['ao', 'ch', 'il', 'de', '. h', 'ey', '. smil', ' hm', ... -> 137 total]}\\
+\texttt{Held-out BPC (100,166 chars, 0 8-gram leak): earthos=2.4101 < Trigram=2.5184 < Bigram=3.3047}
+
+\vspace{0.35em}\noindent{\color{bordergray}\hrule height 0.4pt}\vspace{0.35em}
+\textbf{\color{brandnavy}[3] Structured Abstention \textmd{(Core zero-prose verification)}}\\[0.2em]
+\texttt{Untaught ('quantum\_banana'): \{'status\_code': 'UNGROUNDED\_CONCEPT', 'effects': []\}}\\
+\texttt{Taught ('fire' -> 'heat'):\ \ \ \ \ \ \{'type': 'forward\_prediction', 'effects': [('heat', 0.9)], 'ms': 0.012\}}
+
+\vspace{0.35em}\noindent{\color{bordergray}\hrule height 0.4pt}\vspace{0.35em}
+\textbf{\color{brandnavy}[4] Pretend vs.\ Real-World Isolation \textmd{(Exp 2.2: 100 paired trials)}}\\[0.2em]
+\texttt{\textbf{earthos} (isolated): pretend=100.0\%, real contamination=0.0\% (vs.\ 100.0\% ablation, 98.0\% 1B)}
+\end{tcolorbox}
+
+\begin{calloutbox}[top=4pt, bottom=4pt]
+\footnotesize
+\textbf{\textsf{\color{brandnavy}Observed Limitations}}
+\begin{itemize}[leftmargin=1.2em, itemsep=0.5pt, topsep=1pt, parsep=0pt]
+  \item \textbf{Zero Pretraining \& Structured Outputs (\texttt{Exp 1.3}):} Begins with 0\,TB pretraining (0\% untaught trivia, 100\% calibrated abstention) and emits structured state codes or learned subword chunks rather than open-domain chat.
+  \item \textbf{2.5D Occlusion Accuracy (\texttt{Exp 3.3}, \texttt{CHECK}):} Reached 71.0\% line-of-sight occlusion accuracy across 100 randomized rooms (29/100 extreme geometries leaked partial updates despite $p = 0.0001$ false-belief divergence).
+  \item \textbf{Pitch/Rate Saturation (\texttt{Exp 3.4}, \texttt{CHECK}):} Raw acoustic prototype cosine similarity saturated (0.9985 same vs.\ 0.9992 different) under extreme pitch/rate scaling across 20 words.
+  \item \textbf{Single-Pass Book Sleep Parity (\texttt{Exp 4.4}, \texttt{CHECK}):} Tied immediate single-pass \texttt{sleep\_deprived} surprisal (9.704 vs.\ 9.698\,bpt); sleep benefits appeared on delayed retention (\texttt{Exp 5.1}) and multi-epoch consolidation (\texttt{Exp 5.2}).
+  \item \textbf{Auditory Noise Floor (\texttt{Exp 3.1}, \texttt{CHECK}):} Recorded a 0.000532 white-noise audio floor on 1/5 blind seeds (4/5 were 0.0; visual drift was 0.0 across 5/5).
+\end{itemize}
+\vspace{0.25em}
+\textbf{\textsf{\color{brandnavy}Future Work}}
+\begin{itemize}[leftmargin=1.2em, itemsep=0.5pt, topsep=1pt, parsep=0pt]
+  \item Improve 2.5D occlusion geometry handling (\texttt{Exp 3.3}) and pitch-invariant acoustic feature contrast (\texttt{Exp 3.4}).
+  \item Connect learned language directly to live dialogue and evaluate real human \texttt{.wav} audio and naturalistic 720p video streams.
+  \item Scale evaluation to multi-day continuous runs on larger corpora (\texttt{BabyLM 10M}) and 3D physical environments.
+\end{itemize}
+\end{calloutbox}
+
+\section{Embedded Datasets \& File Verification}
+All 22 CSV and JSON datasets backing Release 6.0 are embedded inside this PDF (\texttt{pdfdetach -saveall PUBLIC\_RELEASE\_6\_ANNOUNCEMENT.pdf}) and listed in \path{checksums.sha256} (38 files, 0 IP leaks across 25 public files).
+
+\begin{table}[H]
+\centering
+\scriptsize\sffamily
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{3.2pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{9.0cm} c X}
+\toprule
+\textbf{\color{brandnavy}Embedded Path in Repository} & \textbf{\color{brandnavy}Rows} & \textbf{\color{brandnavy}Description} \\
+\midrule
+\path{benchmark_data/dataset_manifest_r6.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track1_exp1_1_continuity.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track1_exp1_2_continual_memory.csv} & 23 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track1_exp1_3_scope_boundary.csv} & 4 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track2_exp2_1_epistemic_defense.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track2_exp2_2_counterfactual_isolation.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track2_exp2_3_causal_agency.csv} & 2 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track3_exp3_1_acuity_noise.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track3_exp3_2_physical_voe.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track3_exp3_3_visual_sally_anne.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track3_exp3_4_auditory_snr_cocktail.csv} & 6 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track3_exp3_5_motor_forcefield.csv} & 10 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track3_exp3_5_vision_sweeps.csv} & 16 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track4_exp4_1_constructed_languages.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track4_exp4_2_kirby_dyad.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track4_exp4_3_babylm_bpc_curve.csv} & 6 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track4_exp4_4_gutenberg_books.csv} & 6 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track5_exp5_1_compression_curve.csv} & 25 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track5_exp5_1_endurance_compression.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track5_exp5_2_lesion_matrix.csv} & 8 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track5_exp5_3_hardware_economics.csv} & 13 & Release 6.0 benchmark CSV. \\
+\path{release6_public_traces.json} & --- & Verbatim fair-play LLM prompts, sample traces, VRAM hygiene \& scaling projection. \\
+\bottomrule
+\end{tabularx}
+\caption{Release 6.0 CSV and JSON datasets embedded in this PDF.}
+\label{tab:attachments}
+\end{table}
+
+\section*{References}
+\scriptsize
+\begin{enumerate}[leftmargin=1.5em, itemsep=0pt, topsep=1pt, parsep=0pt]
+  \item Baillargeon, R. (1987). Object permanence in 3.5- and 4.5-month-old infants. \textit{Developmental Psychology}, 23(5), 655--664.
+  \item Baron-Cohen, S., Leslie, A. M., \& Frith, U. (1985). Does the autistic child have a ``theory of mind''? \textit{Cognition}, 21(1), 37--46.
+  \item Fries, P. (2015). Rhythms for cognition: communication through coherence. \textit{Neuron}, 88(1), 220--235.
+  \item Friston, K., et al. (2017). Active inference: a process theory. \textit{Neural Computation}, 29(1), 1--49.
+  \item Holm, S. (1979). A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics}, 6(2), 65--70.
+  \item Kirby, S., Tamariz, M., Cornish, H., \& Smith, K. (2015). Compression and communication in the cultural evolution of linguistic structure. \textit{Cognition}, 141, 87--102.
+  \item Pearl, J. (2009). \textit{Causality: Models, Reasoning, and Inference} (2nd ed.). Cambridge University Press.
+  \item Shadmehr, R., \& Mussa-Ivaldi, F. A. (1994). Adaptive representation of dynamics during learning of a motor task. \textit{Journal of Neuroscience}, 14(5), 3208--3224.
+  \item Vogelsang, L., et al. (2018). Potential downside of high initial visual acuity. \textit{PNAS}, 115(44), 11333--11338.
+\end{enumerate}
+
+\vspace{0.2em}
+\noindent{\color{bordergray}\hrule height 0.5pt}
+\vspace{0.1em}
+\noindent{\footnotesize\textsf{\color{gray}Release 6.0 archived on December 21, 2026 by earthoslab. Benchmark datasets and telemetry logs are included for independent inspection; earthos core architecture remains proprietary to earthoslab.}}
+
+\end{document}

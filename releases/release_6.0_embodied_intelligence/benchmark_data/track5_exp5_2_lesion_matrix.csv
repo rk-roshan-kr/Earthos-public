@@ -1,0 +1,9 @@
+subsystem,target_metric,higher_is_better,intact_mean,lesion_mean,paired_delta,ci95_low,ci95_high,cohens_dz,seed_consistency,p_raw,p_holm_adj,significant
+Cross-modal attention bottleneck,Binaural orient gaze x,True,0.7381,0.5,0.2381,0.2381,0.2381,inf (zero_var),5/5,0.0001,0.0008,True
+Phase-locked audiovisual binding,Cross-modal binding gain,True,0.3093,0.0,0.3093,0.3091,0.3094,887.121,5/5,0.0001,0.0008,True
+Reafferent self-echo cancellation,Self-echo suppression ratio,True,0.9095,0.0,0.9095,0.9062,0.9123,124.89,5/5,0.0001,0.0008,True
+Top-down auditory expectation,0 dB speech cosine similarity,True,0.9974,0.9293,0.0681,0.036,0.1089,0.777,5/5,0.0001,0.0008,True
+Compositional motor primitives,Unseen glyph trace error,False,0.0115,0.0194,0.0079,0.0067,0.0088,3.134,5/5,0.0001,0.0008,True
+Perspective-separated belief tracking,False-belief divergence,True,0.6523,0.0,0.6523,0.5536,0.7588,2.662,5/5,0.0001,0.0008,True
+Circadian sleep consolidation,Held-out story surprisal (bpt),False,8.0321,8.1154,0.0833,0.0731,0.0939,1.917,5/5,0.0001,0.0008,True
+Smooth visual pursuit,Moving target pursuit ticks,True,7.0,0.0,7.0,7.0,7.0,inf (zero_var),5/5,0.0001,0.0008,True

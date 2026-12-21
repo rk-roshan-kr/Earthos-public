@@ -1,0 +1,6 @@
+blind_seed,n_nights,raw_stream_mb,persistent_state_mb,compression_ratio,memory_slope_mb_per_gb,intact_retention,sleep_deprived_retention,white_noise_retention,homeostasis_q_off_mean,save_load_max_diff
+96503,50,3261.82,14.6443,222.74,2.1333,1.0,0.75,0.0,0.0231,0.0
+626909,50,3219.87,14.4289,223.15,1.8903,1.0,0.75,0.0,0.0231,0.0
+78812,50,3346.28,15.1592,220.74,2.251,1.0,0.75,0.0,0.0232,0.0
+942740,50,3240.8,13.8239,234.43,1.8644,1.0,0.75,0.0,0.0232,0.0
+927499,50,3156.37,14.1669,222.8,1.785,1.0,0.75,0.0,0.0231,0.0

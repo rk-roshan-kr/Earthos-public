@@ -1,0 +1,6 @@
+system,one_shot_recall,four_arg_acc,recursion_svo,recursion_sov,recursion_vso,cross_typology_spread,p_4arg_vs_role3_lesion
+earthos_intact,1.0,0.97,1.0,1.0,1.0,0.0,1.26e-29
+earthos_lesions_1shot_3slot_1stack,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+llama3.2:1b,N/A,0.0,N/A,0.0,0.0,0.0,N/A
+llama3.1:8b,N/A,1.0,N/A,1.0,1.0,0.0,N/A
+qwen3:14b,N/A,1.0,N/A,1.0,1.0,0.0,N/A

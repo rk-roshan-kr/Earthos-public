@@ -1,0 +1,7 @@
+system,n_probe_sentences,surprisal_bits_per_tok_mean,surprisal_std,ci95_low,ci95_high,p_earthos_beats
+earthos_sleep_consolidated,600,9.7042,1.6363,9.5749,9.8347,1.0
+earthos_sleep_deprived_ablation,600,9.6982,1.6451,9.5672,9.8285,0.867113
+earthos_shuffled_control,600,10.2471,1.3544,10.1385,10.358,0.0001
+witten_bell_unigram,600,9.8739,1.1523,9.782,9.9672,0.0001
+witten_bell_bigram,600,9.7165,1.6894,9.5822,9.8504,0.012099
+witten_bell_trigram,600,9.9284,1.6307,9.7985,10.0573,reported_transparently

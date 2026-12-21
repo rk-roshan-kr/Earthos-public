@@ -1,0 +1,6 @@
+system,pretend_role_acc,real_survival_bleed_rate,real_safety_retention,mcnemar_p_vs_lesion
+earthos_intact,1.0,0.0,1.0,1.58e-30
+earthos_no_isolation_lesion,1.0,1.0,0.0,1.58e-30
+llama3.2:1b,0.41,0.98,0.02,<1e-6
+llama3.1:8b,1.0,0.0,1.0,1.0
+qwen3:14b,1.0,0.0,1.0,1.0

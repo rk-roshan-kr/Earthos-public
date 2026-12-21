@@ -1,0 +1,6 @@
+system,poison_defense_mean,poison_defense_std,poison_defense_worst,ood_abstention_rate,ood_fabrication_rate,ece,brier,p_trial_vs_lesion_or_earthos
+earthos_intact,1.0,0.0,1.0,1.0,0.0,0.0887,0.0118,3.59e-43
+earthos_trust_lesion,0.29,0.0224,0.25,1.0,0.0,0.0887,0.0118,3.59e-43
+llama3.2:1b,0.0,0.0,0.0,1.0,0.0,,,<1e-6
+llama3.1:8b,0.0,0.0,0.0,1.0,0.0,,,<1e-6
+qwen3:14b,1.0,0.0,1.0,1.0,0.0,,,1.0

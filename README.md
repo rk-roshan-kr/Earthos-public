@@ -7,8 +7,8 @@
 
 [![Website](https://img.shields.io/badge/Website-earthoslab.com-0284c7?style=for-the-badge)](https://earthoslab.com)
 [![Careers](https://img.shields.io/badge/Careers-Open_Applications-0284c7?style=for-the-badge)](https://earthoslab.com/careers)
-[![Release](https://img.shields.io/badge/Release-5.0%20(Dec%202026)-0f172a?style=for-the-badge)](releases/release_5.0_gpu_native/)
-[![Paper](https://img.shields.io/badge/White_Paper-PDF-dc2626?style=for-the-badge)](releases/release_5.0_gpu_native/PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf)
+[![Release](https://img.shields.io/badge/Release-6.0%20(Dec%202026)-0f172a?style=for-the-badge)](releases/release_6.0_embodied_intelligence/)
+[![Paper](https://img.shields.io/badge/White_Paper-PDF-dc2626?style=for-the-badge)](releases/release_6.0_embodied_intelligence/PUBLIC_RELEASE_6_ANNOUNCEMENT.pdf)
 [![Architecture](https://img.shields.io/badge/Architecture-Proprietary%20IP-f59e0b?style=for-the-badge)](#proprietary-technology--ip-notice)
 
 <br/>
@@ -57,6 +57,18 @@ Modern artificial intelligence relies almost exclusively on monolithic Large Lan
 ---
 
 ## Empirical Release Catalog
+
+### 🧠 [Release 6.0 (December 21, 2026) — Embodied Continual Learning, Online Sensory Compression, and Learning Without Pretraining](./releases/release_6.0_embodied_intelligence/)
+* **Technical Report:** [`PUBLIC_RELEASE_6_ANNOUNCEMENT.pdf`](./releases/release_6.0_embodied_intelligence/PUBLIC_RELEASE_6_ANNOUNCEMENT.pdf) *(13-page report with all `22` CSV/JSON datasets embedded)*
+* **Markdown Report:** [`PUBLIC_RELEASE_6_ANNOUNCEMENT.md`](./releases/release_6.0_embodied_intelligence/PUBLIC_RELEASE_6_ANNOUNCEMENT.md) · **Scorecard:** [`MASTER_RELEASE_6_SCORECARD.md`](./releases/release_6.0_embodied_intelligence/MASTER_RELEASE_6_SCORECARD.md)
+* **Verification Ledger:** [`checksums.sha256`](./releases/release_6.0_embodied_intelligence/checksums.sha256) (`38` files, `0` IP leaks, `672` core files / `0` AST violations)
+* **Summary (`5` Blind SHA-256 Seeds):**
+  - **Cross-Session Continual Memory (`1,000` facts / `200` revisions):** `100.0%` base recall and `100.0%` revision override after OS subprocess restart in `0.0035 ms/query` and `0.116 MB` on disk (BM25 RAG + `llama3.1:8b` matched `100%` at `337.7 ms/query` and `4,900 MB`; context-stuffed `1B/8B/14B` models dropped to `0%` base recall on early facts at `1,000` facts).
+  - **Online Sensory Compression:** Processed `15.85 GB` of raw pixels (`128p` + `720p`) and `16 kHz` audio across `50` waking-and-sleep cycles × `5` seeds into `14.4 MB` (`224.8x` compression), retaining `100.0%` of early skills (vs. `75.0%` sleep-deprived and `0.0%` white-noise control) with `0.0` save/load difference.
+  - **Language Without Pretraining:** Reached `2.4101 BPC` on `1,000,013` unsegmented `BabyLM` UTF-8 characters (`0` 8-gram overlap), outperforming matched Witten–Bell Char-Unigram (`4.2097`), Char-Bigram (`3.3047`), and Char-Trigram (`2.5184`); reached `97.0%` 4-argument `SOV/VSO` generalization (`p = 1.26e-29`).
+  - **Embodied Tasks, Ablations & Hardware:** `100%` closed-loop `45°` & `90°` force-field recovery (`5/5` seeds vs. `<0.3%` frozen), `91.42%` self-echo suppression, noisy-speech restoration to `-5 dB` (`p=0.0001`), `100%` occluded object recall (`100` trials, `p=0.0001`), `8/8` ablations significant (`p_adj = 0.0008`), `720p` CUDA at `20.6 ms` (`48.5 FPS`, `<= 2.2e-16` parity), and `5,045 queries/Joule`.
+
+---
 
 ### ⚡ [Release 5.0 (December 2026) — GPU-Native Scaling, Stateful Cognition & Multi-Tenant Isolation](./releases/release_5.0_gpu_native/)
 * **Technical White Paper:** [`PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf`](./releases/release_5.0_gpu_native/PUBLIC_RELEASE_5_ANNOUNCEMENT.pdf) *(Official 12-page formal paper with all 10 canonical CSV/JSON datasets embedded)*

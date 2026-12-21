@@ -1,0 +1,6 @@
+blind_seed,vis_acuity_start,vis_acuity_end,vis_gain,aud_acuity_start,aud_acuity_end,aud_gain,monotone,white_noise_vis_drift,white_noise_aud_drift,white_noise_spurious_objects
+96503,0.15,0.4976,0.3476,0.2,0.6967,0.4967,True,0.0,0.0,0
+626909,0.15,0.4747,0.3247,0.2,0.6797,0.4797,True,0.0,0.0,0
+78812,0.15,0.5059,0.3559,0.2,0.7043,0.5043,True,0.0,0.0,0
+942740,0.15,0.466,0.316,0.2,0.7,0.5,True,0.0,0.0,0
+927499,0.15,0.5585,0.4085,0.2,0.6972,0.4972,True,0.0,0.0005322169850432434,0
