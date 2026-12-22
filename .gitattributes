@@ -1,0 +1,13 @@
+# Enforce byte-identical LF line endings across OSes so sha256sum -c checksums.sha256 matches on Linux & Windows clones
+*.csv text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.sha256 text eol=lf
+*.py text eol=lf
+*.cff text eol=lf
+*.txt text eol=lf
+
+*.pdf binary
+*.png binary
+*.jpg binary

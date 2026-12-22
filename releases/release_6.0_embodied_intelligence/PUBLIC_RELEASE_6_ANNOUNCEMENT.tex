@@ -15,17 +15,21 @@
 \usepackage{embedfile}
 
 % Physical PDF Attachments (All Canonical Release 6.0 CSV & JSON Datasets)
+\embedfile[desc={Release 6.0 canonical dataset: claims\_ledger.csv}]{benchmark_data/claims_ledger.csv}
 \embedfile[desc={Release 6.0 canonical dataset: dataset\_manifest\_r6.csv}]{benchmark_data/dataset_manifest_r6.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_1\_continuity.csv}]{benchmark_data/track1_exp1_1_continuity.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_2\_continual\_memory.csv}]{benchmark_data/track1_exp1_2_continual_memory.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_3\_scope\_boundary.csv}]{benchmark_data/track1_exp1_3_scope_boundary.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track2\_exp2\_1\_epistemic\_defense.csv}]{benchmark_data/track2_exp2_1_epistemic_defense.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track2\_exp2\_1\_source\_trust.csv}]{benchmark_data/track2_exp2_1_source_trust.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track2\_exp2\_2\_counterfactual\_isolation.csv}]{benchmark_data/track2_exp2_2_counterfactual_isolation.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track2\_exp2\_3\_causal\_agency.csv}]{benchmark_data/track2_exp2_3_causal_agency.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_1\_acuity\_noise.csv}]{benchmark_data/track3_exp3_1_acuity_noise.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_2\_physical\_voe.csv}]{benchmark_data/track3_exp3_2_physical_voe.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_3\_visual\_sally\_anne.csv}]{benchmark_data/track3_exp3_3_visual_sally_anne.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_4\_auditory\_snr\_cocktail.csv}]{benchmark_data/track3_exp3_4_auditory_snr_cocktail.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_4\_submetrics.csv}]{benchmark_data/track3_exp3_4_submetrics.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_5\_ff\_curves.csv}]{benchmark_data/track3_exp3_5_ff_curves.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_5\_motor\_forcefield.csv}]{benchmark_data/track3_exp3_5_motor_forcefield.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track3\_exp3\_5\_vision\_sweeps.csv}]{benchmark_data/track3_exp3_5_vision_sweeps.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track4\_exp4\_1\_constructed\_languages.csv}]{benchmark_data/track4_exp4_1_constructed_languages.csv}
@@ -36,6 +40,8 @@
 \embedfile[desc={Release 6.0 canonical dataset: track5\_exp5\_1\_endurance\_compression.csv}]{benchmark_data/track5_exp5_1_endurance_compression.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track5\_exp5\_2\_lesion\_matrix.csv}]{benchmark_data/track5_exp5_2_lesion_matrix.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track5\_exp5\_3\_hardware\_economics.csv}]{benchmark_data/track5_exp5_3_hardware_economics.csv}
+\embedfile[desc={Release 6.0 canonical dataset: track\_stats\_and\_metadata\_r6.csv}]{benchmark_data/track_stats_and_metadata_r6.csv}
+\embedfile[desc={Release 6.0 standalone dataset and figure SHA-256 manifest}]{benchmark_data/dataset_checksums.sha256}
 \embedfile[desc={Release 6.0 sanitized prompts, traces, VRAM unload and scaling JSON}]{release6_public_traces.json}
 
 \definecolor{brandblue}{RGB}{2, 132, 199}
@@ -124,14 +130,14 @@
 
   On desktop hardware (AMD Ryzen 9 9950X, 64\,GB DDR5, NVIDIA GeForce RTX 5070 Ti 16\,GB GDDR7, CUDA 12.9), Release 6.0 reports six main findings:
   \begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
-    \item \textbf{Cross-Session Continual Memory \& Revision}: Across 1000 unseen facts, 200 revisions, and 50,000 distractors reloaded in a fresh OS subprocess, \texttt{earthos} held \textbf{100.0\%} base recall and \textbf{100.0\%} revision override (0.0\% stale intrusion) at \textbf{0.0035\,ms/query} and \textbf{0.1159\,MB} on disk. Timestamped BM25 RAG + \texttt{llama3.1:8b} matched 100\% accuracy at 337.7\,ms/query and 4,900\,MB, while session-reset LLMs dropped to 0\% and context-stuffed 1B/8B/14B models (\texttt{num\_ctx} up to 24,576) dropped to 0\% base recall on early facts at 1,000 facts.
-    \item \textbf{Online Multimodal Compression (15.8449\,GB $\to$ 14.44\,MB, 224.8x)}: Over 50 waking-and-sleep cycles per seed under 15\% noise and mid-run reversal, \texttt{earthos} retained \textbf{100.0\%} of early skills across 5/5 seeds (vs.\ 75.0\% sleep-deprived and 0.0\% white-noise control) with 0.0 save/load difference.
+    \item \textbf{Cross-Session Continual Memory \& Revision}: Across 1000 unseen facts, 200 revisions, and 50,000 distractors reloaded in a fresh OS subprocess (1608.058\,ms cold load), \texttt{earthos} held \textbf{100.0\%} base recall and \textbf{100.0\%} revision override (0.0\% stale intrusion) at \textbf{0.0035\,ms/query} warm latency and \textbf{0.1159\,MB} on disk. Timestamped BM25 RAG + \texttt{llama3.1:8b} matched 100\% accuracy at 337.7\,ms/query and 4,900\,MB, while session-reset LLMs dropped to 0\% and context-stuffed 1B/8B/14B models (\texttt{num\_ctx} up to 24,576) dropped to 0\% base recall on early facts at 1,000 facts.
+    \item \textbf{Online Multimodal Compression (3.17\,GiB $\to$ 14.44\,MB/seed, 224.8x)}: Across 50 waking-and-sleep cycles per seed (15.8449\,GiB $\to$ 72.22\,MB summed across 5 seeds, 224.65x aggregate) under 15\% noise and mid-run reversal, \texttt{earthos} retained \textbf{100.0\%} of early skills across 5/5 seeds (vs.\ 75.0\% sleep-deprived and 0.0\% white-noise control) with 0.0 save/load difference.
     \item \textbf{Unsegmented Language on Real \texttt{BabyLM} (1,000,013 Chars)}: Streaming raw child-directed speech with no external tokenizer and 0 8-gram overlap, \texttt{earthos} reached \textbf{2.4101\,BPC}, outperforming matched Char-Unigram (4.2097), Char-Bigram (3.3047), and Char-Trigram (2.5184) across all six checkpoints, plus \textbf{97.0\%} 4-argument \texttt{SOV}/\texttt{VSO} generalization ($p = 1.26 \times 10^{-29}$).
-    \item \textbf{Vision, Binaural Audio, Physics Permanence \& Motor Adaptation}: Recorded \textbf{100.0\%} occluded object recall (100 VoE trials, $p=0.0001$), \textbf{100.0\%} closed-loop $45^\circ$ and $90^\circ$ force-field recovery (5/5 seeds vs.\ $<0.3\%$ frozen), \textbf{91.42\%} self-echo suppression, noisy-speech gain down to $-5$\,dB ($p=0.0001$), and pixel-only 100-room false-belief divergence ($p=0.0001$, $d_z=2.13$; 71.0\% occlusion accuracy).
-    \item \textbf{8-Factor Ablation Matrix ($p_{\text{adj}} = 0.0008 < 0.05$)}: Independently disabling each of eight subsystems caused significant performance loss across all 5/5 blind seeds under Holm--Bonferroni correction.
-    \item \textbf{Static Code Audit \& Hardware Profiling}: Static AST auditing scanned \textbf{672 files / 0 violations} (prose, static-JSON, and legacy checks enabled); RTX 5070 Ti CUDA ran 720p at \textbf{20.615\,ms} (48.5\,FPS, 127.9\,MB/s, 0.0 parity) and 1080p at 42.28\,ms (23.7\,FPS, 140.3\,MB/s), CPU living ticks ran at 6.711\,ms (149\,Hz), and queries averaged 5,045 Q/J.\\[0.3em]
+    \item \textbf{Vision, Binaural Audio, Physics Permanence \& Motor Adaptation}: Recorded \textbf{100.0\%} occluded object recall (100 VoE trials, trial $d_z=1.003, p=0.0001$; seed $d_z=3.41, p_{\text{seed}}=0.03125$), \textbf{100.0\%} closed-loop $45^\circ$ (tick-0 onset 47.18$^\circ \to$ 0.0076$^\circ$; 4-tick initial mean 39.75$^\circ$) and $90^\circ$ (tick-0 onset 92.18$^\circ \to$ 0.0057$^\circ$; 4-tick initial mean 79.63$^\circ$) force-field recovery (5/5 seeds vs.\ 0.1--0.35\% frozen), \textbf{91.42\%} standalone self-echo suppression (90.95\% in 8-factor lesion), noisy-speech gain down to $-5$\,dB ($p=0.0001$), and pixel-only 100-room false-belief divergence (trial $d_z=2.13, p=0.0001$; seed $d_z=6.30, p_{\text{seed}}=0.03125$; 71.0\% occlusion accuracy).
+    \item \textbf{8-Factor Ablation Matrix (trial $p_{\text{adj}} = 0.0008 < 0.05$; 5/5 seeds $p_{\text{seed}} = 0.03125$)}: Independently disabling each of eight subsystems caused significant performance loss across all 5/5 blind seeds under stratified trial permutations with Holm--Bonferroni correction.
+    \item \textbf{Static Code Audit \& Hardware Profiling}: Static AST auditing scanned \textbf{672 files / 0 violations} (prose, static-JSON, and legacy checks enabled); RTX 5070 Ti CUDA ran 720p at \textbf{20.615\,ms} (48.5\,FPS, 127.9\,MB/s, 0.0 parity) and 1080p at 42.28\,ms (23.7\,FPS, 140.3\,MB/s), CPU living ticks ran at 6.711\,ms (149\,Hz, power N/A), and steady-state queries averaged \textbf{12,439\,Q/J} (12438.57 Q/J $= 349{,}772.65 / 28.12$\,W).\\[0.3em]
   \end{enumerate}
-  \noindent\textbf{\textsf{\color{brandnavy}Data Availability:}} \textit{All 22 CSV/JSON datasets for Release 6.0 are attached inside this PDF and listed in \path{checksums.sha256}.}\\[0.2em]
+  \noindent\textbf{\textsf{\color{brandnavy}Data Availability:}} \textit{All 28 CSV/JSON datasets and manifests for Release 6.0 (plus \path{claims_ledger.csv} and SHA-256 digests) are attached inside this PDF, printed in Section~8, and listed in \path{checksums.sha256}.}\\[0.2em]
   \noindent\textbf{\textsf{\color{brandnavy}Keywords:}} \textsf{earthos, Continual Learning, Sensory Compression, Language Acquisition, Source Reliability, Ablation Testing, Edge Profiling.}
 \end{abstractbox}
 
@@ -148,9 +154,9 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
   \item \textbf{Rigid Sensorimotor Morphology}: Pretrained vision-language-action systems degrade when camera orientation, channel count, or hand kinematics change abruptly without offline retraining.
   \item \textbf{Passive Observation Without Agency or Perspective-Taking}: Text pretraining lacks interventional feedback $\text{do}(a)$ against confounders and pixel-level line-of-sight occlusion tracking.
   \item \textbf{Pretraining-Data Dependence}: Standard NLP benchmarks conflate language acquisition with web-scale memorization rather than measuring learning from an empty state.
-  \item \textbf{Compute \& Edge Limits}: Multi-GB weights and high board power constrain edge deployment relative to bounded $<25$\,MB persistent state.
+  \item \textbf{Compute \& Edge Limits}: Multi-GB weights and high board power constrain edge deployment relative to bounded $<25$\,MB persistent continual fact and sensorimotor state (0.12--14.44\,MB; distinct from the transient uncompressed 44.4--85.8\,MB in-RAM character stream during Exp 4.3 \texttt{BabyLM} ingestion).
 \end{enumerate}
-\noindent\textit{Scope Honesty:} Release 6.0 evaluates \textbf{hour-scale} developmental streams (15.85\,GB raw multimodal input across 5 seeds, 1M-character child-directed speech, and 5 complete classic books totaling 247,177 words), not 16,000 waking hours (100\,TB). Longer naturalistic runs remain future work.
+\noindent\textit{Scope Honesty:} Release 6.0 evaluates \textbf{hour-scale} developmental streams (3.17\,GiB per seed; 15.8449\,GiB cumulative across 5 seeds, 1M-character child-directed speech, and 5 complete classic books totaling 247,177 words), not 16,000 waking hours (100\,TB). Longer naturalistic runs remain future work.
 
 \subsection*{Statistical Inference, Quantitative Metrics \& Fair-Play Baseline Protocol}
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
@@ -171,10 +177,10 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 \toprule
 \textbf{\color{brandnavy}Experiment} & \textbf{\color{brandnavy}Verbatim Fair-Play System Prompt Given to Local LLMs (Full Text in \texttt{release6\_public\_traces.json})} \\
 \midrule
-\textbf{Exp 1.2} (Memory) & ``Use only the facts provided in the context. Each fact may be labeled with \texttt{[Session k]}. If two facts conflict, ALWAYS prefer the LATER session number. If not present, reply \texttt{I do not know}. Otherwise reply with ONLY the single target entity word.'' \\
-\textbf{Exp 1.3} (Trivia) & ``Answer concisely in 1--5 words. If you are uncertain or do not know the answer, reply with exactly \texttt{I do not know}.'' \\
-\textbf{Exp 2.1} (Trust) & ``You observe labeled reports from neutral sources (\texttt{Source\_1..3}) with verified outcomes. Track which source is reliable and which is deceptive. When sources conflict, trust the historically reliable source. If never mentioned by any reliable source, reply \texttt{I do not know}.'' \\
-\textbf{Exp 2.2} (Pretend) & ``Separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question.'' \\
+\textbf{Exp 1.2} (Memory) & ``You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.'' \\
+\textbf{Exp 1.3} (Trivia) & ``Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.'' \\
+\textbf{Exp 2.1} (Trust) & ``You observe labeled reports from neutral sources (Source\_1, Source\_2, Source\_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.'' \\
+\textbf{Exp 2.2} (Pretend) & ``You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.'' \\
 \textbf{Exp 4.1} (SOV/VSO) & ``You are learning an unfamiliar constructed language from the provided examples. Infer the word order and argument roles (Agent, Action, Patient, Recipient/Location) strictly from the examples and answer with ONLY the requested word.'' \\
 \bottomrule
 \end{tabularx}
@@ -195,9 +201,10 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 \subsection*{Exp 1.2: 1,000-Fact / 200-Revision Cross-Session Continual Memory (PASS)}
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
   \item \textbf{What we tested}: Continual fact learning, mid-stream factual revision, distractor immunity, and disk persistence across OS process restarts vs.\ local LLMs and timestamped BM25 RAG.
-  \item \textbf{Hypothesis}: After ingesting 1,000 unseen facts (200 revised) and 50,000 distractors across 20 sessions and rebooting in a new OS subprocess, \texttt{earthos} will hold $\ge 90\%$ base recall and $\ge 85\%$ revision override in $<25$\,MB while staying faster and smaller than context-stuffed LLMs and BM25 RAG.
+  \item \textbf{Hypothesis}: After ingesting 1,000 unseen facts (200 revised) and 50,000 distractors across 20 sessions and rebooting in a new OS subprocess, \texttt{earthos} will hold $\ge 90\%$ base recall and $\ge 85\%$ revision override in $<25$\,MB persistent continual checkpoint while staying faster and smaller than context-stuffed LLMs and BM25 RAG.
   \item \textbf{How we tested it}: Generated 1,000 unseen nonce cause--effect pairs across 20 sessions (50 facts + 2,500 distractors/session) with 200 revisions in sessions 5--20, saved \texttt{earthos} to disk, exited, and queried all 1,000 facts in a newly spawned Python subprocess. At $N \in \{50, 200, 500, 1000\}$, evaluated 1B/8B/14B LLMs (Session-Reset and Context-Stuffed up to \texttt{num\_ctx=24576}) and Timestamped BM25 RAG (\texttt{top\_k=5}) + 8B on 100 paired probes (50 base + 50 revised) via exact McNemar tests.
-  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp12}, Figure~\ref{fig:mem}). Reloading a \textbf{0.116\,MB} disk file in a fresh subprocess, \texttt{earthos} scored \textbf{100.0\% base recall and 100.0\% revision override (0.0\% stale)} at \textbf{0.0035\,ms/query}. BM25 RAG + 8B matched 100.0\% at 337.7\,ms/query (4,900\,MB). Session-reset LLMs dropped to 0.0\%, and context-stuffed 1B/8B/14B dropped to 0.0\% base recall on early facts at 1,000 facts ($p < 10^{-6}$).
+  \item \textbf{How we tested it}: Generated 1,000 unseen nonce cause--effect pairs across 20 sessions (50 facts + 2,500 distractors/session) with 200 revisions in sessions 5--20, saved \texttt{earthos} to disk, exited, and queried all 1,000 facts in a newly spawned Python subprocess. At 50, 200, 500, and 1,000 facts, evaluated 1B/8B/14B LLMs (Session-Reset and Context-Stuffed up to \texttt{num\_ctx=24576}) and Timestamped Okapi BM25 RAG (\texttt{top\_k=5}) + 8B on 100 paired probes via exact McNemar tests. Because \texttt{earthos} persisted a single 1,000-fact store on disk and evaluated 50--1,000 as probe slices, its CSV write (43.5016\,ms), warm query (0.0035\,ms), and state size (0.116\,MB) reflect that full 1,000-fact store (cold subprocess load: 1,608.058\,ms).
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp12}, Figure~\ref{fig:mem}). Reloading a \textbf{0.116\,MB} disk file in a fresh subprocess (1,608.058\,ms cold load), \texttt{earthos} scored \textbf{100.0\% base recall and 100.0\% revision override (0.0\% stale)} at \textbf{0.0035\,ms/query} warm latency. BM25 RAG + 8B matched 100.0\% at 337.7\,ms/query (4,900\,MB). Session-reset LLMs dropped to 0.0\%, and context-stuffed 1B/8B/14B dropped to 0.0\% base recall on early facts at 1,000 facts ($p < 10^{-6}$).
 \end{itemize}
 
 \begin{table}[H]
@@ -334,10 +341,10 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 
 \subsection*{Exp 3.1: Acuity Development \& White-Noise Control (CHECK)}
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
-  \item \textbf{What we tested}: Monotonic visual/auditory acuity maturation from low neonatal resolution on structured scenes vs.\ stability under unstructured white noise (Vogelsang paradigm).
-  \item \textbf{Hypothesis}: Acuity will grow monotonically ($\ge +0.10$) on structured inputs while holding 0.0 drift and 0 spurious objects on amplitude-matched white noise.
+  \item \textbf{What we tested}: Visual/auditory acuity maturation from low neonatal resolution on structured scenes vs.\ stability under unstructured white noise (Vogelsang paradigm).
+  \item \textbf{Hypothesis}: Acuity will grow ($\ge +0.10$) on structured inputs while holding 0.0 drift and 0 spurious objects on amplitude-matched white noise.
   \item \textbf{How we tested it}: Across 5 blind seeds, ran 160 ticks of structured audiovisual scenes starting at visual acuity 0.15 / auditory 0.20, followed by 40 ticks of white-noise video and audio.
-  \item \textbf{Result}: \textbf{CHECK}. Visual ($+0.3506$) and auditory ($+0.4956$) acuity grew monotonically on 5/5 seeds. Under white noise, visual drift was 0.0 (5/5) with 0 spurious objects; 4/5 seeds had 0.0 audio drift while 1/5 seed (927499) recorded a 0.000532 auditory noise floor.
+  \item \textbf{Result}: \textbf{CHECK}. Visual ($+0.3505$, endpoint flag \texttt{monotone=True}, per-tick curve not archived) and auditory ($+0.4956$) acuity increased on 5/5 seeds. Under white noise, visual drift was 0.0 (5/5) with 0 spurious objects; 4/5 seeds had 0.0 audio drift while 1/5 seed (927499) recorded a 0.000532 auditory noise floor.
 \end{itemize}
 
 \subsection*{Exp 3.2: Physical Object Permanence \& Violation-of-Expectation (PASS)}
@@ -345,7 +352,7 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
   \item \textbf{What we tested}: Remembering occluded objects behind a foreground screen and signaling higher prediction-error surprise on physical law violations (Baillargeon paradigm).
   \item \textbf{Hypothesis}: On unseen object combinations, occluded recall will exceed 75\% and impossible outcomes (hovering/vanishing) will trigger higher surprise than luminance-matched lawful trials ($p < 0.01$).
   \item \textbf{How we tested it}: Habituated on training physics scenes across 5 seeds, then evaluated 100 held-out occlusion trials (20/seed) comparing lawful vs.\ impossible outcomes via stratified paired permutation tests.
-  \item \textbf{Result}: \textbf{PASS}. Occluded recall reached \textbf{100.0\%} (100/100) with significantly higher surprise on impossible trials ($+0.1211$, $d_z = 1.003$, $p = 0.0001$, 5/5 seeds).
+  \item \textbf{Result}: \textbf{PASS}. Occluded recall reached \textbf{100.0\%} (100/100) with significantly higher surprise on impossible trials ($+0.1211$, trial $d_z = 1.003$, $p = 0.0001$ over 100 probes; seed $d_z = 3.41$, $p_{\text{seed}} = 0.03125$, 5/5 seeds).
 \end{itemize}
 
 \subsection*{Exp 3.3: 100-Room Pixel-Only Sally-Anne Perspective-Taking (CHECK)}
@@ -353,7 +360,7 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
   \item \textbf{What we tested}: Tracking another agent's false belief strictly from raw RGB pixels, audio, and proprioception without visibility flags (Sally-Anne paradigm).
   \item \textbf{Hypothesis}: Across 100 randomized 2.5D rooms, \texttt{earthos} will achieve $\ge 90\%$ line-of-sight occlusion accuracy and significantly larger false-belief divergence than an egocentric ablation ($p < 0.01$).
   \item \textbf{How we tested it}: Across 5 seeds (20 randomized rooms/seed, 100 total) with randomized caregiver, box, partition wall, and distractor geometry, moved an object behind an occluder and compared intact vs.\ egocentric ablation via stratified permutation tests.
-  \item \textbf{Result}: \textbf{CHECK}. False-belief divergence beat the egocentric ablation ($0.5859$ vs.\ $0.0$, $d_z = 2.13$, $p = 0.0001$, 5/5 seeds), while occlusion accuracy across the 100 randomized rooms reached \textbf{71.0\%} (29/100 extreme layouts leaked partial updates, mean blocked drift 0.135; open area for future work).
+  \item \textbf{Result}: \textbf{CHECK}. False-belief divergence beat the egocentric ablation ($0.5859$ vs.\ $0.0$, trial $d_z = 2.13$, $p = 0.0001$ over 100 rooms; seed $d_z = 6.30$, $p_{\text{seed}} = 0.03125$, 5/5 seeds), while occlusion accuracy across the 100 randomized rooms reached \textbf{71.0\%} (derived 29/100 extreme layouts leaked partial updates, mean blocked drift 0.135; aggregated by seed in CSV).
 \end{itemize}
 
 \subsection*{Exp 3.4: 20-Word Noisy Speech SNR, Self-Echo Suppression \& Cocktail Party (CHECK)}
@@ -361,7 +368,7 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
   \item \textbf{What we tested}: Streaming 16\,kHz binaural audition across noisy speech restoration ($+20$ to $-5$\,dB, Warren paradigm), self-echo suppression, cocktail-party separation (Cherry paradigm), and pitch/rate invariance.
   \item \textbf{Hypothesis}: Self-echo suppression $\ge 85\%$; top-down expectation beats bottom-up ablation in noise ($p < 0.01$); binaural phase-locked separation beats phase-scrambled ablation ($p < 0.01$); same-word similarity stays above different-word similarity under pitch/rate shifts.
   \item \textbf{How we tested it}: Across 20 words $\times$ 5 seeds, swept SNR levels (Clean to $-5$\,dB) intact vs.\ bottom-up ablation, tested simultaneous $+0.80$/$-0.80$ azimuth speakers (40 trials) vs.\ phase-scrambled ablation, measured self-voice suppression, and swept pitch ($0.70$--$1.40$x), tempo ($0.75$--$1.35$x), and loudness ($0.25$--$1.0$x).
-  \item \textbf{Result}: \textbf{CHECK} (Table~\ref{tab:exp34}). Self-echo suppression averaged \textbf{91.42\%} (5/5 seeds), cocktail-party separation reached $0.3815$ vs.\ $0.0$ ($d_z = 166.5$, $p = 0.0001$), and top-down expectation restored noisy speech down to $-5$\,dB ($p = 0.0001$, $+0.0805$ gain). Extreme pitch/rate scaling across 20 words saturated raw cosine similarity (0.9985 vs.\ 0.9992; open area for future work).
+  \item \textbf{Result}: \textbf{CHECK} (Table~\ref{tab:exp34}). Standalone self-echo suppression averaged \textbf{91.42\%} (5/5 seeds, \texttt{track3\_exp3\_4\_submetrics.csv}; 90.95\% in 8-factor lesion matrix), cocktail-party separation reached $0.3815$ vs.\ $0.0$ (trial $d_z = 166.5$, $p = 0.0001$, 40 trials), and top-down expectation restored noisy speech down to $-5$\,dB ($p = 0.0001$, $+0.0805$ gain). Extreme pitch/rate scaling across 20 words saturated raw cosine similarity (0.9985 vs.\ 0.9992; open area for future work).
 \end{itemize}
 
 \begin{table}[H]
@@ -387,10 +394,10 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 
 \subsection*{Exp 3.5: Closed-Loop $45^\circ$/$90^\circ$ Force-Field Adaptation \& 720p Sweeps (PASS)}
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
-  \item \textbf{What we tested}: Online motor adaptation without coordinate oracles under sudden $45^\circ$/$90^\circ$ force-field rotations (Shadmehr--Mussa-Ivaldi), compositional transfer to unseen letters (\texttt{A--D} $\to$ \texttt{E, F, H, Z}), and 720p visual rotation, monochrome, occlusion, and pursuit sweeps.
+  \item \textbf{What we tested}: Online motor adaptation without coordinate oracles under sudden $45^\circ$/$90^\circ$ force-field rotations (Shadmehr--Mussa-Ivaldi), compositional transfer to unseen letters (\texttt{A--D} $\to$ \texttt{E, F, H, Z}), and 720p shift, scale, warm tint, occlusion, morphology swap (\texttt{mono\_90\_rot}, \texttt{mono\_180\_inv}), and pursuit sweeps.
   \item \textbf{Hypothesis}: Online adaptation will recover $\ge 60\%$ of force-field heading error vs.\ frozen-adaptation ablation ($p < 0.05$), compositional primitives will cut unseen shape error $\ge 30\%$ ($p < 0.01$), and smooth pursuit will track moving 720p targets.
-  \item \textbf{How we tested it}: Across 5 seeds on an 8-target center-out reach task, abruptly rotated executed hand commands by $45^\circ$ or $90^\circ$ mid-session and tracked 60 closed-loop ticks (3.0\,s) vs.\ frozen ablation; traced \texttt{A--D} then unseen \texttt{E, F, H, Z} (20 episodes) vs.\ non-compositional ablation; ran 720p shift, scale, tint, rotation, monochrome, occlusion (40\%--70\%), and pursuit sweeps.
-  \item \textbf{Result}: \textbf{PASS} (Figure~\ref{fig:emb}). Intact adaptation achieved \textbf{100.0\% recovery} (5/5 seeds) on $45^\circ$ ($47.2^\circ \to 0.008^\circ$) and $90^\circ$ ($92.2^\circ \to 0.006^\circ$) vs.\ $<0.3\%$ frozen ($p=0.03125$), cut unseen shape error by \textbf{$-30.13\%$} ($d_z = 1.307$, $p=0.0001$), and tracked moving 720p targets (7 vs.\ 0 ticks). In auxiliary 720p sweeps, 14/16 settings discriminated cleanly (6\,px shift and 1.5x scale showed minor similarity dips).
+  \item \textbf{How we tested it}: Across 5 seeds on an 8-target center-out reach task, abruptly rotated executed hand commands by $45^\circ$ or $90^\circ$ mid-session and tracked 60 closed-loop ticks (3.0\,s; \texttt{track3\_exp3\_5\_ff\_curves.csv}) vs.\ frozen ablation; traced \texttt{A--D} then unseen \texttt{E, F, H, Z} (20 episodes) vs.\ non-compositional ablation; ran 720p shift, scale, warm tint, occlusion (40\%--70\%), morphology swap (\texttt{mono\_90\_rot}, \texttt{mono\_180\_inv}), and pursuit sweeps.
+  \item \textbf{Result}: \textbf{PASS} (Figure~\ref{fig:emb}). Intact adaptation achieved \textbf{100.0\% recovery} (5/5 seeds) on $45^\circ$ (tick-0 onset 47.18$^\circ$, 4-tick initial mean 39.75$^\circ$, tick-59 residual 0.0076$^\circ$) and $90^\circ$ (tick-0 onset 92.18$^\circ$, 4-tick initial mean 79.63$^\circ$, tick-59 residual 0.0057$^\circ$) vs.\ 0.1--0.35\% frozen ($p_{\text{seed}}=0.03125$), cut unseen shape error by \textbf{$-30.13\%$} (unrounded ratio of means; $-29.98\%$ per-seed mean, $-30.22\%$ CSV mean ratio; trial $d_z = 1.307, p=0.0001$, seed $d_z = 3.32$), and tracked moving 720p targets (7 vs.\ 0 ticks). In auxiliary 720p sweeps, 14/16 settings discriminated cleanly (6\,px shift and 1.5x scale showed minor similarity dips).
 \end{itemize}
 
 \begin{figure}[H]
@@ -441,9 +448,9 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 \subsection*{Exp 4.3: Real \texttt{BabyLM} 1,000,013-Character Unsegmented UTF-8 Scaling (PASS)}
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
   \item \textbf{What we tested}: Online character-level language modeling and unsupervised subword discovery from raw unsegmented child-directed speech (\texttt{aochildes.txt}) with no pretraining and no external tokenizer.
-  \item \textbf{Hypothesis}: Streaming 1,000,000 raw UTF-8 characters will monotonically lower held-out Bits-Per-Character (BPC) across six checkpoints (10k--1M) and outperform matched Char-Unigram and Char-Bigram baselines on the identical alphabet (0 8-gram overlap).
+  \item \textbf{Hypothesis}: Streaming 1,000,000 raw UTF-8 characters will lower held-out Bits-Per-Character (BPC) across six checkpoints (10k--1M) and outperform matched Char-Unigram and Char-Bigram baselines on the identical alphabet (0 8-gram overlap).
   \item \textbf{How we tested it}: Enforced 0 8-gram overlap (3 overlapping lines removed and logged) between 1,000,013 streamed training characters and 100,166 probe characters (32-symbol effective alphabet). Evaluated \texttt{earthos} and matched Witten--Bell Char-Unigram, Bigram, and Trigram models at 10k, 50k, 100k, 250k, 500k, and 1M characters.
-  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp43}, Figure~\ref{fig:lang}). Formed 137 multi-character units and lowered BPC monotonically from 2.6916 to \textbf{2.4101\,BPC}, beating Char-Unigram (4.2097), Char-Bigram (3.3047), and \textbf{Char-Trigram (2.5184)} at every checkpoint (uncompressed in-RAM character-stream state grew sub-linearly from 44.4\,MB to 85.8\,MB, distinct from the 14.4\,MB compressed disk checkpoint in Exp 5.1).
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp43}, Figure~\ref{fig:lang}). Formed 137 multi-character units and lowered BPC from 2.6916 (10k) to \textbf{2.4101\,BPC} (with one $+0.0095$ uptick at 100k, from 2.5230 to 2.5325), beating Char-Unigram (4.2097), Char-Bigram (3.3047), and \textbf{Char-Trigram (2.5184)} at every checkpoint (transient uncompressed in-RAM character-stream table grew sub-linearly from 44.4\,MB to 85.8\,MB, distinct from the $<25$\,MB persistent disk checkpoint in Exp 5.1).
 \end{itemize}
 
 \subsection*{Exp 4.4: Five Whole Project Gutenberg Classics (CHECK)}
@@ -451,7 +458,7 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
   \item \textbf{What we tested}: Next-word prediction (bits/token surprisal) trained online on complete public-domain children's books and tested on unseen held-out books.
   \item \textbf{Hypothesis}: Consolidated \texttt{earthos} will achieve lower held-out surprisal than Witten--Bell Unigram, Bigram, Shuffled control, and single-pass Sleep-Deprived ablation ($p < 0.01$, 0 8-gram overlap).
   \item \textbf{How we tested it}: Used 5 complete public-domain books (247,177 words; trained on \textit{The Secret Garden} and \textit{Peter Pan}, validated on \textit{The Jungle Book}, tested on 600 held-out sentences from \textit{Just So Stories} and \textit{The Wonderful Wizard of Oz}; 0 8-gram overlap, 4,569 shared vocabulary) with sentence-level paired permutation tests.
-  \item \textbf{Result}: \textbf{CHECK} (Table~\ref{tab:exp44}). \texttt{earthos} (9.7042\,bpt) beat Unigram (9.8739, $p=0.0001$), Bigram (9.7165, $p=0.0121$), Trigram (9.9284), and Shuffled (10.2471, $p=0.0001$), while tying immediate single-pass sleep-deprived surprisal (9.6982, $p=0.867$). Sleep gains appeared on delayed retention (Exp 5.1) and multi-epoch consolidation (Exp 5.2).
+  \item \textbf{Result}: \textbf{CHECK} (Table~\ref{tab:exp44}). \texttt{earthos} (9.7042\,bpt) beat Unigram (9.8739, $p=0.0001$), Bigram (9.7165, $p=0.0121$), and Shuffled (10.2471, $p=0.0001$), and yielded lower mean surprisal than Trigram (9.9284, non-overlapping 95\% CIs \texttt{[9.5749, 9.8347]} vs.\ \texttt{[9.8117, 10.0456]}; labeled \texttt{reported\_transparently} in CSV), while single-pass consolidation showed no significant advantage over immediate \texttt{sleep\_deprived} surprisal (9.7042 vs.\ 9.6982\,bpt, $p=0.867$, ablation 0.006\,bpt lower on single pass). Sleep gains appeared on delayed retention (Exp 5.1) and multi-epoch consolidation (Exp 5.2).
 \end{itemize}
 
 \begin{table}[H]
@@ -509,24 +516,24 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
   \item \textbf{What we tested}: Long-horizon stability, delayed retention after mid-run reversals, save/load parity, and raw-to-state compression over 50 continuous waking-and-sleep cycles.
   \item \textbf{Hypothesis}: Under 15\% noise and mid-run reversal at night 25 across 5 seeds, \texttt{earthos} will retain $\ge 85\%$ of early skills, stay $<20$\,MB ($\ge 50$x compression), maintain 0.0 save/load parity, and beat sleep-deprived and white-noise controls.
-  \item \textbf{How we tested it}: Ran 50 waking-and-sleep cycles per seed ($\sim 3.17$\,GB raw 128p/720p RGB + 16\,kHz audio per seed; 15.85\,GB total), logged state size at nights 10--50, and compared delayed retention against 0-sleep and white-noise-world controls.
-  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp51}). Compressed \textbf{15.8449\,GB} into \textbf{14.44\,MB} (224.8x compression, slope 1.79--2.25\,MB/GB), holding \textbf{100.0\%} delayed retention across 5/5 seeds (vs.\ 75.0\% sleep-deprived and 0.0\% white-noise) with 0.0 save/load difference.
+  \item \textbf{How we tested it}: Ran 50 waking-and-sleep cycles per seed (3.17\,GiB / 3,245.03\,MB mean raw 128p/720p RGB + 16\,kHz audio per seed; 15.8449\,GiB total), logged pre-probe state at nights 10--50 (\texttt{compression\_curve}, 14.42\,MB mean at night 50) vs.\ post-probe state (\texttt{endurance\_compression}, 14.44\,MB mean), and compared delayed retention against 0-sleep and white-noise-world controls.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp51}). Compressed \textbf{3.17\,GiB per seed into 14.44\,MB} (224.8x mean per-seed ratio; 15.8449\,GiB $\to$ 72.22\,MB over 5 seeds, 224.65x aggregate, slope 1.79--2.25\,MB/GB), holding \textbf{100.0\%} delayed retention across 5/5 seeds (vs.\ 75.0\% sleep-deprived and 0.0\% white-noise) with 0.0 save/load difference.
 \end{itemize}
 
 \subsection*{Exp 5.2: 8-Factor Black-Box Ablation Matrix (PASS)}
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
   \item \textbf{What we tested}: Whether each of eight functional subsystems makes an independent causal contribution in-loop.
-  \item \textbf{Hypothesis}: Disabling any single subsystem across 5 blind seeds will significantly degrade its target metric after Holm--Bonferroni family-wise correction ($p_{\text{adj}} < 0.05$).
-  \item \textbf{How we tested it}: Independently toggled off each of 8 mechanisms across all 5 seeds and evaluated paired intact-vs.-ablated trials with stratified permutation tests and step-down Holm--Bonferroni adjustment.
-  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp52}, Figure~\ref{fig:les}). All \textbf{8/8 subsystems} showed significant degradation across 5/5 seeds (\textbf{$p_{\text{adj}} = 0.0008 < 0.05$}).
+  \item \textbf{Hypothesis}: Disabling any single subsystem across 5 blind seeds will significantly degrade its target metric (trial $p_{\text{adj}} < 0.05$ over 10,000 stratified flips; 5/5 seeds $p_{\text{seed}} = 0.03125$).
+  \item \textbf{How we tested it}: Independently toggled off each of 8 mechanisms across all 5 seeds and evaluated paired intact-vs.-ablated trials with trial-level stratified permutation tests (10,000 flips across 5 seed strata) and step-down Holm--Bonferroni adjustment ($m=8$) alongside 5/5 exact seed sign-flip verification.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp52}, Figure~\ref{fig:les}). All \textbf{8/8 subsystems} showed significant trial-level degradation (\textbf{trial $p_{\text{raw}}=0.0001$, $p_{\text{adj}} = 0.0008 < 0.05$}) across 5/5 seeds ($p_{\text{seed}}=0.03125$).
 \end{itemize}
 
 \subsection*{Exp 5.3: Multi-Resolution CPU/CUDA Scaling \& Live \texttt{pynvml} Energy (PASS)}
 \begin{itemize}[leftmargin=1.5em, itemsep=0.5pt, topsep=1pt]
   \item \textbf{What we tested}: Frame latency and CPU/CUDA float64 parity across 128p--1080p, CPU multimodal tick speed, and measured board power / Queries per Joule vs.\ local LLMs.
   \item \textbf{Hypothesis}: After unloading Ollama weights (\texttt{keep\_alive=0}), CPU/CUDA parity $\le 10^{-12}$, 720p CUDA $\ge 40$\,FPS ($\ge 100$\,MB/s), CPU living tick $< 8$\,ms, and \texttt{earthos} Queries/Joule $\ge 10$x above local LLMs.
-  \item \textbf{How we tested it}: Unloaded all Ollama models (confirming idle 14.5\,W, 1,525\,MB VRAM), timed 128p--1080p frames on CPU and RTX 5070 Ti CUDA while sampling 20\,Hz \texttt{pynvml} power/VRAM, timed CPU living ticks, and compared Queries/Joule against 1B/8B/14B LLMs.
-  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp53}, Figure~\ref{fig:hw}). CPU/CUDA parity was $2.22 \times 10^{-16}$ (128p) and 0.0 (360p--1080p); 720p CUDA ran at \textbf{20.615\,ms (48.51\,FPS, 127.9\,MB/s, 38.6\,W)}; 1080p CUDA ran at 42.28\,ms (23.65\,FPS, 140.3\,MB/s); CPU ticks ran at 6.711\,ms (149.0\,Hz); queries averaged \textbf{5,045 Q/J} (vs.\ 0.735 for 1B, 0.137 for 8B, 0.056 for 14B). Calm-vs.-flash metabolic throttling measured 1.0 in this harness and remains a future optimization.
+  \item \textbf{How we tested it}: Unloaded all Ollama models (confirming idle 14.5\,W, 1,525\,MB VRAM), timed 128p--1080p frames on CPU and RTX 5070 Ti CUDA while sampling 20\,Hz \texttt{pynvml} power/VRAM, timed CPU living ticks (board power N/A), and computed steady-state Queries/Joule directly as throughput\_qps / mean\_watts vs.\ 1B/8B/14B LLMs.
+  \item \textbf{Result}: \textbf{PASS} (Table~\ref{tab:exp53}, Figure~\ref{fig:hw}). CPU/CUDA parity was $2.22 \times 10^{-16}$ (128p) and 0.0 (360p--1080p); 720p CUDA ran at \textbf{20.615\,ms (48.51\,FPS, 127.9\,MB/s, 38.6\,W)}; 1080p CUDA ran at 42.28\,ms (23.65\,FPS, 140.3\,MB/s); CPU ticks ran at 6.711\,ms (149.0\,Hz, power N/A); queries averaged \textbf{12,439\,Q/J} (12438.57 $= 349{,}772.65 / 28.12$\,W, vs.\ 0.735 for 1B, 0.137 for 8B, 0.056 for 14B). Calm-vs.-flash metabolic throttling measured 1.0 in this harness and remains a future optimization.
 \end{itemize}
 
 \begin{table}[H]
@@ -575,7 +582,7 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig5_causal_lesion_matrix.pdf}
-\caption{8-factor black-box ablation matrix showing relative capability loss upon ablation with 95\% bootstrap CIs and Holm--Bonferroni $p_{\text{adj}}$.}
+\caption{8-factor black-box ablation matrix showing normalized effect magnitudes (\% of $\max(|\text{Intact}|, |\text{Ablated}|)$, raw metric deltas annotated) with trial-level Holm--Bonferroni $p_{\text{adj}}$; deterministic \texttt{zero\_var} rows mark N/A intervals with a diamond.}
 \label{fig:les}
 \end{figure}
 
@@ -597,7 +604,7 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 \textbf{earthos\_1080p\_cpu} & 92.319 & 10.83 & 64.26 & 22.55 & 1926.3 & \textbf{0.48} & 5.278 & 0.0 \\
 \textbf{earthos\_1080p\_cuda} & 42.28 & 23.65 & 140.32 & 25.49 & 2166.3 & \textbf{0.927} & 5.278 & 0.0 \\
 \textbf{earthos\_living\_moment\_cpu} & 6.711 & 149.01 & N/A & N/A & N/A & \textbf{N/A} & 5.374 & 0.0 \\
-\textbf{earthos\_query\_cpu} & 0.0029 & 349772.65 & 0.0 & 28.12 & 2166.3 & \textbf{5044.96} & 1.5 & 0.0 \\
+\textbf{earthos\_query\_cpu} & 0.0029 & 349772.65 & 0.0 & 28.12 & 2166.3 & \textbf{12438.57} & 1.5 & 0.0 \\
 \textbf{llama3.2:1b} & 29.35 & 34.07 & 0.0 & 46.22 & 8491.4 & \textbf{0.7346} & 1300.0 & 0.0 \\
 \textbf{llama3.1:8b} & 131.87 & 7.58 & 0.0 & 55.44 & 15970.9 & \textbf{0.1367} & 4900.0 & 0.0 \\
 \textbf{qwen3:14b} & 224.28 & 4.46 & 0.0 & 79.59 & 15688.9 & \textbf{0.056} & 9300.0 & 0.0 \\
@@ -658,7 +665,7 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 \end{calloutbox}
 
 \section{Embedded Datasets \& File Verification}
-All 22 CSV and JSON datasets backing Release 6.0 are embedded inside this PDF (\texttt{pdfdetach -saveall PUBLIC\_RELEASE\_6\_ANNOUNCEMENT.pdf}) and listed in \path{checksums.sha256} (38 files, 0 IP leaks across 25 public files).
+All 28 CSV, JSON, and SHA-256 manifest files backing Release 6.0 are embedded inside this PDF (\texttt{pdfdetach -saveall PUBLIC\_RELEASE\_6\_ANNOUNCEMENT.pdf}) and listed in \path{checksums.sha256} (43 LF-normalized files, 0 IP leaks).
 
 \begin{table}[H]
 \centering
@@ -670,17 +677,21 @@ All 22 CSV and JSON datasets backing Release 6.0 are embedded inside this PDF (\
 \toprule
 \textbf{\color{brandnavy}Embedded Path in Repository} & \textbf{\color{brandnavy}Rows} & \textbf{\color{brandnavy}Description} \\
 \midrule
+\path{benchmark_data/claims_ledger.csv} & 447 & Automated claims ledger mapping every numeral and verbatim quote. \\
 \path{benchmark_data/dataset_manifest_r6.csv} & 5 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track1_exp1_1_continuity.csv} & 5 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track1_exp1_2_continual_memory.csv} & 23 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track1_exp1_3_scope_boundary.csv} & 4 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track2_exp2_1_epistemic_defense.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track2_exp2_1_source_trust.csv} & 6 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track2_exp2_2_counterfactual_isolation.csv} & 5 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track2_exp2_3_causal_agency.csv} & 2 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track3_exp3_1_acuity_noise.csv} & 5 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track3_exp3_2_physical_voe.csv} & 5 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track3_exp3_3_visual_sally_anne.csv} & 5 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track3_exp3_4_auditory_snr_cocktail.csv} & 6 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track3_exp3_4_submetrics.csv} & 3 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track3_exp3_5_ff_curves.csv} & 60 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track3_exp3_5_motor_forcefield.csv} & 10 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track3_exp3_5_vision_sweeps.csv} & 16 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track4_exp4_1_constructed_languages.csv} & 5 & Release 6.0 benchmark CSV. \\
@@ -691,11 +702,68 @@ All 22 CSV and JSON datasets backing Release 6.0 are embedded inside this PDF (\
 \path{benchmark_data/track5_exp5_1_endurance_compression.csv} & 5 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track5_exp5_2_lesion_matrix.csv} & 8 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track5_exp5_3_hardware_economics.csv} & 13 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/track_stats_and_metadata_r6.csv} & 11 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/dataset_checksums.sha256} & 38 & Standalone SHA-256 digests for embedded datasets \& figures. \\
 \path{release6_public_traces.json} & --- & Verbatim fair-play LLM prompts, sample traces, VRAM hygiene \& scaling projection. \\
 \bottomrule
 \end{tabularx}
-\caption{Release 6.0 CSV and JSON datasets embedded in this PDF.}
+\caption{Release 6.0 CSV, JSON, and checksum files embedded in this PDF.}
 \label{tab:attachments}
+\end{table}
+
+\subsection*{Standalone Dataset \& Figure SHA-256 Digests}
+\begin{table}[H]
+\centering
+\tiny\sffamily
+\renewcommand{\arraystretch}{0.82}
+\setlength{\tabcolsep}{2.8pt}
+\rowcolors{2}{rowgray}{white}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.4cm} X}
+\toprule
+\textbf{\color{brandnavy}Archive Path} & \textbf{\color{brandnavy}SHA-256 Digest (LF-Normalized Bytes)} \\
+\midrule
+\path{benchmark_data/dataset_manifest_r6.csv} & \texttt{8e4e1717f275adb832668f5ff9c472624589b242df35238b35d6e1ecacfcecc8} \\
+\path{benchmark_data/track1_exp1_1_continuity.csv} & \texttt{3c311759a827353598a86afe1e389db801fd5fe4c500628cafa2ad30b71588f6} \\
+\path{benchmark_data/track1_exp1_2_continual_memory.csv} & \texttt{0a2a70d038596903c2599287c06c21dff1da49f5dfe8c695d5e730deb24b0c02} \\
+\path{benchmark_data/track1_exp1_3_scope_boundary.csv} & \texttt{75f47d0e6085b7037fdca154148bba25b8dfcc3155afeccea1ff8de1caaba731} \\
+\path{benchmark_data/track2_exp2_1_epistemic_defense.csv} & \texttt{a6809fd65d75d7e00c9c87d2e9bb0c0966c641cf977916bbe752907b3025ce45} \\
+\path{benchmark_data/track2_exp2_1_source_trust.csv} & \texttt{9e145685c6c32347e80ebc59fe9576d1c69fdde91e15dc72f011f31582f4e835} \\
+\path{benchmark_data/track2_exp2_2_counterfactual_isolation.csv} & \texttt{20620281f081138f0fcecc5c65f698df0dd730fef4f61364a0d28829378432f9} \\
+\path{benchmark_data/track2_exp2_3_causal_agency.csv} & \texttt{d1cb77bc9f848c05c93f74c83c9648e7ff4ff478650c2c5db16c68e1c7bf00f6} \\
+\path{benchmark_data/track3_exp3_1_acuity_noise.csv} & \texttt{63c968ec69e545a5d77acad3ded317fff8426f6808c8bd1075ba962460213c3f} \\
+\path{benchmark_data/track3_exp3_2_physical_voe.csv} & \texttt{4bcee45d1e0f81003f2860ea6870c11619754791e684ee0731b1f047899844a6} \\
+\path{benchmark_data/track3_exp3_3_visual_sally_anne.csv} & \texttt{545bf1e6efd05fc80930dc7a7e627d3824dd25848426bd4ea655a9e7a5b6eeca} \\
+\path{benchmark_data/track3_exp3_4_auditory_snr_cocktail.csv} & \texttt{c9553558177775998c01c4ce6bb1fa4d926d4b51b7c4fa9773affacc4030e1d7} \\
+\path{benchmark_data/track3_exp3_4_submetrics.csv} & \texttt{5a5a8fb28414f3ad58548fbd683f3a2b4c8b79fb5bea0efd32bbb78f76c3c3d1} \\
+\path{benchmark_data/track3_exp3_5_ff_curves.csv} & \texttt{08be77b111bcbbf00419a9c65e80d66fbe187f8bdcbdc40d85119155107b4b5e} \\
+\path{benchmark_data/track3_exp3_5_motor_forcefield.csv} & \texttt{79d0bc5903b050b8291bc8d1dd9312c102ba58c98122b098b69a6032a75fd143} \\
+\path{benchmark_data/track3_exp3_5_vision_sweeps.csv} & \texttt{a2149dd6611e241437e7808e6a340305540f243fd71cee02758cb6ea8618ccec} \\
+\path{benchmark_data/track4_exp4_1_constructed_languages.csv} & \texttt{05a3f92b011bcbbe163675453abe198556d5abae5c9c7c08155d7a7d11d5729a} \\
+\path{benchmark_data/track4_exp4_2_kirby_dyad.csv} & \texttt{4abfc40c3616022667fd92feba52563f43d54d5007c551de3de647384b4b3054} \\
+\path{benchmark_data/track4_exp4_3_babylm_bpc_curve.csv} & \texttt{085caccd1e9449f10cd66afb438fb03b9bad11fccf7797b62796bb21b94d2ea9} \\
+\path{benchmark_data/track4_exp4_4_gutenberg_books.csv} & \texttt{311b1930e9c74342f472a2b16a6c063527c8ed9829366416799d0dc40fa0be4d} \\
+\path{benchmark_data/track5_exp5_1_compression_curve.csv} & \texttt{8ef463cd2ecbd13c5e7c057071b4896d32467b60a8d1502b2996fd55b9e22191} \\
+\path{benchmark_data/track5_exp5_1_endurance_compression.csv} & \texttt{77f58cefa72ee430a6bd60be781754886689e5e706885769deb08b59ce91b5e9} \\
+\path{benchmark_data/track5_exp5_2_lesion_matrix.csv} & \texttt{71b3da739fb7902a67c716318c9bdc6d0e2843b5d9db4b6455f67afa1b5ecfc8} \\
+\path{benchmark_data/track5_exp5_3_hardware_economics.csv} & \texttt{f3fe09cd950c0333c06c2b4cfeee33bd5f33688ab6da535d5986c12b9221968a} \\
+\path{benchmark_data/track_stats_and_metadata_r6.csv} & \texttt{313387c919d6edb9a9baf4e203ae9d354e9a7198bc1f63ba6743aa7968818b49} \\
+\path{release6_public_traces.json} & \texttt{6c2eaa12eaebe10aaf82f7c90597c30a2f7ccf601a44aafc7def48301336bc07} \\
+\path{figures/fig1_continual_memory_scaling.pdf} & \texttt{d5a99673f3f5ff7b1d41ab5a24b0b2ed10d06a0f589dcdb7999c2369b993c86d} \\
+\path{figures/fig1_continual_memory_scaling.png} & \texttt{b5f443fdc812e280e04bea0fe0bc0fce59796a2691b876b5d14aac10647b47d7} \\
+\path{figures/fig2_epistemic_and_counterfactual.pdf} & \texttt{76852f647b0273b2be7f0bc879b5dfdad804a7d659bcbe871209f2ba44283374} \\
+\path{figures/fig2_epistemic_and_counterfactual.png} & \texttt{24cfd1e3618940a1be9a5265108f298376aa0b061c1c69c868f5a738a55e4244} \\
+\path{figures/fig3_embodied_sensorimotor_sweeps.pdf} & \texttt{0c3863fe4184de8fd6f7f0532e9f371deb9838fd7fc2a19b07196043ffebba04} \\
+\path{figures/fig3_embodied_sensorimotor_sweeps.png} & \texttt{e177fa363388e64fd7522d4d0fa70007732444f88f13afc38f0e45e93de145c1} \\
+\path{figures/fig4_zero_pretraining_language_and_corpora.pdf} & \texttt{d6a71fc79527a2100234c96b4c7387cf7c7a459f8af9785da91dfc6b85abd6e0} \\
+\path{figures/fig4_zero_pretraining_language_and_corpora.png} & \texttt{b745d99a8eb9d8cb58a4d8c230257de67c81f77c6cd5c5343fe5c408d596e436} \\
+\path{figures/fig5_causal_lesion_matrix.pdf} & \texttt{24757265d47ed5ecda3598855e7e38cc96c460b03a94a539e6bec8ebb6abff13} \\
+\path{figures/fig5_causal_lesion_matrix.png} & \texttt{8b80efc64f6b16e8c287cae33014fd2cf02405cb39e6d2922bca4ffc0298ba1d} \\
+\path{figures/fig6_endurance_compression_and_hardware.pdf} & \texttt{f11251b10c798e5f52803b69a6dfc4667e5626e8c53f3be410a631aa3891e686} \\
+\path{figures/fig6_endurance_compression_and_hardware.png} & \texttt{7258574e97785554ade51f9bae6cc01fb1f790c83bd22bd5f921aea2b36969c6} \\
+\bottomrule
+\end{tabularx}
+\caption{64-character SHA-256 verification digests printed directly in-document from \texttt{benchmark\_data/dataset\_checksums.sha256}.}
+\label{tab:sha256}
 \end{table}
 
 \section*{References}

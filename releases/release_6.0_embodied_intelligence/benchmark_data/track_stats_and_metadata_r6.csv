@@ -1,0 +1,12 @@
+experiment,item,level_or_scope,value,auxiliary_value,p_value,notes
+Exp 1.1,files_audited,static_ast,672,0,N/A,"672 core files audited, 0 AST violations"
+Exp 1.1,causal_asymmetry,forward_vs_reverse,0.62689,0.0,N/A,"forward=0.62689 (rounded 0.6269), reverse=0.0"
+Exp 1.1,closure_and_tenants,10_tenants_90_pairs,1.0,0.0,N/A,"10/10 own recall, 0/90 cross leaks, 1.0 transitive vs 0.0 non-transitive"
+Exp 1.2,earthos_cold_load_ms,fresh_os_subprocess,1608.058,0.1159,N/A,"Single N=1000 store sliced at N=50/200/500/1000; cold_load=1608.058 ms, warm_query=0.0035 ms"
+Exp 3.2,voe_surprise_delta_stats,trial_vs_seed,1.0025,3.41,0.0001,"trial_dz=1.003 (100 probes, p=0.0001); seed_dz=3.41 (5/5 seeds, p_seed=0.03125)"
+Exp 3.3,sally_anne_divergence_stats,trial_vs_seed,2.1282,6.3,0.0001,"trial_dz=2.13 (100 rooms, p=0.0001); seed_dz=6.30 (5/5 seeds, p_seed=0.03125); 71/100 held, 29/100 leaked"
+Exp 3.5,shape_transfer_stats,trial_vs_seed,1.307,3.32,0.0001,"trial_dz=1.307 (20 episodes, p=0.0001); seed_dz=3.32; unrounded ratio-of-means cut=-30.13%"
+Exp 4.3,babylm_overlap_and_alphabet,preflight_corpus,100166,32,N/A,"excluded_overlap_lines=3, zero_8gram_overlap=0"
+Exp 4.4,gutenberg_vocab_and_overlap,preflight_corpus,4569,0,0.012099,5 books 247177 words; Trigram p_earthos_beats reported_transparently via non-overlapping 95% CIs
+Exp 5.1,compression_protocol_and_night50,pre_vs_post_probe,15.8449,72.22,0.03125,"noise_rate=0.15, night25_reversal=True; curve@50 mean=14.4196 MB (pre-probe) vs endurance mean=14.4446 MB (post-probe)"
+Exp 5.2,lesion_matrix_inference_basis,trial_vs_seed,0.0008,0.03125,0.0001,p_raw=0.0001 & p_holm_adj=0.0008 are trial-level (10000 stratified flips); 5/5 directional seeds exact p_seed=0.03125

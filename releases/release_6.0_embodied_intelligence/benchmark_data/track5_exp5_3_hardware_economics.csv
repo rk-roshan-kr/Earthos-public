@@ -8,7 +8,7 @@ vision_scaling,earthos_720p_cuda,20.615,48.51,127.9,38.6,1926.3,1.254,5.278,0.0
 vision_scaling,earthos_1080p_cpu,92.319,10.83,64.26,22.55,1926.3,0.48,5.278,0.0
 vision_scaling,earthos_1080p_cuda,42.28,23.65,140.32,25.49,2166.3,0.927,5.278,0.0
 living_moment,earthos_living_moment_cpu,6.711,149.01,N/A,N/A,N/A,N/A,5.374,0.0
-queries_per_joule,earthos_query_cpu,0.0029,349772.65,0.0,28.12,2166.3,5044.96,1.5,0.0
+queries_per_joule,earthos_query_cpu,0.0029,349772.65,0.0,28.12,2166.3,12438.57,1.5,0.0
 queries_per_joule,llama3.2:1b,29.35,34.07,0.0,46.22,8491.4,0.7346,1300.0,0.0
 queries_per_joule,llama3.1:8b,131.87,7.58,0.0,55.44,15970.9,0.1367,4900.0,0.0
 queries_per_joule,qwen3:14b,224.28,4.46,0.0,79.59,15688.9,0.056,9300.0,0.0

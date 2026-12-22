@@ -1,0 +1,4 @@
+subtest,metric,intact_value,control_or_lesion_value,delta_or_gain,trial_cohens_dz,p_value,n_trials_or_seeds,notes
+self_echo_suppression,energy_reduction_fraction,0.91423,0.9095,0.00473,N/A (zero_var),0.03125,5 seeds,Standalone Exp 3.4 echo reduction 0.91423 (8-factor lesion intact reference 0.9095)
+cocktail_party_separation,azimuth_sep_score,0.381519,0.0,0.381519,166.4748,0.0001,40 trials (5 seeds),Dual speakers +0.80 vs -0.80 azimuth vs phase-scrambled ablation
+pitch_rate_invariance,raw_prototype_cosine_sim,0.998492,0.99921,-0.000717,N/A,1.0,20 words (5 seeds),CHECK boundary: same-word vs diff-word cosine saturation under 0.70-1.40x pitch and 0.75-1.35x tempo
