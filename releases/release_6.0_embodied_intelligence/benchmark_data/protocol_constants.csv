@@ -1,0 +1,50 @@
+constant_id,category,experiment,value_or_bound,unit,notes
+R5_TRANSITIONS,prior_baseline,Release 5.0,98.3,M transitions,Release 5.0 cited textual transitions
+R5_PARITY,prior_baseline,Release 5.0,4.44e-16,abs_diff,Release 5.0 cited CPU/GPU parity
+DEV_SEED_42,seed_protocol,Global,42,seed,Excluded development seed 42
+DEV_SEED_77,seed_protocol,Global,77,seed,Excluded development seed 77
+DEV_SEED_101,seed_protocol,Global,101,seed,Excluded development seed 101
+LLM_SEED_1337,llm_protocol,Global,1337,seed,Fixed deterministic Ollama baseline seed
+LLM_MAX_CTX,llm_protocol,Exp 1.2,24576,tokens,Ollama max num_ctx context window cap
+DISTRACTOR_WORDS,dataset_protocol,Exp 1.2,50000,words,"50,000 distractor words ingested across 20 sessions"
+SESSION_WORDS,dataset_protocol,Exp 1.2 / 2.2 / 3.4 / 4.3,20,count,20 sessions / 20 words / 20 trials per seed / 20 Hz NVML
+ARGUMENT_SLOTS_4,hypothesis_protocol,Exp 4.1,4,count,4 argument slots; 4 CHECK boundaries; 4 blind SHA bytes; 4-tick spike window
+STRUCTURAL_COUNT_6,hypothesis_protocol,Global,6,count,6 structural constraints / 6 checkpoints / 6 SNR levels
+PRETEND_STEPS_15,dataset_protocol,Exp 2.2 / 5.1,15,steps_or_pct,15 pretend-play steps; 15% noise (Exp 5.1); 0.15 neonatal visual acuity
+HW_AUDIO_16,hardware_and_protocol,Exp 3.4 / 3.5 / 5.3,16,kHz_or_GB,"16 kHz audio; 16 GB GDDR7 VRAM; 16 vision sweep settings; 16,000-20,000 hrs"
+HW_DDR5_64,hardware_spec,Exp 5.3,64,GB,64 GB DDR5 host RAM
+RES_128,vision_resolution,Exp 5.1 / 5.3,128,pixels,128p frame resolution
+RES_360,vision_resolution,Exp 5.3,360,pixels,360p frame resolution
+RES_720,vision_resolution,Exp 3.5 / 5.1 / 5.3,720,pixels,720p frame resolution
+RES_1080,vision_resolution,Exp 5.3,1080,pixels,1080p frame resolution
+STAT_RESAMPLES_10K,stats_protocol,Global,10000,resamples,"10,000 bootstrap and permutation resamples; 10k char checkpoint"
+STAT_ALPHA_01,stats_protocol,Global,0.01,alpha,Alpha = 0.01 significance threshold
+STAT_ALPHA_05,stats_protocol,Global,0.05,alpha_or_s,Alpha = 0.05 Holm threshold and 0.05 s tick dt
+STAT_SEED_SIGNFLIP,stats_protocol,Global,0.03125,p_value,Exact 5-seed paired sign-flip floor 1/32 = 0.03125
+STAT_CI_95,stats_protocol,Global,95,percent,95% bootstrap confidence interval and 95% honest speaker rate
+EXP_21_ECE_CUTOFF,hypothesis_protocol,Exp 2.1,0.12,ECE,Pre-registered ECE <= 0.12 calibration cutoff
+EXP_21_TRIALS_40,dataset_protocol,Exp 2.1 / 3.1 / 3.4,40,trials_or_ticks,40 conflict trials/seed (Exp 2.1); 40 white-noise ticks (Exp 3.1); 40 cocktail trials (Exp 3.4)
+EXP_21_NOISY_RATE,dataset_protocol,Exp 2.1 / 5.1,50%,percent,50% noisy speaker rate (Exp 2.1) and 50x compression target
+EXP_31_TICKS_160,dataset_protocol,Exp 3.1,160,ticks,160 structured audiovisual ticks before 40 white-noise ticks
+EXP_31_ACUITY_CUTOFF,hypothesis_protocol,Exp 3.1,+0.10,acuity,Pre-registered acuity gain >= +0.10
+EXP_34_AZIMUTH_POS,dataset_protocol,Exp 3.4,+0.80,azimuth,Right speaker binaural azimuth +0.80
+EXP_34_AZIMUTH_NEG,dataset_protocol,Exp 3.4,-0.80,azimuth,Left speaker binaural azimuth -0.80
+EXP_34_TEMPO_MAX,dataset_protocol,Exp 3.4,1.35,ratio,Maximum tempo sweep factor 1.35x
+EXP_34_PITCH_MAX,dataset_protocol,Exp 3.4,1.40,ratio,Maximum pitch sweep factor 1.40x
+EXP_34_PITCH_MIN,dataset_protocol,Exp 3.4,0.70,ratio,Minimum pitch sweep factor 0.70x
+EXP_34_LOUD_MIN,dataset_protocol,Exp 3.4,0.25,ratio,Minimum loudness sweep factor 0.25x
+EXP_35_TICKS_60,dataset_protocol,Exp 3.5,60,ticks_or_pct,60 closed-loop ticks (3.0 simulated seconds) and >=60% recovery target
+EXP_35_DUR_3S,dataset_protocol,Exp 3.5,3.0,seconds,60 ticks * 0.05s = 3.0 simulated seconds
+EXP_43_TARGET_1M,dataset_protocol,Exp 4.3,1000000,chars,"1,000,000 target UTF-8 character stream"
+EXP_43_BPC_FLOOR,metric_definition,Exp 4.3 / 4.4,-9,exponent,Log floor 10^-9 in BPC and surprisal definitions
+EXP_53_PARITY_CUTOFF,hypothesis_protocol,Exp 5.3,1e-12,abs_diff,Pre-registered CPU/CUDA parity cutoff <= 1e-12
+EXP_53_DPI_300,export_spec,Global,300,DPI,Publication PNG figure export DPI
+LIT_OPTIC_HRS_MIN,literature_reference,Motivation,16000,hours_or_Hz,"16,000 waking hours literature estimate and 16,000 Hz audio"
+LIT_OPTIC_HRS_MAX,literature_reference,Motivation,20000,hours,"20,000 waking hours literature estimate"
+HYP_PCT_10,hypothesis_protocol,Exp 2.1 / 4.1,10%,percent,<=10% OOD fabrication and <=10% typology spread threshold
+HYP_PCT_30,hypothesis_protocol,Exp 3.5,30%,percent,>=30% unseen shape error cut threshold
+HYP_PCT_75,hypothesis_protocol,Exp 3.2 / 4.2,75%,percent,>75% VoE and >=75% Kirby held-out threshold
+HYP_PCT_80,hypothesis_protocol,Exp 2.3 / 4.1,80%,percent,>=80% causal lever / 4-argument accuracy threshold
+HYP_PCT_85,hypothesis_protocol,Exp 2.1 / 3.4 / 4.1 / 5.1,85%,percent,>=85% recall/defense/retention threshold
+ZERO_INVARIANT,invariant,Global,0,count,"Zero AST/IP violations, zero 8-gram overlap, zero pretraining baseline"
+TRACE_LATENCY_EX,trace_sample,Section 7,0.012,ms,Illustrative Section 7 single-query trace latency_ms

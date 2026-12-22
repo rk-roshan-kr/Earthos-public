@@ -1,0 +1,40 @@
+{
+  "release": "6.0",
+  "version": "v6.0",
+  "report_id": "earthos-tr-2026-06",
+  "date": "2026-12-21",
+  "source_commit": "65069c405d1a1c1af5c5f7a0ff743079ce478087",
+  "pdf_filename": "PUBLIC_RELEASE_6_ANNOUNCEMENT.pdf",
+  "site_pdf_target": "/releases/synapse-v6.0.pdf",
+  "pdf_sha256": "856b257d3dd7f772792e6871f6c98c483e6a8d2de34c68aaa32e855e46884797",
+  "pdf_pages": 14,
+  "pdf_bytes": 951633,
+  "pdf_attachments": 29,
+  "archive_files": 47,
+  "blind_seeds": [
+    96503,
+    626909,
+    78812,
+    942740,
+    927499
+  ],
+  "headline_tiles": {
+    "memory_base_pct": 100.0,
+    "memory_revision_pct": 100.0,
+    "memory_warm_query_ms": 0.0035,
+    "memory_cold_load_ms": 1608.058,
+    "memory_disk_mb": 0.1159,
+    "compression_per_seed_gib": 3.17,
+    "compression_per_seed_raw_mb": 3245.03,
+    "compression_per_seed_mb": 14.44,
+    "compression_total_raw_gib": 15.8449,
+    "compression_total_state_mb": 72.22,
+    "compression_ratio_mean": 224.8,
+    "babylm_bpc": 2.4101,
+    "babylm_chunks": 137,
+    "queries_per_joule": 12438.57,
+    "cuda_720p_fps": 48.51,
+    "files_audited": 672,
+    "ast_violations": 0
+  }
+}

@@ -1,7 +1,7 @@
 # `earthoslab` Release 6.0 Evaluation Scorecard (FULL 5-BLIND-SEED PRODUCTION EVALUATION)
 
 ## Overview
-- **Generated (UTC):** `2026-12-22T03:16:50Z`
+- **Generated (UTC):** `2026-12-22T04:02:43Z`
 - **System:** `earthos` Release 6.0 (`earthoslab`)
 - **Hardware:** AMD Ryzen 9 9950X (16-Core / 32-Thread), 64 GB DDR5, NVIDIA GeForce RTX 5070 Ti (16 GB GDDR7, CUDA 12.9)
 - **Blind Test Seeds (SHA-256 derived):** `[96503, 626909, 78812, 942740, 927499]` *(development seeds `42, 77, 101` excluded)*

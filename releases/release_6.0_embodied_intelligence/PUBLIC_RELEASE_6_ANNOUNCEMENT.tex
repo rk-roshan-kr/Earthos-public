@@ -17,6 +17,7 @@
 % Physical PDF Attachments (All Canonical Release 6.0 CSV & JSON Datasets)
 \embedfile[desc={Release 6.0 canonical dataset: claims\_ledger.csv}]{benchmark_data/claims_ledger.csv}
 \embedfile[desc={Release 6.0 canonical dataset: dataset\_manifest\_r6.csv}]{benchmark_data/dataset_manifest_r6.csv}
+\embedfile[desc={Release 6.0 canonical dataset: protocol\_constants.csv}]{benchmark_data/protocol_constants.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_1\_continuity.csv}]{benchmark_data/track1_exp1_1_continuity.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_2\_continual\_memory.csv}]{benchmark_data/track1_exp1_2_continual_memory.csv}
 \embedfile[desc={Release 6.0 canonical dataset: track1\_exp1\_3\_scope\_boundary.csv}]{benchmark_data/track1_exp1_3_scope_boundary.csv}
@@ -137,7 +138,7 @@
     \item \textbf{8-Factor Ablation Matrix (trial $p_{\text{adj}} = 0.0008 < 0.05$; 5/5 seeds $p_{\text{seed}} = 0.03125$)}: Independently disabling each of eight subsystems caused significant performance loss across all 5/5 blind seeds under stratified trial permutations with Holm--Bonferroni correction.
     \item \textbf{Static Code Audit \& Hardware Profiling}: Static AST auditing scanned \textbf{672 files / 0 violations} (prose, static-JSON, and legacy checks enabled); RTX 5070 Ti CUDA ran 720p at \textbf{20.615\,ms} (48.5\,FPS, 127.9\,MB/s, 0.0 parity) and 1080p at 42.28\,ms (23.7\,FPS, 140.3\,MB/s), CPU living ticks ran at 6.711\,ms (149\,Hz, power N/A), and steady-state queries averaged \textbf{12,439\,Q/J} (12438.57 Q/J $= 349{,}772.65 / 28.12$\,W).\\[0.3em]
   \end{enumerate}
-  \noindent\textbf{\textsf{\color{brandnavy}Data Availability:}} \textit{All 28 CSV/JSON datasets and manifests for Release 6.0 (plus \path{claims_ledger.csv} and SHA-256 digests) are attached inside this PDF, printed in Section~8, and listed in \path{checksums.sha256}.}\\[0.2em]
+  \noindent\textbf{\textsf{\color{brandnavy}Data Availability:}} \textit{All 29 CSV/JSON datasets and manifests for Release 6.0 (plus \path{claims_ledger.csv} and SHA-256 digests) are attached inside this PDF, printed in Section~8, and listed in \path{checksums.sha256}.}\\[0.2em]
   \noindent\textbf{\textsf{\color{brandnavy}Keywords:}} \textsf{earthos, Continual Learning, Sensory Compression, Language Acquisition, Source Reliability, Ablation Testing, Edge Profiling.}
 \end{abstractbox}
 
@@ -665,7 +666,7 @@ Release 6.0 is structured around six constraints faced by static pretrained LLMs
 \end{calloutbox}
 
 \section{Embedded Datasets \& File Verification}
-All 28 CSV, JSON, and SHA-256 manifest files backing Release 6.0 are embedded inside this PDF (\texttt{pdfdetach -saveall PUBLIC\_RELEASE\_6\_ANNOUNCEMENT.pdf}) and listed in \path{checksums.sha256} (43 LF-normalized files, 0 IP leaks).
+All 29 CSV, JSON, and SHA-256 manifest files backing Release 6.0 are embedded inside this PDF (\texttt{pdfdetach -saveall PUBLIC\_RELEASE\_6\_ANNOUNCEMENT.pdf}) and listed in \path{checksums.sha256} (47 LF-normalized files, 0 IP leaks).
 
 \begin{table}[H]
 \centering
@@ -677,8 +678,9 @@ All 28 CSV, JSON, and SHA-256 manifest files backing Release 6.0 are embedded in
 \toprule
 \textbf{\color{brandnavy}Embedded Path in Repository} & \textbf{\color{brandnavy}Rows} & \textbf{\color{brandnavy}Description} \\
 \midrule
-\path{benchmark_data/claims_ledger.csv} & 447 & Automated claims ledger mapping every numeral and verbatim quote. \\
+\path{benchmark_data/claims_ledger.csv} & 446 & Automated claims ledger mapping every numeral and verbatim quote. \\
 \path{benchmark_data/dataset_manifest_r6.csv} & 5 & Release 6.0 benchmark CSV. \\
+\path{benchmark_data/protocol_constants.csv} & 49 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track1_exp1_1_continuity.csv} & 5 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track1_exp1_2_continual_memory.csv} & 23 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track1_exp1_3_scope_boundary.csv} & 4 & Release 6.0 benchmark CSV. \\
@@ -703,7 +705,7 @@ All 28 CSV, JSON, and SHA-256 manifest files backing Release 6.0 are embedded in
 \path{benchmark_data/track5_exp5_2_lesion_matrix.csv} & 8 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track5_exp5_3_hardware_economics.csv} & 13 & Release 6.0 benchmark CSV. \\
 \path{benchmark_data/track_stats_and_metadata_r6.csv} & 11 & Release 6.0 benchmark CSV. \\
-\path{benchmark_data/dataset_checksums.sha256} & 38 & Standalone SHA-256 digests for embedded datasets \& figures. \\
+\path{benchmark_data/dataset_checksums.sha256} & 39 & Standalone SHA-256 digests for embedded datasets \& figures. \\
 \path{release6_public_traces.json} & --- & Verbatim fair-play LLM prompts, sample traces, VRAM hygiene \& scaling projection. \\
 \bottomrule
 \end{tabularx}
@@ -723,6 +725,7 @@ All 28 CSV, JSON, and SHA-256 manifest files backing Release 6.0 are embedded in
 \textbf{\color{brandnavy}Archive Path} & \textbf{\color{brandnavy}SHA-256 Digest (LF-Normalized Bytes)} \\
 \midrule
 \path{benchmark_data/dataset_manifest_r6.csv} & \texttt{8e4e1717f275adb832668f5ff9c472624589b242df35238b35d6e1ecacfcecc8} \\
+\path{benchmark_data/protocol_constants.csv} & \texttt{6c973568aaed0980a8286c33b805d3532a56161750628585a348f1f4a0832dab} \\
 \path{benchmark_data/track1_exp1_1_continuity.csv} & \texttt{3c311759a827353598a86afe1e389db801fd5fe4c500628cafa2ad30b71588f6} \\
 \path{benchmark_data/track1_exp1_2_continual_memory.csv} & \texttt{0a2a70d038596903c2599287c06c21dff1da49f5dfe8c695d5e730deb24b0c02} \\
 \path{benchmark_data/track1_exp1_3_scope_boundary.csv} & \texttt{75f47d0e6085b7037fdca154148bba25b8dfcc3155afeccea1ff8de1caaba731} \\
@@ -747,18 +750,18 @@ All 28 CSV, JSON, and SHA-256 manifest files backing Release 6.0 are embedded in
 \path{benchmark_data/track5_exp5_2_lesion_matrix.csv} & \texttt{71b3da739fb7902a67c716318c9bdc6d0e2843b5d9db4b6455f67afa1b5ecfc8} \\
 \path{benchmark_data/track5_exp5_3_hardware_economics.csv} & \texttt{f3fe09cd950c0333c06c2b4cfeee33bd5f33688ab6da535d5986c12b9221968a} \\
 \path{benchmark_data/track_stats_and_metadata_r6.csv} & \texttt{313387c919d6edb9a9baf4e203ae9d354e9a7198bc1f63ba6743aa7968818b49} \\
-\path{release6_public_traces.json} & \texttt{6c2eaa12eaebe10aaf82f7c90597c30a2f7ccf601a44aafc7def48301336bc07} \\
-\path{figures/fig1_continual_memory_scaling.pdf} & \texttt{d5a99673f3f5ff7b1d41ab5a24b0b2ed10d06a0f589dcdb7999c2369b993c86d} \\
+\path{release6_public_traces.json} & \texttt{9bf43fb40cdd215dff35d277825c3f98dd58425348fde3645e66af5424724006} \\
+\path{figures/fig1_continual_memory_scaling.pdf} & \texttt{f27c1b7cb68992309c569194df2ea8e65e4d7e08df4fdc156f6eb5113e173288} \\
 \path{figures/fig1_continual_memory_scaling.png} & \texttt{b5f443fdc812e280e04bea0fe0bc0fce59796a2691b876b5d14aac10647b47d7} \\
-\path{figures/fig2_epistemic_and_counterfactual.pdf} & \texttt{76852f647b0273b2be7f0bc879b5dfdad804a7d659bcbe871209f2ba44283374} \\
+\path{figures/fig2_epistemic_and_counterfactual.pdf} & \texttt{e337b3293fa44ab3068e1d3f710889531b899c6706fe60e5065ce31521a87888} \\
 \path{figures/fig2_epistemic_and_counterfactual.png} & \texttt{24cfd1e3618940a1be9a5265108f298376aa0b061c1c69c868f5a738a55e4244} \\
-\path{figures/fig3_embodied_sensorimotor_sweeps.pdf} & \texttt{0c3863fe4184de8fd6f7f0532e9f371deb9838fd7fc2a19b07196043ffebba04} \\
+\path{figures/fig3_embodied_sensorimotor_sweeps.pdf} & \texttt{3ce79945705bc6563a0cebdaad0440560816e20a85ee9c89b97b03833119244c} \\
 \path{figures/fig3_embodied_sensorimotor_sweeps.png} & \texttt{e177fa363388e64fd7522d4d0fa70007732444f88f13afc38f0e45e93de145c1} \\
-\path{figures/fig4_zero_pretraining_language_and_corpora.pdf} & \texttt{d6a71fc79527a2100234c96b4c7387cf7c7a459f8af9785da91dfc6b85abd6e0} \\
+\path{figures/fig4_zero_pretraining_language_and_corpora.pdf} & \texttt{572efda35f663ebefd2a67d5096e7898685c7341589cbb5bc8e224e7bd6ffcb1} \\
 \path{figures/fig4_zero_pretraining_language_and_corpora.png} & \texttt{b745d99a8eb9d8cb58a4d8c230257de67c81f77c6cd5c5343fe5c408d596e436} \\
-\path{figures/fig5_causal_lesion_matrix.pdf} & \texttt{24757265d47ed5ecda3598855e7e38cc96c460b03a94a539e6bec8ebb6abff13} \\
+\path{figures/fig5_causal_lesion_matrix.pdf} & \texttt{dff10b53fd5883c7251e149fb3a1100b001a05538259814c18f1f1ac725e3d6c} \\
 \path{figures/fig5_causal_lesion_matrix.png} & \texttt{8b80efc64f6b16e8c287cae33014fd2cf02405cb39e6d2922bca4ffc0298ba1d} \\
-\path{figures/fig6_endurance_compression_and_hardware.pdf} & \texttt{f11251b10c798e5f52803b69a6dfc4667e5626e8c53f3be410a631aa3891e686} \\
+\path{figures/fig6_endurance_compression_and_hardware.pdf} & \texttt{5361ac9e2f469a91760fded039776c5d6d9b0f7eb4df961fb703709ac02a9187} \\
 \path{figures/fig6_endurance_compression_and_hardware.png} & \texttt{7258574e97785554ade51f9bae6cc01fb1f790c83bd22bd5f921aea2b36969c6} \\
 \bottomrule
 \end{tabularx}
