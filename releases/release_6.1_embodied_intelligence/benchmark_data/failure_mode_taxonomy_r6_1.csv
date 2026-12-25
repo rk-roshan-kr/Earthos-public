@@ -1,0 +1,5 @@
+experiment,regime,total_trials,error_class_1_name,error_class_1_count,error_class_2_name,error_class_2_count,error_class_3_name,error_class_3_count
+Exp 3.3,multires_256x256,50,slot_drop,0,partial_leak,0,depth_inversion,0
+Exp 3.3,multires_640x360,25,slot_drop,0,partial_leak,0,depth_inversion,0
+Exp 4.5.1,dialogue_id_vs_oov,5,oov_fabrication_seeds,0,partial_id_miss_seeds,3,mixed_ood_leak_seeds,0
+Exp 4.5.2,pixel_crossmodal_zerobigram,20,zerobigram_miss,13,bouton_flip_miss,18,reverse_cue_leak,8

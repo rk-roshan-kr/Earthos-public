@@ -1,0 +1,13 @@
+key,value
+release_version,6.1.0
+mode,full_5_blind_seed
+frozen_core_tag,checkpoint-phase88.8-pre-release6.1
+frozen_core_sha,e133028252b54fffbb3ce6b49c6214deb4f02f18
+core_dirty_files,0
+blind_seeds,"975363,772691,379039,105238,333091"
+r6_0_worst_noise_regression_seed,927499
+tost_delta_cpu_cuda_parity,1e-05
+tost_delta_save_load_parity,1e-09
+tost_delta_typology_spread,0.05
+tost_delta_memory_base_recall,0.02
+ledger_max_unsourced,0

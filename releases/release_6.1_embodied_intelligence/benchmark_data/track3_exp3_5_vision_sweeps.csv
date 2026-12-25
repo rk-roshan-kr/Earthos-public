@@ -1,0 +1,17 @@
+sweep,setting,same_shape_sim,diff_shape_sim,discriminated
+shift_px,0px,1.0,0.9924,True
+shift_px,6px,0.9888,0.9966,False
+shift_px,12px,0.9942,0.9934,True
+shift_px,24px,0.9932,0.9929,True
+scale_factor,0.5x,0.9948,0.9972,False
+scale_factor,1.0x,1.0,0.9924,True
+scale_factor,1.5x,0.9784,0.9697,True
+scale_factor,2.0x,0.9745,0.9718,True
+color_tint,warm_1.0_0.72_0.45,0.9984,0.991,True
+occlusion_pct,0%,0.9811,0.966,True
+occlusion_pct,40%,0.9786,0.9654,True
+occlusion_pct,55%,0.981,0.9655,True
+occlusion_pct,70%,0.9778,0.964,True
+morphology_swap,mono_90_rot,32,8,True
+morphology_swap,mono_180_inv,32,8,True
+smooth_pursuit_720p,enabled_vs_lesion,7,0,True

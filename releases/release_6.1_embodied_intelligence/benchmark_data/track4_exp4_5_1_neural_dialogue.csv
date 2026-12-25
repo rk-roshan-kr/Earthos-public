@@ -1,0 +1,6 @@
+blind_seed,id_grounded_rate,babylm_grounded_rate,multiturn_ok,mixed_id_ood_safe_rate,oov_abstention_rate,oov_fabrication_rate,diva_motor_active,conservation_max_err,subprocess_reload_diff,ablation_web_collapse,ablation_dir_bleed,ablation_echo_restored,len_stop_on,len_stop_off,eps_stop_on
+975363,0.8333,1.0,1,1.0,1.0,0.0,1,0.0,0.0,1,0,1,1,12,0.0
+772691,1.0,1.0,1,1.0,1.0,0.0,1,0.0,0.0,1,0,1,1,10,0.0
+379039,0.8333,1.0,1,1.0,1.0,0.0,1,0.0,0.0,1,0,1,2,12,0.0
+105238,1.0,1.0,1,1.0,1.0,0.0,1,0.0,0.0,1,0,1,2,11,0.0
+333091,0.8333,1.0,1,1.0,1.0,0.0,1,0.0,0.0,1,0,1,3,11,0.0

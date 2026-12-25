@@ -1,0 +1,12 @@
+asset_group,filename,modality,spec,scene_type,size_mb,license,experiment,sha256_prefix
+speech_wav,240_files_10_words (18 enroll / 19 test speakers),Audio (16 kHz PCM16 .wav),"16000 Hz mono, 0 speaker overlap",human_speech,7.33,CC-BY-4.0 (Google SpeechCommands v0.02),Exp 3.4.2,2386f839e4d0622b
+noise_wav,8_ambient_noise_clips (1127..617.wav),Audio (16 kHz PCM16 .wav),16000 Hz mono background noise,ambient_noise,0.24,CC-BY-4.0 (SpeechCommands v0.02 _silence_),Exp 3.4.2,1baa975645c17b21
+av_audio,live_surfing_720p_16k.wav,Audio (demuxed 16 kHz PCM16 .wav),"16000 Hz mono, 20 s from surfing clip",ambient_wave,0.61,CC0 / Public Sample (FileSamples),Exp 5.3.3,b237e906852a1f7f
+video_720p,live_road_10s_1080p.mp4,Video (.mp4 H.264),1920x1080 @ 29.97 fps,motion,5.23,CC0 / Public Sample (SampleLib),Exp 5.3.2,be998e5fed5a9065
+video_720p,live_street_5s_1080p.mp4,Video (.mp4 H.264),1920x1080 @ 30.0 fps,motion,2.72,CC0 / Public Sample (SampleLib),Exp 5.3.2,05bd857af7f70bf5
+video_720p,live_surfing_720p.mp4,Video (.mp4 H.264),1280x720 @ 23.976 fps,motion,68.43,CC0 / Public Sample (FileSamples),Exp 5.3.2 & Exp 5.3.3,e658303f72fa7cec
+video_720p,motion_big_buck_bunny_720p.mp4,Video (.mp4 H.264),1280x720 @ 30.0 fps,static,1.89,CC-BY-3.0 (Blender Foundation),Exp 5.3.2,6c92c73049090154
+video_720p,motion_jellyfish_720p.mp4,Video (.mp4 H.264),1280x720 @ 29.97 fps,motion,2.0,CC-BY-3.0 / Public Sample,Exp 5.3.2,ffbb724f743fd917
+video_720p,motion_sintel_720p.mp4,Video (.mp4 H.264),1280x720 @ 24.0 fps,static,2.0,CC-BY-3.0 (Blender Foundation),Exp 5.3.2,c6f4702b18421aed
+video_720p,static_fourpeople_720p.mp4,Video (.mp4 H.264),1280x720 @ 30.0 fps,static,0.93,Xiph.org Derf Collection (Open Research Media),Exp 5.3.2,f7f48a0f52ffc4ff
+video_720p,static_johnny_720p.mp4,Video (.mp4 H.264),1280x720 @ 30.0 fps,static,1.05,Xiph.org Derf Collection (Open Research Media),Exp 5.3.2,ddc09c36847d952b

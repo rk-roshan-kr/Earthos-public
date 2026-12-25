@@ -1,0 +1,68 @@
+constant,value,category,notes
+release_version,6.1.0,provenance,Release 6.1 version identifier
+n_experiments_total,24,preregistration,20 confirmatory + 1 continuity + 3 exploratory
+n_blind_seeds,5,preregistration,Fixed reproducible SHA-256-derived disjoint seeds
+n_lesion_factors,13,preregistration,8 baseline + 5 Release 6.1 subsystems
+exp5_2_gate,FAIL,provenance,Exp 5.2 confirmatory gate status (cross-checked directly against lesion CSV)
+exp5_2_sig_count,8,provenance,Exp 5.2 Holm-Bonferroni significant factors
+exp5_2_nonsig_count,5,provenance,Exp 5.2 non-significant seed-level factors
+exp4_4_2_total_rows,15,provenance,All seed x k_intervening rows in Exp 4.4.2
+exp4_4_2_k1_rows,5,provenance,k=1 subset rows in Exp 4.4.2
+exp4_4_2_neg_spec_rows,7,provenance,Rows with specific_retention_b1_minus_b3 < 0
+core_delta_files_vs_r6_0,7,provenance,Core files updated between Release 6.0 and 6.1 freeze
+core_delta_ins_vs_r6_0,784,provenance,Core line insertions between Release 6.0 and 6.1 freeze
+core_delta_del_vs_r6_0,75,provenance,Core line deletions between Release 6.0 and 6.1 freeze
+r6_0_exp3_4_m5_intact,0.9997,historical_ref,Release 6.0 Exp 3.4 -5 dB intact mean cosine
+r6_0_exp3_4_m5_lesion,0.9192,historical_ref,Release 6.0 Exp 3.4 -5 dB bottom-up lesion mean cosine
+r6_0_exp3_4_m5_gain,0.0805,historical_ref,Release 6.0 Exp 3.4 -5 dB intact minus lesion gain
+r6_0_exp3_3_occ_pct,71.0,historical_ref,Release 6.0 Exp 3.3 128x128 occlusion accuracy (%)
+r6_0_927499_vis_gain,0.4085,historical_ref,Release 6.0 Exp 3.1 seed 927499 visual acuity gain
+r6_0_927499_aud_gain,0.4972,historical_ref,Release 6.0 Exp 3.1 seed 927499 auditory acuity gain
+exp3_3_abl_rooms_per_seed,5,preregistration,Exp 3.3 256x256 ablated rooms per seed (25 total -> 0.0400)
+exp5_2_abl_rooms_per_seed,6,preregistration,Exp 5.2 Peripheral boundary completion rooms per seed (30 total -> 0.0333)
+lint_files_scanned,672,provenance,Static zero-crutches audit total scanned files
+ollama_seed,1337,preregistration,Deterministic Ollama evaluation seed
+ollama_num_ctx_max,24576,preregistration,Maximum Ollama context window in Exp 1.2
+exp5_3_2_min_state_mb,14.82,provenance,Rounded min state_mb in Exp 5.3.2 (14.815 MB)
+exp1_2_mcnemar_floor,1e-6,preregistration,Reported McNemar p-value floor (<1e-6) in Exp 1.2
+exp4_5_1_probes_raw_rows,115,provenance,Row count of track4_exp4_5_1_probes_raw.csv
+tab14_claims_ledger_rows,424,provenance,Table 14 row count display for claims_ledger.csv
+alpha_level,0.05,preregistration,Pre-registered significance threshold
+tost_delta_cpu_cuda,1e-05,preregistration,CPU/CUDA TOST margin
+tost_delta_save_load,1e-09,preregistration,save/load TOST margin
+tost_delta_typology,0.05,preregistration,SVO/SOV/VSO TOST margin
+tost_delta_memory_recall,0.02,preregistration,Exp 1.2 base recall parity margin
+r6_0_worst_seed,927499,historical_ref,Historical worst-seed regression audit
+r6_0_worst_aud_drift,0.000532,historical_ref,Release 6.0 Exp 3.1 seed 927499 prior auditory floor
+audio_sample_rate_hz,16000,preregistration,PCM16 native sample rate
+video_min_width,1280,preregistration,720p HD minimum width
+video_min_height,720,preregistration,720p HD minimum height
+max_unsourced_claims,0,preregistration,Hard-fail ledger ceiling
+bound_claims_count,41,provenance,Number of sentence/table-bound claims in claims verifier
+calm_thrift_gate_min,3.0,preregistration,Exp 5.3.1 minimum calm vs flash micro-step ratio
+calm_warmup_frames,28,preregistration,Exp 5.3.1 Welford equilibrium warmup frames
+n_cal_bins,10,preregistration,Adaptive ECE equal-mass bin count
+av_shift_ms,500,preregistration,Exp 5.3.3 audio-visual desync decoy offset
+aud_snr_floor_db,-5,preregistration,Exp 3.4.1 lowest evaluated SNR condition (dB)
+motor_ff_deg_low,45,preregistration,Exp 3.5 force-field angle 1 (degrees)
+motor_ff_deg_high,90,preregistration,Exp 3.5 force-field angle 2 (degrees)
+media_total_binaries,257,provenance,240 speech + 8 noise + 1 AV audio + 8 video files
+media_total_mb,92.42,provenance,Total released open-license audio/video bundle (MB)
+media_surfing_pct,74.0,provenance,live_surfing_720p.mp4 share of media bundle (68.43 / 92.42 MB)
+media_speech_wav_count,240,provenance,SpeechCommands v0.02 utterances released
+media_noise_wav_count,8,provenance,Real ambient noise recordings released
+media_video_count,8,provenance,720p/1080p MP4 clips released
+exp5_1_curve_mean_ratio,229.31,provenance,Mean night-50 compression ratio in compression_curve.csv
+exp3_4_2_mean_top1,0.1258,provenance,Mean top1_acc across all 30 rows of track3_exp3_4_2_real_wav_speech.csv
+exp3_4_2_mean_dsp_top1,0.2080,provenance,Mean dsp_logmel_top1_acc across all 30 rows of track3_exp3_4_2_real_wav_speech.csv
+exp3_4_2_openset_neg_seeds,4,provenance,Seeds with negative openset_separation_gap (out of 5)
+exp1_2_n_seeds,1,provenance,Exp 1.2 single reproducible seed (975363)
+exp3_3_256_abl_rooms_total,25,provenance,Total ablated 256x256 rooms in Exp 3.3 (5/seed x 5)
+exp5_2_256_abl_rooms_total,30,provenance,Total ablated 256x256 rooms in Exp 5.2 (6/seed x 5)
+sha256_hex_length,64,provenance,SHA-256 hex digest character count
+year,2026,provenance,Publication year
+blind_seed_1,975363,preregistration,Fixed reproducible SHA-256-derived test seed
+blind_seed_2,772691,preregistration,Fixed reproducible SHA-256-derived test seed
+blind_seed_3,379039,preregistration,Fixed reproducible SHA-256-derived test seed
+blind_seed_4,105238,preregistration,Fixed reproducible SHA-256-derived test seed
+blind_seed_5,333091,preregistration,Fixed reproducible SHA-256-derived test seed

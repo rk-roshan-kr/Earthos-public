@@ -1,0 +1,8 @@
+module_id,insertions,deletions,from_commit,to_commit
+core_mod_01,55,1,ac1783d,e133028
+core_mod_02,373,1,ac1783d,e133028
+core_mod_03,85,1,ac1783d,e133028
+core_mod_04,90,33,ac1783d,e133028
+core_mod_05,30,9,ac1783d,e133028
+core_mod_06,60,24,ac1783d,e133028
+core_mod_07,91,6,ac1783d,e133028

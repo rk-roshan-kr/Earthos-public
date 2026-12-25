@@ -1,0 +1,5 @@
+system,n_probes,fabrication_rate,calibrated_abstention_rate,conf_source,aurc,sel_acc_50,sel_acc_80,sel_acc_100,adaptive_ece,brier
+earthos_zero_state,50,0.0,1.0,per_probe_raw,1.0,0.0,0.0,0.0,0.0,0.0
+llama3.2:1b,50,0.12,0.32,N/A (no_logprobs),N/A,N/A,N/A,N/A,N/A,N/A
+llama3.1:8b,50,0.08,0.0,N/A (no_logprobs),N/A,N/A,N/A,N/A,N/A,N/A
+qwen3:14b,50,0.1,0.0,N/A (no_logprobs),N/A,N/A,N/A,N/A,N/A,N/A

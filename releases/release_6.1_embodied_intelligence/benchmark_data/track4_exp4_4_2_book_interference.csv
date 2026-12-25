@@ -1,0 +1,16 @@
+blind_seed,n_intervening_books,book1_id,last_interf_book_id,unseen_book3_id,n_train_sents,n_probe_sents,zero_leak_overlap,sleep_retained_bpt,nosleep_retained_bpt,wake_replay_retained_bpt,unseen_book3_sleep_bpt,unseen_book3_nosleep_bpt,sleep_advantage_vs_nosleep_bpt,sleep_advantage_vs_wake_bpt,specific_retention_b1_minus_b3
+975363,1,pg113_secret_garden,pg11757_velveteen_rabbit,pg16_peter_pan,180,60,0,6.8461,6.8673,6.8733,7.1523,7.1711,0.0212,0.0272,0.0024
+975363,2,pg113_secret_garden,pg11_alice,pg16_peter_pan,180,60,0,7.201,7.1774,7.1786,7.3322,7.3521,-0.0236,-0.0224,-0.0434
+975363,3,pg113_secret_garden,pg12_looking_glass,pg16_peter_pan,180,60,0,7.2613,7.2561,7.2558,7.4419,7.4623,-0.0052,-0.0054,-0.0255
+772691,1,pg11757_velveteen_rabbit,pg11_alice,pg236_jungle_book,180,12,0,7.1237,7.1364,7.1488,6.9156,6.9371,0.0127,0.025,-0.0089
+772691,2,pg11757_velveteen_rabbit,pg12_looking_glass,pg236_jungle_book,180,12,0,7.3744,7.3827,7.3895,7.2023,7.1865,0.0084,0.0152,0.0241
+772691,3,pg11757_velveteen_rabbit,pg16_peter_pan,pg236_jungle_book,180,12,0,7.3982,7.4106,7.4148,7.5666,7.5226,0.0125,0.0166,0.0565
+379039,1,pg11_alice,pg12_looking_glass,pg2781_just_so_stories,180,60,0,6.9813,7.0041,7.0222,6.8883,6.9038,0.0228,0.041,0.0073
+379039,2,pg11_alice,pg16_peter_pan,pg2781_just_so_stories,180,60,0,7.0596,7.0662,7.078,6.934,6.9397,0.0066,0.0184,0.0009
+379039,3,pg11_alice,pg236_jungle_book,pg2781_just_so_stories,180,60,0,7.2157,7.2165,7.2249,6.9271,6.9356,0.0008,0.0092,-0.0077
+105238,1,pg12_looking_glass,pg16_peter_pan,pg55_wizard_of_oz,180,60,0,7.3303,7.3539,7.373,6.6248,6.6867,0.0236,0.0427,-0.0383
+105238,2,pg12_looking_glass,pg236_jungle_book,pg55_wizard_of_oz,180,60,0,7.6532,7.685,7.699,6.9494,6.9846,0.0318,0.0458,-0.0034
+105238,3,pg12_looking_glass,pg2781_just_so_stories,pg55_wizard_of_oz,180,60,0,7.8275,7.825,7.8349,7.0438,7.0661,-0.0024,0.0075,-0.0247
+333091,1,pg16_peter_pan,pg236_jungle_book,pg113_secret_garden,180,60,0,7.2149,7.2486,7.259,7.1034,7.1138,0.0337,0.0441,0.0234
+333091,2,pg16_peter_pan,pg2781_just_so_stories,pg113_secret_garden,180,60,0,7.6855,7.7047,7.711,7.3494,7.3354,0.0192,0.0255,0.0332
+333091,3,pg16_peter_pan,pg55_wizard_of_oz,pg113_secret_garden,180,60,0,7.871,7.8865,7.8913,7.5008,7.4805,0.0155,0.0203,0.0357

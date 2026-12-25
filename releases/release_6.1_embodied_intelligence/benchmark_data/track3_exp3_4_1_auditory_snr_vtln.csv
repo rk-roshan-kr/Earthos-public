@@ -1,0 +1,11 @@
+metric_group,condition,intact_mean,intact_std,control_or_lesion_mean,delta,p_value
+snr_restoration,clean,0.9981,0.0016,1.0,-0.0019,1.0
+snr_restoration,20dB,0.998,0.0018,0.7766,0.2214,0.0001
+snr_restoration,10dB,0.9976,0.0019,0.601,0.3966,0.0001
+snr_restoration,5dB,0.9971,0.0024,0.5125,0.4846,0.0001
+snr_restoration,0dB,0.9955,0.0035,0.406,0.5895,0.0001
+snr_restoration,-5dB,0.9924,0.0097,0.3518,0.6406,0.0001
+self_echo_suppression,diva_reafference,0.9142,0.0,0.0,0.9142,0.03125
+cocktail_party,binaural_separation,0.383,0.0,0.0,0.383,0.0001
+vtln_20word_invariance,intact_vtln_on,0.5851,0.1451,0.5031,0.082,0.0001
+vtln_20word_invariance,ablation_vtln_off,0.9855,0.0207,0.9836,0.0019,

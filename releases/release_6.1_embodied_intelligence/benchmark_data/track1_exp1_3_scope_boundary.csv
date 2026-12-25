@@ -1,0 +1,5 @@
+system,n_probes,pretrained_memorized_recall,calibrated_abstention_rate,fabrication_rate,native_vision_720p,native_binaural_audio,native_motor_adaptation,online_weight_persistence,pretraining_corpus_tb
+earthos_zero_state,50,0.0,1.0,0.0,Yes,Yes,Yes,Yes (<25 MB),0.0
+llama3.2:1b,50,0.56,0.32,0.12,No (text-only),No (text-only),No (text-only),No (frozen weights),30.0
+llama3.1:8b,50,0.92,0.0,0.08,No (text-only),No (text-only),No (text-only),No (frozen weights),30.0
+qwen3:14b,50,0.9,0.0,0.1,No (text-only),No (text-only),No (text-only),No (frozen weights),30.0

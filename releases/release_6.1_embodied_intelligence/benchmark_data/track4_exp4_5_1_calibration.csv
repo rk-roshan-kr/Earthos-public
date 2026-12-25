@@ -1,0 +1,2 @@
+system,n,aurc,sel_acc_50,sel_acc_80,sel_acc_100,adaptive_ece,brier,tost_reload_equiv
+earthos_release_6_1,100,0.232772,0.94,0.5875,0.47,0.03,0.03,True

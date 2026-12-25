@@ -1,0 +1,5 @@
+metric,clip_pair,value_primary,value_baseline,delta
+shot_cut_voe,live_road_10s_1080p.mp4->live_street_5s_1080p.mp4,0.76739,0.71396,0.05343
+shot_cut_voe,live_street_5s_1080p.mp4->live_surfing_720p.mp4,0.0,0.68898,-0.68898
+shot_cut_voe,live_surfing_720p.mp4->motion_big_buck_bunny_720p.mp4,1.09587,1.20748,-0.11161
+clip1_sequential_forgetting,live_road_10s_1080p.mp4_after_1_vs_8,0.768,0.6745,-0.0935

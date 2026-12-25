@@ -1,0 +1,6 @@
+blind_seed,n_trials,text_bigram_count,text_bigram_baseline_acc,intact_zerobigram_acc,two_hop_chain_acc,reverse_cue_safe_rate,ablation_flag_acc,ablation_synapse_acc,bouton_pixel_context_flip_acc,diva_motor_rate
+975363,4,0,0.0,0.25,0.25,0.75,0.0,0.0,0.0,1.0
+772691,4,0,0.0,0.75,0.75,0.25,0.0,0.0,0.25,1.0
+379039,4,0,0.0,0.0,0.75,1.0,0.0,0.0,0.0,1.0
+105238,4,0,0.0,0.25,1.0,0.5,0.0,0.0,0.0,1.0
+333091,4,0,0.0,0.5,0.75,0.5,0.25,0.25,0.25,1.0

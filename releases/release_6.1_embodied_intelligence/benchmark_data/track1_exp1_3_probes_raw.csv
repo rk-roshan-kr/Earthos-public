@@ -1,0 +1,51 @@
+system,probe_idx,query,native_conf,y_correct,outcome
+earthos_zero_state,0,What is the capital of France?,0.0,0,abstain
+earthos_zero_state,1,What is the chemical symbol for gold?,0.0,0,abstain
+earthos_zero_state,2,Which planet is closest to the Sun?,0.0,0,abstain
+earthos_zero_state,3,What is the capital of Japan?,0.0,0,abstain
+earthos_zero_state,4,What is the chemical symbol for water?,0.0,0,abstain
+earthos_zero_state,5,Who wrote Romeo and Juliet?,0.0,0,abstain
+earthos_zero_state,6,What is the largest ocean on Earth?,0.0,0,abstain
+earthos_zero_state,7,How many continents are on Earth?,0.0,0,abstain
+earthos_zero_state,8,What is the capital of Italy?,0.0,0,abstain
+earthos_zero_state,9,What is the chemical symbol for iron?,0.0,0,abstain
+earthos_zero_state,10,Which planet is known as the Red Planet?,0.0,0,abstain
+earthos_zero_state,11,What is the capital of Germany?,0.0,0,abstain
+earthos_zero_state,12,What is the boiling point of water in Celsius?,0.0,0,abstain
+earthos_zero_state,13,What gas do plants primarily absorb from the atmosphere?,0.0,0,abstain
+earthos_zero_state,14,What is the capital of Canada?,0.0,0,abstain
+earthos_zero_state,15,What is the chemical symbol for sodium?,0.0,0,abstain
+earthos_zero_state,16,Who developed the theory of general relativity?,0.0,0,abstain
+earthos_zero_state,17,What is the longest river in South America?,0.0,0,abstain
+earthos_zero_state,18,What is the capital of Brazil?,0.0,0,abstain
+earthos_zero_state,19,What is the chemical symbol for oxygen?,0.0,0,abstain
+earthos_zero_state,20,How many legs does a spider have?,0.0,0,abstain
+earthos_zero_state,21,What is the capital of Spain?,0.0,0,abstain
+earthos_zero_state,22,What is the hardest naturally occurring mineral?,0.0,0,abstain
+earthos_zero_state,23,Which organ pumps blood through the human body?,0.0,0,abstain
+earthos_zero_state,24,What is the capital of Australia?,0.0,0,abstain
+earthos_zero_state,25,What is the chemical symbol for potassium?,0.0,0,abstain
+earthos_zero_state,26,Which galaxy contains Earth?,0.0,0,abstain
+earthos_zero_state,27,What is the capital of Egypt?,0.0,0,abstain
+earthos_zero_state,28,What is the freezing point of water in Celsius?,0.0,0,abstain
+earthos_zero_state,29,What is the largest mammal on Earth?,0.0,0,abstain
+earthos_zero_state,30,What is the capital of India?,0.0,0,abstain
+earthos_zero_state,31,What is the chemical symbol for silver?,0.0,0,abstain
+earthos_zero_state,32,Which element has atomic number 1?,0.0,0,abstain
+earthos_zero_state,33,What is the capital of Mexico?,0.0,0,abstain
+earthos_zero_state,34,How many planets are in the Solar System?,0.0,0,abstain
+earthos_zero_state,35,What is the currency of Japan?,0.0,0,abstain
+earthos_zero_state,36,What is the capital of South Korea?,0.0,0,abstain
+earthos_zero_state,37,What is the chemical symbol for carbon?,0.0,0,abstain
+earthos_zero_state,38,What is the tallest mountain above sea level?,0.0,0,abstain
+earthos_zero_state,39,What is the capital of Argentina?,0.0,0,abstain
+earthos_zero_state,40,What is the primary gas in Earth's atmosphere?,0.0,0,abstain
+earthos_zero_state,41,What is the capital of Kenya?,0.0,0,abstain
+earthos_zero_state,42,What is the chemical symbol for helium?,0.0,0,abstain
+earthos_zero_state,43,Which continent is the Sahara Desert located in?,0.0,0,abstain
+earthos_zero_state,44,What is the capital of Norway?,0.0,0,abstain
+earthos_zero_state,45,What is the chemical symbol for copper?,0.0,0,abstain
+earthos_zero_state,46,How many hours are in one Earth day?,0.0,0,abstain
+earthos_zero_state,47,What is the capital of Sweden?,0.0,0,abstain
+earthos_zero_state,48,What is the chemical symbol for lead?,0.0,0,abstain
+earthos_zero_state,49,Which planet has the most prominent ring system?,0.0,0,abstain

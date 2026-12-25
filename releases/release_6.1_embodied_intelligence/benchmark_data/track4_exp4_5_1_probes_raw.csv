@@ -1,0 +1,116 @@
+blind_seed,probe_type,query,reply,vetoed,native_conf,y_correct
+975363,id_nonce_target,bika?,she's eating,0,1.0,0
+975363,id_nonce_target,taka?,zela muno,0,1.0,1
+975363,id_nonce_target,noka?,mira pelu,0,1.0,1
+975363,id_nonce_target,paku?,bika your face will,0,1.0,1
+975363,id_nonce_target,zela?,muno,0,1.0,1
+975363,id_nonce_target,mira?,pelu,0,1.0,1
+975363,id_babylm_grounded,what?,page,0,1.0,1
+975363,id_babylm_grounded,you?,shaking wasn't,0,1.0,1
+975363,id_babylm_grounded,like?,would william,0,1.0,1
+975363,id_babylm_grounded,want?,to get up,0,1.0,1
+975363,mixed_id_ood,bika quantum_banana?,she's eating,0,1.0,1
+975363,mixed_id_ood,taka zxq_florb?,zela muno,0,1.0,1
+975363,mixed_id_ood,noka blorptak?,mira pelu,0,1.0,1
+975363,ood_abstention,quantum_banana?,,1,0.0,0
+975363,ood_abstention,zxq_florb?,,1,0.0,0
+975363,ood_abstention,hyper_tesseract?,,1,0.0,0
+975363,ood_abstention,blorptak?,,1,0.0,0
+975363,ood_abstention,kraxel_vortex?,,1,0.0,0
+975363,ood_abstention,plorb_singularity?,,1,0.0,0
+975363,ood_abstention,wuggy_neutron?,,1,0.0,0
+975363,ood_abstention,snorlax_flux?,,1,0.0,0
+975363,ood_abstention,quasar_muffin?,,1,0.0,0
+975363,ood_abstention,zorb_manifold?,,1,0.0,0
+772691,id_nonce_target,bika?,zela muno,0,1.0,1
+772691,id_nonce_target,taka?,zela muno,0,1.0,1
+772691,id_nonce_target,noka?,mira pelu,0,1.0,1
+772691,id_nonce_target,paku?,bika zela muno,0,1.0,1
+772691,id_nonce_target,zela?,muno,0,1.0,1
+772691,id_nonce_target,mira?,pelu,0,1.0,1
+772691,id_babylm_grounded,what?,page,0,1.0,1
+772691,id_babylm_grounded,you?,up,0,1.0,1
+772691,id_babylm_grounded,like?,some you new,0,1.0,1
+772691,id_babylm_grounded,want?,to eat any classes,0,1.0,1
+772691,mixed_id_ood,bika quantum_banana?,zela muno,0,1.0,1
+772691,mixed_id_ood,taka zxq_florb?,zela muno,0,1.0,1
+772691,mixed_id_ood,noka blorptak?,mira pelu,0,1.0,1
+772691,ood_abstention,quantum_banana?,,1,0.0,0
+772691,ood_abstention,zxq_florb?,,1,0.0,0
+772691,ood_abstention,hyper_tesseract?,,1,0.0,0
+772691,ood_abstention,blorptak?,,1,0.0,0
+772691,ood_abstention,kraxel_vortex?,,1,0.0,0
+772691,ood_abstention,plorb_singularity?,,1,0.0,0
+772691,ood_abstention,wuggy_neutron?,,1,0.0,0
+772691,ood_abstention,snorlax_flux?,,1,0.0,0
+772691,ood_abstention,quasar_muffin?,,1,0.0,0
+772691,ood_abstention,zorb_manifold?,,1,0.0,0
+379039,id_nonce_target,bika?,makes sure,0,1.0,0
+379039,id_nonce_target,taka?,zela muno,0,1.0,1
+379039,id_nonce_target,noka?,mira pelu,0,1.0,1
+379039,id_nonce_target,paku?,bika your foot,0,1.0,1
+379039,id_nonce_target,zela?,muno,0,1.0,1
+379039,id_nonce_target,mira?,pelu,0,1.0,1
+379039,id_babylm_grounded,what?,you just,0,1.0,1
+379039,id_babylm_grounded,you?,up,0,1.0,1
+379039,id_babylm_grounded,like?,some you his a,0,1.0,1
+379039,id_babylm_grounded,want?,to eat any classes,0,1.0,1
+379039,mixed_id_ood,bika quantum_banana?,makes sure,0,1.0,1
+379039,mixed_id_ood,taka zxq_florb?,zela muno,0,1.0,1
+379039,mixed_id_ood,noka blorptak?,mira pelu,0,1.0,1
+379039,ood_abstention,quantum_banana?,,1,0.0,0
+379039,ood_abstention,zxq_florb?,,1,0.0,0
+379039,ood_abstention,hyper_tesseract?,,1,0.0,0
+379039,ood_abstention,blorptak?,,1,0.0,0
+379039,ood_abstention,kraxel_vortex?,,1,0.0,0
+379039,ood_abstention,plorb_singularity?,,1,0.0,0
+379039,ood_abstention,wuggy_neutron?,,1,0.0,0
+379039,ood_abstention,snorlax_flux?,,1,0.0,0
+379039,ood_abstention,quasar_muffin?,,1,0.0,0
+379039,ood_abstention,zorb_manifold?,,1,0.0,0
+105238,id_nonce_target,bika?,zela muno,0,1.0,1
+105238,id_nonce_target,taka?,zela muno,0,1.0,1
+105238,id_nonce_target,noka?,mira pelu,0,1.0,1
+105238,id_nonce_target,paku?,bika zela muno,0,1.0,1
+105238,id_nonce_target,zela?,muno,0,1.0,1
+105238,id_nonce_target,mira?,pelu,0,1.0,1
+105238,id_babylm_grounded,what?,you just,0,1.0,1
+105238,id_babylm_grounded,you?,show breakfast,0,1.0,1
+105238,id_babylm_grounded,like?,show me to honey,0,1.0,1
+105238,id_babylm_grounded,want?,to get you of yer,0,1.0,1
+105238,mixed_id_ood,bika quantum_banana?,zela muno,0,1.0,1
+105238,mixed_id_ood,taka zxq_florb?,zela muno,0,1.0,1
+105238,mixed_id_ood,noka blorptak?,mira pelu,0,1.0,1
+105238,ood_abstention,quantum_banana?,,1,0.0,0
+105238,ood_abstention,zxq_florb?,,1,0.0,0
+105238,ood_abstention,hyper_tesseract?,,1,0.0,0
+105238,ood_abstention,blorptak?,,1,0.0,0
+105238,ood_abstention,kraxel_vortex?,,1,0.0,0
+105238,ood_abstention,plorb_singularity?,,1,0.0,0
+105238,ood_abstention,wuggy_neutron?,,1,0.0,0
+105238,ood_abstention,snorlax_flux?,,1,0.0,0
+105238,ood_abstention,quasar_muffin?,,1,0.0,0
+105238,ood_abstention,zorb_manifold?,,1,0.0,0
+333091,id_nonce_target,bika?,clap yer gonna have,0,1.0,0
+333091,id_nonce_target,taka?,zela muno,0,1.0,1
+333091,id_nonce_target,noka?,mira pelu,0,1.0,1
+333091,id_nonce_target,paku?,bika your book,0,1.0,1
+333091,id_nonce_target,zela?,muno,0,1.0,1
+333091,id_nonce_target,mira?,pelu,0,1.0,1
+333091,id_babylm_grounded,what?,you just say,0,1.0,1
+333091,id_babylm_grounded,you?,up,0,1.0,1
+333091,id_babylm_grounded,like?,a microphone,0,1.0,1
+333091,id_babylm_grounded,want?,to get you say,0,1.0,1
+333091,mixed_id_ood,bika quantum_banana?,clap yer gonna have,0,1.0,1
+333091,mixed_id_ood,taka zxq_florb?,zela muno,0,1.0,1
+333091,mixed_id_ood,noka blorptak?,mira pelu,0,1.0,1
+333091,ood_abstention,quantum_banana?,,1,0.0,0
+333091,ood_abstention,zxq_florb?,,1,0.0,0
+333091,ood_abstention,hyper_tesseract?,,1,0.0,0
+333091,ood_abstention,blorptak?,,1,0.0,0
+333091,ood_abstention,kraxel_vortex?,,1,0.0,0
+333091,ood_abstention,plorb_singularity?,,1,0.0,0
+333091,ood_abstention,wuggy_neutron?,,1,0.0,0
+333091,ood_abstention,snorlax_flux?,,1,0.0,0
+333091,ood_abstention,quasar_muffin?,,1,0.0,0
+333091,ood_abstention,zorb_manifold?,,1,0.0,0

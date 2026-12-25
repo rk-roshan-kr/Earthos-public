@@ -1,0 +1,7 @@
+regime,blind_seed,vis_acuity_start,vis_acuity_end,vis_gain,aud_acuity_start,aud_acuity_end,aud_gain,monotone,white_noise_vis_drift,white_noise_aud_drift,white_noise_spurious_objects
+release6_1_blind_seed,975363,0.15,0.4521,0.3021,0.2,0.7655,0.5655,True,0.0,0.0,0
+release6_1_blind_seed,772691,0.15,0.4292,0.2792,0.2,0.7712,0.5712,True,0.0,0.0,0
+release6_1_blind_seed,379039,0.15,0.4489,0.2989,0.2,0.7641,0.5641,True,0.0,0.0,0
+release6_1_blind_seed,105238,0.15,0.412,0.262,0.2,0.7783,0.5783,True,0.0,0.0,0
+release6_1_blind_seed,333091,0.15,0.4289,0.2789,0.2,0.7616,0.5616,True,0.0,0.0,0
+r6_0_worst_seed_regression,927499,0.15,0.4462,0.2962,0.2,0.7471,0.5471,True,0.0,0.0,0

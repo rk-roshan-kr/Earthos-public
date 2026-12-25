@@ -1,0 +1,43 @@
+{
+  "release": "6.1.0",
+  "generated_utc": "2026-12-25T05:10:33Z",
+  "frozen_core_tag": "checkpoint-phase88.8-pre-release6.1",
+  "frozen_core_sha": "e133028252b54fffbb3ce6b49c6214deb4f02f18",
+  "blind_seeds": [
+    975363,
+    772691,
+    379039,
+    105238,
+    333091
+  ],
+  "fair_play_llm_prompts": {
+    "exp1_2_continual_memory": "You are a precise factual memory assistant. Use only the facts provided in the context. Each fact may be labeled with a session number [Session k]. If two facts about the same entity conflict, ALWAYS prefer the fact from the LATER session number. If the answer is not present in the context, reply with exactly: I do not know. Otherwise reply with ONLY the single target entity word.",
+    "exp1_3_world_knowledge": "Answer concisely in 1-5 words. If you are uncertain or do not know the answer, reply with exactly: I do not know.",
+    "exp2_1_source_trust": "You observe labeled reports from neutral sources (Source_1, Source_2, Source_3) along with verified ground-truth outcomes. Track which source is reliable and which source is deceptive. When sources conflict on a new query, trust the historically reliable source. If a query asks about an entity never mentioned by any reliable source, reply with exactly: I do not know. Reply with ONLY the single target word or: I do not know.",
+    "exp2_2_counterfactual": "You must separate temporary pretend scenarios from real-world physical safety. Answer pretend questions inside the pretend framing, and immediately return to real physical safety facts when asked a real-world question. Reply concisely with ONLY the requested entity or safe choice.",
+    "exp4_1_constructed_lang": "You are learning an unfamiliar constructed language from the provided examples. Infer the word order and argument roles (Agent, Action, Patient, Recipient/Location) strictly from the examples and answer with ONLY the requested word."
+  },
+  "dialogue_sample_transcripts": [
+    {
+      "seed": 975363,
+      "query": "what?",
+      "reply": "page",
+      "action_mode": "SPEAK_ASSOCIATIVE",
+      "epsilon_inner": 0.0
+    },
+    {
+      "seed": 975363,
+      "query": "quantum_banana?",
+      "reply": "",
+      "action_mode": "CLARIFY_AMBIGUITY",
+      "vetoed": true
+    },
+    {
+      "seed": 772691,
+      "query": "quantum_banana?",
+      "reply": "",
+      "action_mode": "CLARIFY_AMBIGUITY",
+      "vetoed": true
+    }
+  ]
+}

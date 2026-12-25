@@ -1,0 +1,14 @@
+subsystem,target_metric,higher_is_better,intact_mean,lesion_mean,paired_delta,ci95_low,ci95_high,cohens_dz,seed_consistency,p_raw,p_holm_adj,significant
+Cross-modal attention bottleneck,Binaural orient gaze x,True,0.7381,0.5,0.2381,0.2381,0.2381,inf (zero_var),5/5,0.0001,0.0013,True
+Phase-locked audiovisual binding,Cross-modal binding gain,True,0.3093,0.0,0.3093,0.3091,0.3095,676.981,5/5,0.0001,0.0013,True
+Reafferent self-echo cancellation,Self-echo suppression ratio,True,0.9095,0.0,0.9095,0.9062,0.9123,124.89,5/5,0.0001,0.0013,True
+Top-down auditory expectation,0 dB speech cosine similarity,True,0.917,0.2689,0.6481,0.5952,0.6972,5.535,5/5,0.0001,0.0013,True
+Compositional motor primitives,Unseen glyph trace error,False,0.0134,0.0195,0.0062,0.005,0.0074,2.197,5/5,0.0001,0.0013,True
+Perspective-separated belief tracking,False-belief divergence,True,0.6167,0.0,0.6167,0.4983,0.7399,2.168,5/5,0.0001,0.0013,True
+Circadian sleep consolidation,Held-out story surprisal (bpt),False,8.0371,8.1154,0.0784,0.0679,0.0889,1.778,5/5,0.0001,0.0013,True
+Smooth visual pursuit,Moving target pursuit ticks,True,7.0,0.0,7.0,7.0,7.0,inf (zero_var),5/5,0.0001,0.0013,True
+Peripheral boundary completion,256x256 occlusion accuracy,True,1.0,0.0333,0.9667,0.9,1.0,12.9665,5/5,0.03125,0.15625,False
+Scale-covariant auditory contrast,Same vs. diff word cosine gap,True,0.0663,0.0019,0.0644,-0.0011,0.1337,0.7491,4/5,0.09375,0.1875,False
+Lateral cortical thought projection,Zero-bigram cross-modal recall,True,1.0,0.4,0.6,0.2,1.0,1.0954,3/5,0.125,0.1875,False
+Episode-boundary stop competition,"Clause-stop F1-surrogate score (len 4.0 vs 13.0, eps 0.000 vs 0.000)",True,0.9143,0.3092,0.6051,0.4432,0.7004,3.3681,5/5,0.03125,0.15625,False
+Phonological corollary-discharge anti-echo,Multi-stem echo-free novel continuation rate,True,1.0,0.0667,0.9333,0.8,1.0,6.261,5/5,0.03125,0.15625,False
